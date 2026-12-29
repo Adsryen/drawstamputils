@@ -211,6 +211,12 @@
   padding: 0;
 }
 
+.top-action-ghost.github-link {
+  width: 36px;
+  padding: 0;
+  text-decoration: none;
+}
+
 .top-action-light {
   padding: 0 13px;
   background: #f4efe6;

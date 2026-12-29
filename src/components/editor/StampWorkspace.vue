@@ -199,6 +199,16 @@
           <Download :size="15" :stroke-width="2" />
           <span>下载印章</span>
         </button>
+        <a
+          class="top-action top-action-ghost github-link"
+          href="https://github.com/Adsryen/drawstamputils"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub · Adsryen/drawstamputils"
+          aria-label="打开 Adsryen/drawstamputils 仓库"
+        >
+          <Github :size="17" :stroke-width="1.9" />
+        </a>
       </div>
     </header>
 
@@ -296,7 +306,8 @@ import {
   ChevronDown,
   ScanLine,
   MousePointer2,
-  ZoomIn
+  ZoomIn,
+  Github
 } from 'lucide-vue-next'
 
 const props = defineProps<{
