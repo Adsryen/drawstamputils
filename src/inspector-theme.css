@@ -1,0 +1,339 @@
+/* Precision Atelier — inspector system */
+.properties-panel .editor-container {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.properties-panel .editor-controls {
+  height: 100%;
+  padding: 16px 18px 14px;
+  gap: 16px;
+  background: transparent;
+  color: #1d2025;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: #d8d1c6 transparent;
+}
+
+.properties-panel .editor-controls::-webkit-scrollbar {
+  width: 6px;
+}
+
+.properties-panel .editor-controls::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.properties-panel .editor-controls::-webkit-scrollbar-thumb {
+  background: #d8d1c6;
+  border-radius: 999px;
+}
+
+.properties-panel .control-group {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.properties-panel .control-group:hover {
+  box-shadow: none;
+}
+
+.properties-panel .group-header {
+  cursor: pointer;
+}
+
+.properties-panel .group-header h3 {
+  margin: 0;
+  padding: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #e5dfd4;
+  color: #1d2025;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.properties-panel .expand-icon {
+  color: #8b9098;
+  font-size: 10px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.properties-panel .group-header:hover .expand-icon {
+  color: #8f2b1f;
+}
+
+.properties-panel .group-content {
+  padding: 14px 0 0;
+  gap: 16px;
+}
+
+.properties-panel .settings-section {
+  gap: 9px;
+}
+
+.properties-panel .editor-controls label,
+.properties-panel .editor-controls .inline-label {
+  margin-bottom: 0;
+  gap: 8px;
+  font-size: 12px;
+  color: #505762;
+}
+
+.properties-panel .editor-controls .inline-label .label-text,
+.properties-panel .editor-controls .label-text {
+  min-width: 100px;
+  color: #505762;
+  font-size: 12px;
+}
+
+.properties-panel .editor-controls input[type="text"],
+.properties-panel .editor-controls input[type="number"],
+.properties-panel .editor-controls select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e5dfd4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1d2025;
+  font-family: inherit;
+  font-size: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.properties-panel .editor-controls input[type="text"]:hover,
+.properties-panel .editor-controls input[type="number"]:hover,
+.properties-panel .editor-controls select:hover {
+  border-color: #cfc6b8;
+}
+
+.properties-panel .editor-controls input[type="text"]:focus,
+.properties-panel .editor-controls input[type="number"]:focus,
+.properties-panel .editor-controls select:focus {
+  border-color: #b53b2b;
+  box-shadow: 0 0 0 3px rgba(181, 59, 43, 0.1);
+  outline: none;
+}
+
+.properties-panel .editor-controls input[type="color"] {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid #e5dfd4;
+  border-radius: 7px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.properties-panel .editor-controls .inline-label input[type="color"] {
+  flex: 0 0 42px;
+  width: 42px;
+}
+
+.properties-panel .editor-controls input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+  accent-color: #b53b2b !important;
+}
+
+.properties-panel .editor-controls .checkbox-label {
+  gap: 8px;
+  margin-bottom: 0;
+  color: #505762;
+  font-size: 12px;
+}
+
+.properties-panel .editor-controls input[type="range"] {
+  height: 4px;
+  border-radius: 999px;
+  background: #e8e2d8;
+  accent-color: #b53b2b;
+}
+
+.properties-panel .editor-controls input[type="range"]::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #b53b2b;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(29, 32, 37, 0.16);
+}
+
+.properties-panel .editor-controls .range-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #e5dfd4;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #505762;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.properties-panel .editor-controls .range-btn:hover {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
+.properties-panel .editor-controls .help-text {
+  color: #8b9098;
+  font-size: 10.5px;
+}
+
+.properties-panel .editor-controls .company-item,
+.properties-panel .editor-controls .stamp-type-item,
+.properties-panel .editor-controls .code-item,
+.properties-panel .editor-controls .inner-circle-item,
+.properties-panel .editor-controls .image-item,
+.properties-panel .editor-controls .line-item,
+.properties-panel .editor-controls .svg-item {
+  border-color: #e5dfd4;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(29, 32, 37, 0.04);
+}
+
+.properties-panel .editor-controls .company-header,
+.properties-panel .editor-controls .stamp-type-header,
+.properties-panel .editor-controls .code-header,
+.properties-panel .editor-controls .inner-circle-header,
+.properties-panel .editor-controls .image-header,
+.properties-panel .editor-controls .line-header,
+.properties-panel .editor-controls .svg-header {
+  background: #f8f5ef;
+}
+
+.properties-panel .editor-controls .small-button,
+.properties-panel .editor-controls .refresh-button,
+.properties-panel .editor-controls .organic-random-btn,
+.properties-panel .editor-controls .expand-toggle-btn {
+  border: 1px solid #e5dfd4;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #505762;
+  font-family: inherit;
+  font-size: 11px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.properties-panel .editor-controls .small-button:hover,
+.properties-panel .editor-controls .refresh-button:hover,
+.properties-panel .editor-controls .organic-random-btn:hover,
+.properties-panel .editor-controls .expand-toggle-btn:hover {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
+.properties-panel .editor-controls .add-button,
+.properties-panel .editor-controls .add-asset-button,
+.properties-panel .editor-controls .add-svg-button {
+  border: 1px dashed #d4ccc0;
+  border-radius: 8px;
+  background: #f7f3ec;
+  color: #8f2b1f;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.properties-panel .editor-controls .add-button:hover,
+.properties-panel .editor-controls .add-asset-button:hover,
+.properties-panel .editor-controls .add-svg-button:hover {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+  transform: translateY(-1px);
+}
+
+.properties-panel .editor-controls .delete-button {
+  border: 1px solid #f0cfc9;
+  border-radius: 7px;
+  background: #fff3f0;
+  color: #b53b2b;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.properties-panel .editor-controls .delete-button:hover {
+  border-color: #e2a99f;
+  background: #fbe4df;
+  color: #8f2b1f;
+}
+
+.properties-panel .editor-controls .size-presets {
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom-color: #e5dfd4;
+}
+
+.properties-panel .editor-controls .presets-title {
+  color: #1d2025;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.properties-panel .editor-controls .presets-hint {
+  color: #8b9098;
+}
+
+.properties-panel .editor-controls .preset-btn {
+  min-height: 54px;
+  gap: 4px;
+  padding: 6px 3px;
+  border: 1px solid #e5dfd4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #505762;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.properties-panel .editor-controls .preset-btn:hover {
+  border-color: #cf8f83;
+  background: #fbf0ec;
+  color: #8f2b1f;
+  transform: translateY(-1px);
+}
+
+.properties-panel .editor-controls .preset-btn.active {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+  box-shadow: none;
+}
+
+.properties-panel .editor-controls .range-section {
+  padding-top: 14px;
+  border-top-color: #e5dfd4;
+}
+
+.properties-panel .editor-controls .range-label-text {
+  color: #505762;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.properties-panel .editor-controls .range-value-display {
+  color: #8b9098;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 10.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .properties-panel .editor-controls *,
+  .properties-panel .editor-controls *::before,
+  .properties-panel .editor-controls *::after {
+    transition: none !important;
+  }
+}

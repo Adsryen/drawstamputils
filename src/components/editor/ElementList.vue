@@ -1,7 +1,11 @@
 <template>
   <div class="element-list-panel">
     <div class="panel-header">
-      <h3>{{ t('elementList.title') }}</h3>
+      <div class="panel-header-row">
+        <h3>{{ t('elementList.title') }}</h3>
+        <span class="layer-count">{{ t('elementList.layerCount', { count: layerCount }) }}</span>
+      </div>
+      <p class="panel-subtitle">{{ t('elementList.subtitle') }}</p>
     </div>
     <div class="panel-tabs">
       <button
@@ -26,7 +30,7 @@
         <div class="element-item"
              :class="{ active: selectedElement === 'basic-settings' }"
              @click.stop="selectElement('basic-settings', 'basic', 0)">
-          <span class="element-icon">⚙️</span>
+          <span class="element-icon"><Settings :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.basicSettings') }}</span>
         </div>
         <div class="element-item"
@@ -34,7 +38,7 @@
              :key="`company-${index}`"
              :class="{ active: selectedElement === `company-${index}` }"
              @click.stop="selectElement(`company-${index}`, 'company', index)">
-          <span class="element-icon">📝</span>
+          <span class="element-icon"><Building2 :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== `company-${index}`" @dblclick.stop="startEdit(`company-${index}`, 'company', index, company.companyName)">
             {{ company.companyName || t('elementList.defaults.companyNameIndex', { index: index + 1 }) }}
           </span>
@@ -50,9 +54,9 @@
           />
 <!--          <span class="element-type">{{ company.shape === 'rectangle' ? '矩形' : '椭圆' }}</span>-->
           <div class="element-actions" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit(`company-${index}`, 'company', index, company.companyName)" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('company', index)" :title="t('elementList.buttons.clear')">🗑️</button>
-            <button class="action-btn delete-btn" @click="deleteElement('company', index)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn edit-btn" @click="startEdit(`company-${index}`, 'company', index, company.companyName)" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('company', index)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn delete-btn" @click="deleteElement('company', index)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -60,7 +64,7 @@
              :key="`stampType-${index}`"
              :class="{ active: selectedElement === `stampType-${index}` }"
              @click.stop="selectElement(`stampType-${index}`, 'stampType', index)">
-          <span class="element-icon">🏷️</span>
+          <span class="element-icon"><Tag :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== `stampType-${index}`" @dblclick.stop="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)">
             {{ type.stampType || t('elementList.defaults.stampTypeIndex', { index: index + 1 }) }}
           </span>
@@ -76,9 +80,9 @@
           />
 <!--          <span class="element-type">类型</span>-->
           <div class="element-actions" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('stampType', index)" :title="t('elementList.buttons.clear')">🗑️</button>
-            <button class="action-btn delete-btn" @click="deleteElement('stampType', index)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn edit-btn" @click="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('stampType', index)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn delete-btn" @click="deleteElement('stampType', index)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div
@@ -88,7 +92,7 @@
           :class="{ active: selectedElement === `code-${index}` }"
           @click.stop="selectElement(`code-${index}`, 'code', index)"
         >
-          <span class="element-icon">🔢</span>
+          <span class="element-icon"><Hash :size="18" :stroke-width="1.8" /></span>
           <span
             class="element-name"
             v-if="editingElement !== `code-${index}`"
@@ -111,23 +115,23 @@
               class="action-btn edit-btn"
               @click="startEdit(`code-${index}`, 'code', index, code.code || '')"
               :title="t('elementList.buttons.edit')"
-            >✏️</button>
+            ><Pencil :size="15" :stroke-width="1.9" /></button>
             <button
               class="action-btn clear-btn"
               @click="clearText('code', index)"
               :title="t('elementList.buttons.clear')"
-            >🗑️</button>
+            ><Eraser :size="15" :stroke-width="1.9" /></button>
             <button
               class="action-btn delete-btn"
               @click="deleteElement('code', index)"
               title="删除"
-            >❌</button>
+            ><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'taxNumber' }"
              @click.stop="selectElement('taxNumber', 'taxNumber', 0)">
-          <span class="element-icon">💼</span>
+          <span class="element-icon"><BriefcaseBusiness :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== 'taxNumber'" @dblclick.stop="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')">
             {{ taxNumber.code || t('elementList.elements.taxNumber') + '（' + t('elementList.status.notSet') + '）' }}
           </span>
@@ -143,19 +147,19 @@
           />
 <!--          <span class="element-type">税号</span>-->
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('taxNumber', 0)" :title="t('elementList.buttons.clear')">🗑️</button>
-            <button class="action-btn delete-btn" @click="deleteElement('taxNumber', 0)" title="删除">❌</button>
+            <button class="action-btn edit-btn" @click="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('taxNumber', 0)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn delete-btn" @click="deleteElement('taxNumber', 0)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'star' }"
              @click.stop="selectElement('star', 'star', 0)">
-          <span class="element-icon">⭐</span>
+          <span class="element-icon"><Star :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.star') }}</span>
           <span class="element-type">{{ drawStar.drawStar ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -163,10 +167,10 @@
              :key="`circle-all-${index}`"
              :class="{ active: selectedElement === `circle-${index}` }"
              @click.stop="selectElement(`circle-${index}`, 'circle', index)">
-          <span class="element-icon">⭕</span>
+          <span class="element-icon"><Circle :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.defaults.innerCircleIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('circle', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('circle', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -174,10 +178,10 @@
              :key="`image-${imageInfo.index}`"
              :class="{ active: selectedElement === `image-${imageInfo.index}` }"
              @click.stop="selectElement(`image-${imageInfo.index}`, 'image', imageInfo.index)">
-          <span class="element-icon">🖼️</span>
+          <span class="element-icon"><ImageIcon :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.defaults.imageIndex', { index: imageInfo.index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('image', imageInfo.index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('image', imageInfo.index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -185,10 +189,10 @@
              :key="line.id || `line-${index}`"
              :class="{ active: selectedElement === `line-${index}` }"
              @click.stop="selectElement(`line-${index}`, 'line', index)">
-          <span class="element-icon">{{ line.type === 'vertical' ? '↕️' : '↔️' }}</span>
+          <span class="element-icon"><ArrowUpDown v-if="line.type === 'vertical'" :size="18" :stroke-width="1.8" /><ArrowLeftRight v-else :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ line.type === 'vertical' ? t('elementList.defaults.verticalLineIndex', { index: index + 1 }) : t('elementList.defaults.horizontalLineIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('line', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('line', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -196,44 +200,44 @@
              :key="`svg-all-${svg.id || index}`"
              :class="{ active: selectedElement === `svg-${index}` }"
              @click.stop="selectElement(`svg-${index}`, 'svg', index)">
-          <span class="element-icon">🧩</span>
+          <span class="element-icon"><Puzzle :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ svg.name || t('elementList.defaults.svgIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('svg', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('svg', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'aging' }"
              @click.stop="selectElement('aging', 'aging', 0)">
-          <span class="element-icon">🕰️</span>
+          <span class="element-icon"><History :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.agingEffect') }}</span>
           <span class="element-type">{{ agingEffect.applyAging ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'roughEdge' }"
              @click.stop="selectElement('roughEdge', 'roughEdge', 0)">
-          <span class="element-icon">🌊</span>
+          <span class="element-icon"><Waves :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.roughEdge') }}</span>
           <span class="element-type">{{ roughEdge.drawRoughEdge ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'security' }"
              @click.stop="selectElement('security', 'security', 0)">
-          <span class="element-icon">🔒</span>
+          <span class="element-icon"><LockKeyhole :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.securityPattern') }}</span>
           <span class="element-type">{{ securityPattern.openSecurityPattern ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
         <div class="line-action-buttons">
           <button class="add-line-button" @click="addCompanyItem">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addCompany') }}</span>
           </button>
           <button class="add-line-button" @click="addStampTypeItem">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addStampType') }}</span>
           </button>
           <button class="add-line-button" @click="addCodeItem">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.elements.code') }}</span>
           </button>
         </div>
@@ -246,7 +250,7 @@
              :key="`company-${index}`"
              :class="{ active: selectedElement === `company-${index}` }"
              @click.stop="selectElement(`company-${index}`, 'company', index)">
-          <span class="element-icon">📝</span>
+          <span class="element-icon"><Building2 :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== `company-${index}`" @dblclick.stop="startEdit(`company-${index}`, 'company', index, company.companyName)">
             {{ company.companyName || t('elementList.defaults.companyNameIndex', { index: index + 1 }) }}
           </span>
@@ -261,9 +265,9 @@
             ref="editInputRef"
           />
           <div class="element-actions" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit(`company-${index}`, 'company', index, company.companyName)" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('company', index)" :title="t('elementList.buttons.clear')">🗑️</button>
-            <button class="action-btn delete-btn" @click="deleteElement('company', index)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn edit-btn" @click="startEdit(`company-${index}`, 'company', index, company.companyName)" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('company', index)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn delete-btn" @click="deleteElement('company', index)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -271,7 +275,7 @@
              :key="`stampType-${index}`"
              :class="{ active: selectedElement === `stampType-${index}` }"
              @click.stop="selectElement(`stampType-${index}`, 'stampType', index)">
-          <span class="element-icon">🏷️</span>
+          <span class="element-icon"><Tag :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== `stampType-${index}`" @dblclick.stop="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)">
             {{ type.stampType || t('elementList.defaults.stampTypeIndex', { index: index + 1 }) }}
           </span>
@@ -286,9 +290,9 @@
             ref="editInputRef"
           />
           <div class="element-actions" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('stampType', index)" :title="t('elementList.buttons.clear')">🗑️</button>
-            <button class="action-btn delete-btn" @click="deleteElement('stampType', index)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn edit-btn" @click="startEdit(`stampType-${index}`, 'stampType', index, type.stampType)" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('stampType', index)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn delete-btn" @click="deleteElement('stampType', index)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div
@@ -298,7 +302,7 @@
           :class="{ active: selectedElement === `code-${index}` }"
           @click.stop="selectElement(`code-${index}`, 'code', index)"
         >
-          <span class="element-icon">🔢</span>
+          <span class="element-icon"><Hash :size="18" :stroke-width="1.8" /></span>
           <span
             class="element-name"
             v-if="editingElement !== `code-${index}`"
@@ -321,18 +325,18 @@
               class="action-btn edit-btn"
               @click="startEdit(`code-${index}`, 'code', index, code.code || '')"
               :title="t('elementList.buttons.edit')"
-            >✏️</button>
+            ><Pencil :size="15" :stroke-width="1.9" /></button>
             <button
               class="action-btn clear-btn"
               @click="clearText('code', index)"
               :title="t('elementList.buttons.clear')"
-            >🗑️</button>
+            ><Eraser :size="15" :stroke-width="1.9" /></button>
           </div>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'taxNumber' }"
              @click.stop="selectElement('taxNumber', 'taxNumber', 0)">
-          <span class="element-icon">💼</span>
+          <span class="element-icon"><BriefcaseBusiness :size="18" :stroke-width="1.8" /></span>
           <span class="element-name" v-if="editingElement !== 'taxNumber'" @dblclick.stop="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')">
             {{ taxNumber.code || t('elementList.elements.taxNumber') + '（' + t('elementList.status.notSet') + '）' }}
           </span>
@@ -347,17 +351,17 @@
             ref="editInputRef"
           />
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn edit-btn" @click="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')" :title="t('elementList.buttons.edit')">✏️</button>
-            <button class="action-btn clear-btn" @click="clearText('taxNumber', 0)" :title="t('elementList.buttons.clear')">🗑️</button>
+            <button class="action-btn edit-btn" @click="startEdit('taxNumber', 'taxNumber', 0, taxNumber.code || '')" :title="t('elementList.buttons.edit')"><Pencil :size="15" :stroke-width="1.9" /></button>
+            <button class="action-btn clear-btn" @click="clearText('taxNumber', 0)" :title="t('elementList.buttons.clear')"><Eraser :size="15" :stroke-width="1.9" /></button>
           </div>
         </div>
         <div class="line-action-buttons">
           <button class="add-line-button" @click="addCompanyItem">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addCompany') }}</span>
           </button>
           <button class="add-line-button" @click="addStampTypeItem">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addStampType') }}</span>
           </button>
         </div>
@@ -368,11 +372,11 @@
         <div class="element-item"
              :class="{ active: selectedElement === 'star' }"
              @click.stop="selectElement('star', 'star', 0)">
-          <span class="element-icon">⭐</span>
+          <span class="element-icon"><Star :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.star') }}</span>
           <span class="element-type">{{ drawStar.drawStar ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -380,10 +384,10 @@
              :key="`circle-${index}`"
              :class="{ active: selectedElement === `circle-${index}` }"
              @click.stop="selectElement(`circle-${index}`, 'circle', index)">
-          <span class="element-icon">⭕</span>
+          <span class="element-icon"><Circle :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.defaults.innerCircleIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('circle', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('circle', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -391,10 +395,10 @@
              :key="`image-figure-${imageInfo.index}`"
              :class="{ active: selectedElement === `image-${imageInfo.index}` }"
              @click.stop="selectElement(`image-${imageInfo.index}`, 'image', imageInfo.index)">
-          <span class="element-icon">🖼️</span>
+          <span class="element-icon"><ImageIcon :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.defaults.imageIndex', { index: imageInfo.index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('image', imageInfo.index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('image', imageInfo.index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -402,10 +406,10 @@
              :key="`figure-line-${line.id || index}`"
              :class="{ active: selectedElement === `line-${index}` }"
              @click.stop="selectElement(`line-${index}`, 'line', index)">
-          <span class="element-icon">{{ line.type === 'vertical' ? '↕️' : '↔️' }}</span>
+          <span class="element-icon"><ArrowUpDown v-if="line.type === 'vertical'" :size="18" :stroke-width="1.8" /><ArrowLeftRight v-else :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ line.type === 'vertical' ? t('elementList.defaults.verticalLineIndex', { index: index + 1 }) : t('elementList.defaults.horizontalLineIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('line', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('line', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="element-item"
@@ -413,32 +417,32 @@
              :key="`figure-svg-${svg.id || index}`"
              :class="{ active: selectedElement === `svg-${index}` }"
              @click.stop="selectElement(`svg-${index}`, 'svg', index)">
-          <span class="element-icon">🧩</span>
+          <span class="element-icon"><Puzzle :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ svg.name || t('elementList.defaults.svgIndex', { index: index + 1 }) }}</span>
           <div class="element-actions show-always" @click.stop>
-            <button class="action-btn delete-btn" @click="deleteElement('svg', index)" title="删除">❌</button>
+            <button class="action-btn delete-btn" @click="deleteElement('svg', index)" title="删除"><X :size="16" :stroke-width="2.2" /></button>
           </div>
         </div>
         <div class="line-action-buttons">
           <button class="add-line-button" @click="addLine('horizontal')">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addHorizontalLine') }}</span>
           </button>
           <button class="add-line-button" @click="addLine('vertical')">
-            <span class="add-icon">➕</span>
+            <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
             <span>{{ t('elementList.buttons.addVerticalLine') }}</span>
           </button>
         </div>
         <button class="add-image-button" @click="addImage">
-          <span class="add-icon">➕</span>
+          <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
           <span>{{ t('elementList.buttons.addImage') }}</span>
         </button>
         <button class="add-image-button" @click="addInnerCircle">
-          <span class="add-icon">➕</span>
+          <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
           <span>{{ t('elementList.buttons.addInnerCircle') }}</span>
         </button>
         <button class="add-image-button" @click="triggerSvgUpload">
-          <span class="add-icon">➕</span>
+          <span class="add-icon"><Plus :size="16" :stroke-width="2" /></span>
           <span>{{ t('elementList.buttons.uploadSvg') }}</span>
         </button>
       </div>
@@ -448,25 +452,32 @@
         <div class="element-item"
              :class="{ active: selectedElement === 'aging' }"
              @click.stop="selectElement('aging', 'aging', 0)">
-          <span class="element-icon">🕰️</span>
+          <span class="element-icon"><History :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.agingEffect') }}</span>
           <span class="element-type">{{ agingEffect.applyAging ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'roughEdge' }"
              @click.stop="selectElement('roughEdge', 'roughEdge', 0)">
-          <span class="element-icon">🌊</span>
+          <span class="element-icon"><Waves :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.roughEdge') }}</span>
           <span class="element-type">{{ roughEdge.drawRoughEdge ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
         <div class="element-item"
              :class="{ active: selectedElement === 'security' }"
              @click.stop="selectElement('security', 'security', 0)">
-          <span class="element-icon">🔒</span>
+          <span class="element-icon"><LockKeyhole :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.securityPattern') }}</span>
           <span class="element-type">{{ securityPattern.openSecurityPattern ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
         </div>
       </div>
+    </div>
+    <div class="library-footer">
+      <button class="add-new-button" type="button" @click="emit('openAddMenu')">
+        <Plus :size="15" :stroke-width="2" />
+        <span>{{ t('elementList.buttons.addElement') }}</span>
+        <ChevronDown class="add-new-chevron" :size="14" :stroke-width="1.9" />
+      </button>
     </div>
   </div>
 </template>
@@ -476,6 +487,27 @@ import { ref, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { IDrawStampConfig, IDrawImage, ILineConfig, ISvgShape, ICompany, IStampType } from '../../DrawStampTypes'
 import { useStampStore } from '../../stores/stampStore'
+import {
+  Settings,
+  Building2,
+  Tag,
+  Hash,
+  BriefcaseBusiness,
+  Star,
+  Circle,
+  Image as ImageIcon,
+  ArrowUpDown,
+  ArrowLeftRight,
+  Puzzle,
+  History,
+  Waves,
+  LockKeyhole,
+  Plus,
+  ChevronDown,
+  Pencil,
+  Eraser,
+  X
+} from 'lucide-vue-next'
 
 const { t } = useI18n()
 
@@ -489,6 +521,7 @@ const emit = defineEmits<{
   (e: 'selectElement', elementId: string, elementType: string, index: number): void
   (e: 'updateConfig'): void
   (e: 'refresh'): void
+  (e: 'openAddMenu'): void
 }>()
 
 const activeTab = ref<'all' | 'text' | 'figure' | 'effect'>('all')
@@ -538,6 +571,18 @@ const svgList = computed(() => config.value.svgList || [])
 const agingEffect = computed(() => config.value.agingEffect || { applyAging: false })
 const roughEdge = computed(() => config.value.roughEdge || { drawRoughEdge: false })
 const securityPattern = computed(() => config.value.securityPattern || { openSecurityPattern: false })
+const layerCount = computed(() => 1 +
+  companyList.value.length +
+  stampTypeList.value.length +
+  stampCodeList.value.length +
+  1 +
+  1 +
+  innerCircleList.value.length +
+  visibleImages.value.length +
+  lineList.value.length +
+  svgList.value.length +
+  3
+)
 
 const selectElement = (elementId: string, elementType: string, index: number) => {
   selectedElement.value = elementId
@@ -978,11 +1023,13 @@ defineExpose({
 <style scoped>
 .element-list-panel {
   width: 300px;
+  flex-shrink: 0;
   background: white;
   border-right: 1px solid #e0e0e0;
   display: flex;
   flex-direction: column;
-  height: 60vh;
+  height: 100%;
+  min-height: 0;
   background-color: #f2f2f2;
 }
 
@@ -1061,8 +1108,19 @@ defineExpose({
 }
 
 .element-icon {
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #6b7280;
   flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.element-item:hover .element-icon,
+.element-item.active .element-icon {
+  color: #1677ff;
 }
 
 .element-name {
@@ -1103,6 +1161,7 @@ defineExpose({
   cursor: pointer;
   padding: 4px;
   font-size: 14px;
+  color: #6b7280;
   border-radius: 4px;
   transition: all 0.2s;
   display: flex;
@@ -1165,7 +1224,17 @@ defineExpose({
 }
 
 .add-icon {
-  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.element-icon :deep(svg),
+.action-btn :deep(svg),
+.add-icon :deep(svg) {
+  display: block;
 }
 
 .action-btn:hover {
@@ -1174,24 +1243,302 @@ defineExpose({
 
 .edit-btn:hover {
   background: #e6f7ff;
+  color: #1677ff;
 }
 
 .clear-btn:hover {
   background: #fff7e6;
+  color: #d97706;
 }
 
 .delete-btn:hover {
   background: #fff1f0;
+  color: #ef4444;
 }
 
 .element-edit-input {
   flex: 1;
-  border: 1px solid #1890ff;
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 14px;
+  border: 1px solid #b53b2b;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12.5px;
   outline: none;
   background: white;
 }
-</style>
 
+/* Precision Atelier sidebar */
+.element-list-panel {
+  width: 292px;
+  background: #fbfaf7;
+  border-right: 1px solid #e5dfd4;
+  color: #1d2025;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.panel-header {
+  padding: 16px 16px 10px;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.panel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d2025;
+  letter-spacing: 0.01em;
+}
+
+.panel-subtitle {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #8b9098;
+  text-align: left;
+}
+
+.layer-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efebe3;
+  color: #8b9098;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.panel-tabs {
+  height: 36px;
+  margin: 0 16px 12px;
+  padding: 3px;
+  gap: 3px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 10px;
+  background: #efebe3;
+}
+
+.tab-button {
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8b9098;
+  line-height: 30px;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab-button:hover {
+  background: transparent;
+  color: #505762;
+}
+
+.tab-button.active {
+  background: #ffffff;
+  color: #8f2b1f;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(29, 32, 37, 0.08);
+}
+
+.panel-content {
+  padding: 10px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #d8d1c6 transparent;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: #d8d1c6;
+  border-radius: 999px;
+}
+
+.element-category {
+  gap: 4px;
+}
+
+.element-item {
+  min-height: 42px;
+  padding: 0 8px;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.element-item:hover {
+  background: #f5f2eb;
+  border-color: #eae4da;
+  transform: translateX(1px);
+}
+
+.element-item.active {
+  background: #f7e8e3;
+  border-color: rgba(181, 59, 43, 0.4);
+}
+
+.element-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #efebe1;
+  color: #505762;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.element-item:hover .element-icon {
+  color: #8f2b1f;
+}
+
+.element-item.active .element-icon {
+  background: #b53b2b;
+  color: #fff8f2;
+}
+
+.element-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1d2025;
+}
+
+.element-item.active .element-name {
+  color: #8f2b1f;
+  font-weight: 600;
+}
+
+.element-type {
+  padding: 0;
+  background: transparent;
+  color: #8b9098;
+  font-size: 10px;
+}
+
+.element-actions {
+  gap: 2px;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.element-item:hover .element-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.element-actions.show-always {
+  opacity: 0;
+  transform: translateX(4px);
+}
+
+.element-item:hover .element-actions.show-always {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.action-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  color: #8b9098;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.edit-btn:hover {
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
+.clear-btn:hover {
+  background: #fff7e6;
+  color: #d97706;
+}
+
+.delete-btn:hover {
+  background: #fff1f0;
+  color: #ef4444;
+}
+
+.line-action-buttons,
+.add-image-button {
+  display: none;
+}
+
+.library-footer {
+  flex-shrink: 0;
+  padding: 12px 14px 14px;
+  border-top: 1px solid #e5dfd4;
+  background: #fbfaf7;
+}
+
+.add-new-button {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: #1d2025;
+  color: #f8f4ec;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
+}
+
+.add-new-button:hover {
+  background: #2b3038;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(29, 32, 37, 0.16);
+}
+
+.add-new-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.add-new-button:focus-visible {
+  outline: 2px solid #b53b2b;
+  outline-offset: 2px;
+}
+
+.add-new-chevron {
+  color: #b8bdc6;
+  transition: transform 0.18s ease;
+}
+
+.add-new-button:hover .add-new-chevron {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .element-item,
+  .element-icon,
+  .element-actions,
+  .tab-button,
+  .action-btn,
+  .add-new-button,
+  .add-new-chevron {
+    transition: none;
+  }
+}
+</style>

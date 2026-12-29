@@ -1,0 +1,4026 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "页面 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WZB76",
+          "x": 0,
+          "y": 0,
+          "name": "印章工作台 · Precision Atelier",
+          "width": 1600,
+          "height": 1000,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "gXoSS",
+              "name": "Top Command Bar",
+              "width": "fill_container",
+              "height": 64,
+              "fill": "$topbar",
+              "padding": [
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rBF2K",
+                  "name": "Brand Cluster",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gYnQ4",
+                      "name": "Seal Mark",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$cinnabar",
+                      "cornerRadius": 9,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cM4bp",
+                          "name": "Seal Glyph",
+                          "fill": "#FFF8F2",
+                          "fontFamily": "$fontDisplay",
+                          "fontSize": 19,
+                          "fontWeight": "700",
+                          "content": "印"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vnd90",
+                      "name": "Brand Wordmark",
+                      "layout": "vertical",
+                      "gap": -2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Dn3t5",
+                          "name": "Brand Name",
+                          "fill": "#FAF6EF",
+                          "fontFamily": "$fontDisplay",
+                          "fontSize": 19,
+                          "fontWeight": "700",
+                          "content": "印匠"
+                        },
+                        {
+                          "type": "text",
+                          "id": "UQA9H",
+                          "name": "Brand Latin",
+                          "fill": "$topbarMuted",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 8,
+                          "fontWeight": "600",
+                          "letterSpacing": 2,
+                          "content": "SEAL STUDIO"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "gvVHV",
+                      "name": "Brand Divider",
+                      "width": 1,
+                      "height": 28,
+                      "fill": "$topbarLine"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RP79F",
+                      "name": "Document Meta",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bfPUf",
+                          "name": "Document Name",
+                          "fill": "#F4F1EA",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 14,
+                          "fontWeight": "600",
+                          "content": "合同专用章"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FEFYs",
+                          "name": "Save State",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "wS3vq",
+                              "name": "Saved Dot",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$success"
+                            },
+                            {
+                              "type": "text",
+                              "id": "nh4MX",
+                              "name": "Save State Text",
+                              "fill": "$topbarMuted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "content": "本地草稿 · 已保存"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J2srA",
+                  "name": "Command Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f6qvg7",
+                      "name": "Add Element",
+                      "height": 36,
+                      "fill": "$cinnabar",
+                      "cornerRadius": 8,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "d9juoR",
+                          "name": "Add Icon",
+                          "width": 16,
+                          "height": 16,
+                          "library": "lucide",
+                          "icon": "plus",
+                          "fill": "#FFF8F2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "PPW1O",
+                          "name": "Add Label",
+                          "fill": "#FFF8F2",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 12.5,
+                          "fontWeight": "600",
+                          "content": "添加元素"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "BQUky",
+                          "name": "Add Chevron",
+                          "width": 14,
+                          "height": 14,
+                          "library": "lucide",
+                          "icon": "chevron-down",
+                          "fill": "#FFF8F2"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hxi7d",
+                      "name": "Import Template",
+                      "height": 36,
+                      "stroke": "$topGhostLine",
+                      "strokeWidth": 1,
+                      "fill": "$topGhost",
+                      "cornerRadius": 8,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "PiVM3",
+                          "name": "Import Icon",
+                          "width": 15,
+                          "height": 15,
+                          "library": "lucide",
+                          "icon": "file-input",
+                          "fill": "#D4D9E1"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nC5qW",
+                          "name": "Import Label",
+                          "fill": "#D4D9E1",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "导入模板"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sibmH",
+                      "name": "Export Template",
+                      "height": 36,
+                      "stroke": "$topGhostLine",
+                      "strokeWidth": 1,
+                      "fill": "$topGhost",
+                      "cornerRadius": 8,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "eTAfc",
+                          "name": "Export Icon",
+                          "width": 15,
+                          "height": 15,
+                          "library": "lucide",
+                          "icon": "file-output",
+                          "fill": "#D4D9E1"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gdT4d",
+                          "name": "Export Label",
+                          "fill": "#D4D9E1",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "导出模板"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "Zv8h7",
+                      "name": "Action Divider",
+                      "width": 1,
+                      "height": 24,
+                      "fill": "$topbarLine"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AwiKo",
+                      "name": "Download Stamp",
+                      "height": 36,
+                      "fill": "#F4EFE6",
+                      "cornerRadius": 8,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YWsyV",
+                          "name": "Download Icon",
+                          "width": 15,
+                          "height": 15,
+                          "library": "lucide",
+                          "icon": "download",
+                          "fill": "$ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mQnif",
+                          "name": "Download Label",
+                          "fill": "$ink",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 12.5,
+                          "fontWeight": "600",
+                          "content": "下载印章"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "f0j3Ya",
+              "name": "Workbench Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "$bg",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IPAut",
+                  "name": "Element Library",
+                  "width": 292,
+                  "height": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1
+                  },
+                  "strokeAlignment": "inner",
+                  "fill": "$surface",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N81zwl",
+                      "name": "Library Header",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "padding": [
+                        16,
+                        16,
+                        10,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "wTafV",
+                          "name": "Library Title Row",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SeBiz",
+                              "name": "Library Title",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 16,
+                              "fontWeight": "700",
+                              "content": "元素"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "V4EoYZ",
+                              "name": "Layer Count",
+                              "fill": "#EFEBE3",
+                              "cornerRadius": 99,
+                              "padding": [
+                                2,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "epQPg",
+                                  "name": "Layer Count Text",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 10.5,
+                                  "fontWeight": "500",
+                                  "content": "11 个图层"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "mKXQd",
+                          "name": "Library Subtitle",
+                          "fill": "$muted",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "管理印章内容与视觉效果"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AgHvf",
+                      "name": "Category Tabs Wrap",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        0,
+                        16,
+                        12,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "k9HoF",
+                          "name": "Category Tabs",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "#EFEBE3",
+                          "cornerRadius": 10,
+                          "gap": 3,
+                          "padding": 3,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ADA3e",
+                              "name": "Tab 全部",
+                              "width": "fill_container",
+                              "height": 30,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#1D202512",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 1
+                                },
+                                "blur": 3
+                              },
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "fill": "$paper",
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gGDIU",
+                                  "name": "Tab Label 全部",
+                                  "fill": "$cinnabarDark",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "全部"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FSyJ4",
+                              "name": "Tab 文字",
+                              "width": "fill_container",
+                              "height": 30,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GRrWq",
+                                  "name": "Tab Label 文字",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "content": "文字"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Y6ygGE",
+                              "name": "Tab 图形",
+                              "width": "fill_container",
+                              "height": 30,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ypQ4P",
+                                  "name": "Tab Label 图形",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "content": "图形"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AHXA9",
+                              "name": "Tab 效果",
+                              "width": "fill_container",
+                              "height": 30,
+                              "cornerRadius": 8,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "F6Nu5",
+                                  "name": "Tab Label 效果",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "500",
+                                  "content": "效果"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "qVQz0",
+                      "name": "Library Rule",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V8WTZ",
+                      "name": "Layer List",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CqafM",
+                          "name": "Section 画布设置",
+                          "width": "fill_container",
+                          "padding": [
+                            8,
+                            6,
+                            4,
+                            6
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YSjID",
+                              "name": "Section Label 画布设置",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "600",
+                              "letterSpacing": 1.1,
+                              "content": "画布设置"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YvgJd",
+                          "name": "Layer Row 基础设置",
+                          "width": "fill_container",
+                          "height": 42,
+                          "stroke": "#B53B2B66",
+                          "strokeWidth": 1,
+                          "fill": "$cinnabarSoft",
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LaYmM",
+                              "name": "Icon Tile 基础设置",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "$cinnabar",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "vn6O2",
+                                  "name": "Row Icon 基础设置",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "sliders-horizontal",
+                                  "fill": "#FFF8F2"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "h8Xkmo",
+                              "name": "Row Name 基础设置",
+                              "width": "fill_container",
+                              "fill": "$cinnabarDark",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "600",
+                              "content": "基础设置",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hQBeS",
+                              "name": "Type Badge 基础设置",
+                              "fill": "#FFFFFF80",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ypzKA",
+                                  "name": "Badge Text 基础设置",
+                                  "fill": "$cinnabarDark",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 9.5,
+                                  "fontWeight": "normal",
+                                  "content": "全局"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "X8QoMX",
+                          "name": "Section 文字元素",
+                          "width": "fill_container",
+                          "padding": [
+                            8,
+                            6,
+                            4,
+                            6
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NbOIk",
+                              "name": "Section Label 文字元素",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "600",
+                              "letterSpacing": 1.1,
+                              "content": "文字元素"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "X3Ni8",
+                          "name": "Layer Row 示例科技有限公司",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "vYToc",
+                              "name": "Icon Tile 示例科技有限公司",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "dGDtm",
+                                  "name": "Row Icon 示例科技有限公司",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "building-2",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "sjWM0",
+                              "name": "Row Name 示例科技有限公司",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "示例科技有限公司",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "JVaMu",
+                              "name": "Type Badge 示例科技有限公司",
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZAxPg",
+                                  "name": "Badge Text 示例科技有限公司",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 9.5,
+                                  "fontWeight": "normal",
+                                  "content": "文字"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T97kY",
+                              "name": "Row Actions 示例科技有限公司",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "a6c7VD",
+                                  "name": "Action pencil 示例科技有限公司",
+                                  "width": 13,
+                                  "height": 13,
+                                  "library": "lucide",
+                                  "icon": "pencil",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Va0tR",
+                                  "name": "Action eraser 示例科技有限公司",
+                                  "width": 13,
+                                  "height": 13,
+                                  "library": "lucide",
+                                  "icon": "eraser",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "YPhat",
+                                  "name": "Action x 示例科技有限公司",
+                                  "width": 13,
+                                  "height": 13,
+                                  "library": "lucide",
+                                  "icon": "x",
+                                  "fill": "$muted"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WZR15",
+                          "name": "Layer Row 合同专用章",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xj5Bu",
+                              "name": "Icon Tile 合同专用章",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "xjIK7",
+                                  "name": "Row Icon 合同专用章",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "tag",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ibaxo",
+                              "name": "Row Name 合同专用章",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "合同专用章",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XznKn",
+                              "name": "Type Badge 合同专用章",
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gq3zv",
+                                  "name": "Badge Text 合同专用章",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 9.5,
+                                  "fontWeight": "normal",
+                                  "content": "文字"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gyKZO",
+                          "name": "Layer Row 1101080123456",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "UV0eH",
+                              "name": "Icon Tile 1101080123456",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "AEbop",
+                                  "name": "Row Icon 1101080123456",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "hash",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "gyrk0",
+                              "name": "Row Name 1101080123456",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "1101080123456",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wxEnV",
+                              "name": "Type Badge 1101080123456",
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NSoO3",
+                                  "name": "Badge Text 1101080123456",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 9.5,
+                                  "fontWeight": "normal",
+                                  "content": "编码"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "eURfk",
+                          "name": "Layer Row 税号未设置",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "RMB49",
+                              "name": "Icon Tile 税号未设置",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "pYtYH",
+                                  "name": "Row Icon 税号未设置",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "briefcase-business",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "agKjP",
+                              "name": "Row Name 税号未设置",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "税号未设置",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SMKzF",
+                              "name": "Type Badge 税号未设置",
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZdyQp",
+                                  "name": "Badge Text 税号未设置",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 9.5,
+                                  "fontWeight": "normal",
+                                  "content": "税号"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OnV2U",
+                          "name": "Section 图形与效果",
+                          "width": "fill_container",
+                          "padding": [
+                            8,
+                            6,
+                            4,
+                            6
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W9jjt",
+                              "name": "Section Label 图形与效果",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "600",
+                              "letterSpacing": 1.1,
+                              "content": "图形与效果"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bdySM",
+                          "name": "Layer Row 五角星",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LPLrm",
+                              "name": "Icon Tile 五角星",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ViiSf",
+                                  "name": "Row Icon 五角星",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "star",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "UcnhJ",
+                              "name": "Row Name 五角星",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "五角星",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "EttbW",
+                              "name": "Status 五角星",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "已启用"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dmWT9",
+                          "name": "Layer Row 内圈 01",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "sCREq",
+                              "name": "Icon Tile 内圈 01",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "h5b5tU",
+                                  "name": "Row Icon 内圈 01",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "circle",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "NfsT0",
+                              "name": "Row Name 内圈 01",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "内圈 01",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "W01bod",
+                          "name": "Layer Row 图片 01",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GCRgo",
+                              "name": "Icon Tile 图片 01",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "MfzV4",
+                                  "name": "Row Icon 图片 01",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "image",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "IzYF0",
+                              "name": "Row Name 图片 01",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "图片 01",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U1sxlw",
+                          "name": "Layer Row 做旧效果",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "aLuF7",
+                              "name": "Icon Tile 做旧效果",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "QGuvW",
+                                  "name": "Row Icon 做旧效果",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "history",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ljVux",
+                              "name": "Row Name 做旧效果",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "做旧效果",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "v2eykD",
+                              "name": "Status 做旧效果",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "未启用"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zz8NU",
+                          "name": "Layer Row 防伪纹路",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "OKctO",
+                              "name": "Icon Tile 防伪纹路",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "kfrIw",
+                                  "name": "Row Icon 防伪纹路",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "lock-keyhole",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ak9O7",
+                              "name": "Row Name 防伪纹路",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "防伪纹路",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "pPVLP",
+                              "name": "Status 防伪纹路",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "已启用"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F8vw6",
+                          "name": "Layer Row 毛边效果",
+                          "width": "fill_container",
+                          "height": 42,
+                          "cornerRadius": 8,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "WG5jG",
+                              "name": "Icon Tile 毛边效果",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "#EFEAE1",
+                              "cornerRadius": 7,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "KrgVy",
+                                  "name": "Row Icon 毛边效果",
+                                  "width": 15,
+                                  "height": 15,
+                                  "library": "lucide",
+                                  "icon": "waves",
+                                  "fill": "$inkSoft"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "l9TTjw",
+                              "name": "Row Name 毛边效果",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "毛边效果",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bs34C",
+                              "name": "Status 毛边效果",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "已启用"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uum9I",
+                      "name": "Library Footer",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        12,
+                        14,
+                        14,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "QHAWJ",
+                          "name": "Footer Rule",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$line"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Mucg1",
+                          "name": "Add New Element",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ink",
+                          "cornerRadius": 9,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "o8wbqR",
+                              "name": "Bottom Add Icon",
+                              "width": 15,
+                              "height": 15,
+                              "library": "lucide",
+                              "icon": "plus",
+                              "fill": "#F8F4EC"
+                            },
+                            {
+                              "type": "text",
+                              "id": "sQ5rJ",
+                              "name": "Bottom Add Label",
+                              "fill": "#F8F4EC",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12.5,
+                              "fontWeight": "600",
+                              "content": "添加新元素"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "AvHK4",
+                              "name": "Bottom Add Chevron",
+                              "width": 14,
+                              "height": 14,
+                              "library": "lucide",
+                              "icon": "chevron-down",
+                              "fill": "#B8BDC6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IB11d",
+                  "name": "Canvas Column",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$bg",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kdkbg",
+                      "name": "Canvas Header",
+                      "width": "fill_container",
+                      "height": 40,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "strokeAlignment": "inner",
+                      "fill": "#F8F5EF",
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "i3raAz",
+                          "name": "Canvas Header Left",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Z8n8nL",
+                              "name": "Canvas Header Icon",
+                              "width": 15,
+                              "height": 15,
+                              "library": "lucide",
+                              "icon": "scan-line",
+                              "fill": "$inkSoft"
+                            },
+                            {
+                              "type": "text",
+                              "id": "CQTMA",
+                              "name": "Canvas Header Title",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "画布预览"
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "pWzVt",
+                              "name": "Canvas Header Divider",
+                              "width": 1,
+                              "height": 14,
+                              "fill": "$lineStrong"
+                            },
+                            {
+                              "type": "text",
+                              "id": "vBft8",
+                              "name": "Canvas Header Hint",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "content": "画布 01"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fcCxB",
+                          "name": "Canvas Header Right",
+                          "gap": 7,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "z6Lww",
+                              "name": "Live Dot",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$success"
+                            },
+                            {
+                              "type": "text",
+                              "id": "j6yEl",
+                              "name": "Live Text",
+                              "fill": "$muted",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "content": "实时预览"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oyLTN",
+                      "name": "Canvas Surface",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#FFFEFB",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "BLOU8",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Top Ruler Band",
+                          "width": 964,
+                          "height": 80,
+                          "fill": "$ruler"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "UTThg",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Left Ruler Band",
+                          "width": 80,
+                          "height": 858,
+                          "fill": "$ruler"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "hMLjh",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Corner Block",
+                          "width": 80,
+                          "height": 80,
+                          "fill": "#E1DACD"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "oqoTW",
+                          "x": 80,
+                          "y": 79,
+                          "name": "Top Ruler Edge",
+                          "width": 884,
+                          "height": 1,
+                          "fill": "#D8D0C3"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FLogf",
+                          "x": 79,
+                          "y": 80,
+                          "name": "Left Ruler Edge",
+                          "width": 1,
+                          "height": 778,
+                          "fill": "#D8D0C3"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "YssWZ",
+                          "x": 80,
+                          "y": 60,
+                          "name": "Ruler Tick X0",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ULKFn",
+                          "x": 84,
+                          "y": 28,
+                          "name": "Ruler Label X0",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "0"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "omWK1",
+                          "x": 130,
+                          "y": 69,
+                          "name": "Ruler Tick X1",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "wZhFF",
+                          "x": 180,
+                          "y": 60,
+                          "name": "Ruler Tick X2",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "S2QOlg",
+                          "x": 184,
+                          "y": 28,
+                          "name": "Ruler Label X2",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "10"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ZEjxd",
+                          "x": 230,
+                          "y": 69,
+                          "name": "Ruler Tick X3",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "kQ0jV",
+                          "x": 280,
+                          "y": 60,
+                          "name": "Ruler Tick X4",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gQUAR",
+                          "x": 284,
+                          "y": 28,
+                          "name": "Ruler Label X4",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "20"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "lBb2Z",
+                          "x": 330,
+                          "y": 69,
+                          "name": "Ruler Tick X5",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "q99LV1",
+                          "x": 380,
+                          "y": 60,
+                          "name": "Ruler Tick X6",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iY7WI",
+                          "x": 384,
+                          "y": 28,
+                          "name": "Ruler Label X6",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "30"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "S002di",
+                          "x": 430,
+                          "y": 69,
+                          "name": "Ruler Tick X7",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "oUWCZ",
+                          "x": 480,
+                          "y": 60,
+                          "name": "Ruler Tick X8",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "goBc7",
+                          "x": 484,
+                          "y": 28,
+                          "name": "Ruler Label X8",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "40"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "LTg0K",
+                          "x": 530,
+                          "y": 69,
+                          "name": "Ruler Tick X9",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "i4j8r",
+                          "x": 580,
+                          "y": 60,
+                          "name": "Ruler Tick X10",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u0Zy0",
+                          "x": 584,
+                          "y": 28,
+                          "name": "Ruler Label X10",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "50"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "T9X0w",
+                          "x": 630,
+                          "y": 69,
+                          "name": "Ruler Tick X11",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "RPE5L",
+                          "x": 680,
+                          "y": 60,
+                          "name": "Ruler Tick X12",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fJ8bh",
+                          "x": 684,
+                          "y": 28,
+                          "name": "Ruler Label X12",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "60"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Q7Mex",
+                          "x": 730,
+                          "y": 69,
+                          "name": "Ruler Tick X13",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "WSjZw",
+                          "x": 780,
+                          "y": 60,
+                          "name": "Ruler Tick X14",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RtTGx",
+                          "x": 784,
+                          "y": 28,
+                          "name": "Ruler Label X14",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "70"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "UK0IR",
+                          "x": 830,
+                          "y": 69,
+                          "name": "Ruler Tick X15",
+                          "width": 1,
+                          "height": 11,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "C89uEu",
+                          "x": 880,
+                          "y": 60,
+                          "name": "Ruler Tick X16",
+                          "width": 1,
+                          "height": 20,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Qn0re",
+                          "x": 884,
+                          "y": 28,
+                          "name": "Ruler Label X16",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "80"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "uUGkW",
+                          "x": 60,
+                          "y": 80,
+                          "name": "Ruler Tick Y0",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LnGl8",
+                          "x": 34,
+                          "y": 75,
+                          "name": "Ruler Label Y0",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "0"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "O6jM4",
+                          "x": 69,
+                          "y": 130,
+                          "name": "Ruler Tick Y1",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "HIE6D",
+                          "x": 60,
+                          "y": 180,
+                          "name": "Ruler Tick Y2",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tmTxO",
+                          "x": 34,
+                          "y": 175,
+                          "name": "Ruler Label Y2",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "10"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "YP1MO",
+                          "x": 69,
+                          "y": 230,
+                          "name": "Ruler Tick Y3",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "yrup4",
+                          "x": 60,
+                          "y": 280,
+                          "name": "Ruler Tick Y4",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FORWI",
+                          "x": 34,
+                          "y": 275,
+                          "name": "Ruler Label Y4",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "20"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "vN7kE",
+                          "x": 69,
+                          "y": 330,
+                          "name": "Ruler Tick Y5",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "dHT9C",
+                          "x": 60,
+                          "y": 380,
+                          "name": "Ruler Tick Y6",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "m3ibU",
+                          "x": 34,
+                          "y": 375,
+                          "name": "Ruler Label Y6",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "30"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "m6VtOv",
+                          "x": 69,
+                          "y": 430,
+                          "name": "Ruler Tick Y7",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "CqwiT",
+                          "x": 60,
+                          "y": 480,
+                          "name": "Ruler Tick Y8",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "q26lLz",
+                          "x": 34,
+                          "y": 475,
+                          "name": "Ruler Label Y8",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "40"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "L3v3dL",
+                          "x": 69,
+                          "y": 530,
+                          "name": "Ruler Tick Y9",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "tjqls",
+                          "x": 60,
+                          "y": 580,
+                          "name": "Ruler Tick Y10",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tcx6I",
+                          "x": 34,
+                          "y": 575,
+                          "name": "Ruler Label Y10",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "50"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "gkNeA",
+                          "x": 69,
+                          "y": 630,
+                          "name": "Ruler Tick Y11",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "TiaYQ",
+                          "x": 60,
+                          "y": 680,
+                          "name": "Ruler Tick Y12",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Kw4DL",
+                          "x": 34,
+                          "y": 675,
+                          "name": "Ruler Label Y12",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "60"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "mU7Uw",
+                          "x": 69,
+                          "y": 730,
+                          "name": "Ruler Tick Y13",
+                          "width": 11,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "VtwBZ",
+                          "x": 60,
+                          "y": 780,
+                          "name": "Ruler Tick Y14",
+                          "width": 20,
+                          "height": 1,
+                          "fill": "#A89E8E"
+                        },
+                        {
+                          "type": "text",
+                          "id": "vjpDe",
+                          "x": 34,
+                          "y": 775,
+                          "name": "Ruler Label Y14",
+                          "fill": "#8E8475",
+                          "fontFamily": "$fontMono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal",
+                          "content": "70"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "N6RXx8",
+                          "x": 90,
+                          "y": 74,
+                          "name": "Fine Tick X1",
+                          "width": 1,
+                          "height": 6,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "lhyoQ",
+                          "x": 74,
+                          "y": 90,
+                          "name": "Fine Tick Y1",
+                          "width": 6,
+                          "height": 1,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "B84AaF",
+                          "x": 100,
+                          "y": 74,
+                          "name": "Fine Tick X2",
+                          "width": 1,
+                          "height": 6,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "N8zb4",
+                          "x": 74,
+                          "y": 100,
+                          "name": "Fine Tick Y2",
+                          "width": 6,
+                          "height": 1,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "LYkPP",
+                          "x": 110,
+                          "y": 74,
+                          "name": "Fine Tick X3",
+                          "width": 1,
+                          "height": 6,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FmvoM",
+                          "x": 74,
+                          "y": 110,
+                          "name": "Fine Tick Y3",
+                          "width": 6,
+                          "height": 1,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "eGACH",
+                          "x": 120,
+                          "y": 74,
+                          "name": "Fine Tick X4",
+                          "width": 1,
+                          "height": 6,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "qlla7",
+                          "x": 74,
+                          "y": 120,
+                          "name": "Fine Tick Y4",
+                          "width": 6,
+                          "height": 1,
+                          "fill": "#B9B0A2"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "p8kiwx",
+                          "x": 80,
+                          "y": 279,
+                          "name": "Artboard Grid H1",
+                          "width": 884,
+                          "height": 1,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ynEWQ",
+                          "x": 80,
+                          "y": 489,
+                          "name": "Artboard Grid H2",
+                          "width": 884,
+                          "height": 1,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "LoPc3",
+                          "x": 80,
+                          "y": 699,
+                          "name": "Artboard Grid H3",
+                          "width": 884,
+                          "height": 1,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "JEnC1",
+                          "x": 302,
+                          "y": 80,
+                          "name": "Artboard Grid V1",
+                          "width": 1,
+                          "height": 778,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "bzrLx",
+                          "x": 522,
+                          "y": 80,
+                          "name": "Artboard Grid V2",
+                          "width": 1,
+                          "height": 778,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "LBvWa",
+                          "x": 742,
+                          "y": 80,
+                          "name": "Artboard Grid V3",
+                          "width": 1,
+                          "height": 778,
+                          "fill": "#EEE9DF"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zobXk",
+                          "x": 262,
+                          "y": 294,
+                          "name": "Seal Art Preview",
+                          "width": 520,
+                          "height": 390,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "seal-preview.png",
+                            "mode": "contain"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GVUD8",
+                          "x": 310,
+                          "y": 842,
+                          "name": "Canvas Hint",
+                          "width": 344,
+                          "height": 32,
+                          "fill": "#1D2025E8",
+                          "cornerRadius": 99,
+                          "gap": 7,
+                          "padding": [
+                            0,
+                            13
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "DzoN7",
+                              "name": "Move Hint Icon",
+                              "width": 13,
+                              "height": 13,
+                              "library": "lucide",
+                              "icon": "mouse-pointer-2",
+                              "fill": "#F8F4EC"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kd8iC",
+                              "name": "Move Hint Text",
+                              "fill": "#F8F4EC",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "content": "拖拽移动印章"
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "xHybE",
+                              "name": "Hint Divider",
+                              "width": 1,
+                              "height": 12,
+                              "fill": "#FFFFFF30"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "ORdPh",
+                              "name": "Zoom Hint Icon",
+                              "width": 13,
+                              "height": 13,
+                              "library": "lucide",
+                              "icon": "zoom-in",
+                              "fill": "#F8F4EC"
+                            },
+                            {
+                              "type": "text",
+                              "id": "zgSCf",
+                              "name": "Zoom Hint Text",
+                              "fill": "#F8F4EC",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "content": "Ctrl + 滚轮缩放"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "aoZY5",
+                  "name": "Inspector",
+                  "width": 344,
+                  "height": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "strokeAlignment": "inner",
+                  "fill": "$surface",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Uh6Go",
+                      "name": "Inspector Header",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 3,
+                      "padding": [
+                        16,
+                        18,
+                        12,
+                        18
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vump1",
+                          "name": "Inspector Title Row",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xsfyn",
+                              "name": "Inspector Title",
+                              "fill": "$ink",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 16,
+                              "fontWeight": "700",
+                              "content": "属性"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vLcrq",
+                              "name": "Selected Scope",
+                              "fill": "$cinnabarSoft",
+                              "cornerRadius": 99,
+                              "padding": [
+                                3,
+                                9
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "zXrrr",
+                                  "name": "Selected Scope Text",
+                                  "fill": "$cinnabarDark",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 10.5,
+                                  "fontWeight": "600",
+                                  "content": "基础设置"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "rTfdv",
+                          "name": "Inspector Subtitle",
+                          "fill": "$muted",
+                          "fontFamily": "$fontUi",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "规格、外观与位置微调"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "SSTNG",
+                      "name": "Inspector Rule",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S7PqS",
+                      "name": "Inspector Content",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        18,
+                        14,
+                        18
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GN2yZ",
+                          "name": "Size Presets",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qeki6",
+                              "name": "Section Header 尺寸预设",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FJkPo",
+                                  "name": "Section Title 尺寸预设",
+                                  "fill": "$ink",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "700",
+                                  "content": "尺寸预设"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BvTnH",
+                                  "name": "Section Hint 尺寸预设",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal",
+                                  "content": "常用规格"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FGl7K",
+                              "name": "Preset Row 1",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "K23jRC",
+                                  "name": "Preset 圆形 40",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$cinnabar",
+                                  "strokeWidth": 1,
+                                  "fill": "$cinnabarSoft",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "KlXfe",
+                                      "name": "Glyph 圆形 40",
+                                      "width": 15,
+                                      "height": 15,
+                                      "stroke": "$cinnabar",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "CtGQO",
+                                      "name": "Preset Label 圆形 40",
+                                      "fill": "$cinnabarDark",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "600",
+                                      "content": "圆形 40"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "RyNkd",
+                                  "name": "Preset 圆形 42",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "sMoj6",
+                                      "name": "Glyph 圆形 42",
+                                      "width": 15,
+                                      "height": 15,
+                                      "stroke": "$inkSoft",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "QfwuB",
+                                      "name": "Preset Label 圆形 42",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "500",
+                                      "content": "圆形 42"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "B5gGuY",
+                                  "name": "Preset 椭圆 40×30",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "LbGqA",
+                                      "name": "Glyph 椭圆 40×30",
+                                      "width": 20,
+                                      "height": 12,
+                                      "stroke": "$inkSoft",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "e1GQXU",
+                                      "name": "Preset Label 椭圆 40×30",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "500",
+                                      "content": "椭圆 40×30"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nEKQN",
+                              "name": "Preset Row 2",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "v9m6t",
+                                  "name": "Preset 竖椭圆 30×40",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "EJCTR",
+                                      "name": "Glyph 竖椭圆 30×40",
+                                      "width": 11,
+                                      "height": 19,
+                                      "stroke": "$inkSoft",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "BJXjM",
+                                      "name": "Preset Label 竖椭圆 30×40",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "500",
+                                      "content": "竖椭圆 30×40"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "WgrVX",
+                                  "name": "Preset 方章 20",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "tSLJY",
+                                      "name": "Glyph 方章 20",
+                                      "width": 14,
+                                      "height": 14,
+                                      "stroke": "$inkSoft",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "n4mQTt",
+                                      "name": "Preset Label 方章 20",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "500",
+                                      "content": "方章 20"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "G6A9G",
+                                  "name": "Preset 矩形 40×30",
+                                  "width": "fill_container",
+                                  "height": 54,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 9,
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "I68v7n",
+                                      "name": "Glyph 矩形 40×30",
+                                      "width": 20,
+                                      "height": 12,
+                                      "stroke": "$inkSoft",
+                                      "strokeWidth": 1.5,
+                                      "fill": "#00000000"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "th2af",
+                                      "name": "Preset Label 矩形 40×30",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "500",
+                                      "content": "矩形 40×30"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "n3Z0y",
+                          "name": "Section Divider",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$line"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RWrLc",
+                          "name": "Dimensions",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "mIGhn",
+                              "name": "Section Header 印章尺寸",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Hoyeq",
+                                  "name": "Section Title 印章尺寸",
+                                  "fill": "$ink",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "700",
+                                  "content": "印章尺寸"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AKYG6",
+                                  "name": "Section Hint 印章尺寸",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal",
+                                  "content": "单位 mm"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aotAi",
+                              "name": "Dimension Inputs",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "VTr4q",
+                                  "name": "Field 宽",
+                                  "width": "fill_container",
+                                  "height": 40,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 8,
+                                  "gap": 6,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "t8YcnN",
+                                      "name": "Field Label 宽",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "宽"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "C3LAr",
+                                      "name": "Field Value 宽",
+                                      "width": "fill_container",
+                                      "fill": "$ink",
+                                      "fontFamily": "$fontMono",
+                                      "fontSize": 14,
+                                      "fontWeight": "600",
+                                      "textAlign": "right",
+                                      "content": "40",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "G1GkKq",
+                                      "name": "Field Unit 宽",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10,
+                                      "fontWeight": "normal",
+                                      "content": "mm"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "u1Ytp6",
+                                  "name": "Field 高",
+                                  "width": "fill_container",
+                                  "height": 40,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 8,
+                                  "gap": 6,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "UODm2",
+                                      "name": "Field Label 高",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "高"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "JZvpO",
+                                      "name": "Field Value 高",
+                                      "width": "fill_container",
+                                      "fill": "$ink",
+                                      "fontFamily": "$fontMono",
+                                      "fontSize": 14,
+                                      "fontWeight": "600",
+                                      "textAlign": "right",
+                                      "content": "40",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "gwxXY",
+                                      "name": "Field Unit 高",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 10,
+                                      "fontWeight": "normal",
+                                      "content": "mm"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "WPIhq",
+                          "name": "Section Divider",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$line"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s29k5K",
+                          "name": "Appearance",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zAPMp",
+                              "name": "Section Header 外观",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bgWML",
+                                  "name": "Section Title 外观",
+                                  "fill": "$ink",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "700",
+                                  "content": "外观"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xjPGH",
+                              "name": "Appearance Row 边框样式",
+                              "width": "fill_container",
+                              "height": 36,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "V03mM",
+                                  "name": "Appearance Label 边框样式",
+                                  "fill": "$inkSoft",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "边框样式"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "gF3OD",
+                                  "name": "Border Style Control",
+                                  "width": 150,
+                                  "height": 34,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 8,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "rDU3N",
+                                      "name": "Border Style Value",
+                                      "fill": "$ink",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal",
+                                      "content": "实线"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "D0VmY",
+                                      "name": "Border Style Chevron",
+                                      "width": 14,
+                                      "height": 14,
+                                      "library": "lucide",
+                                      "icon": "chevron-down",
+                                      "fill": "$muted"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nl0PD",
+                              "name": "Appearance Row 印章颜色",
+                              "width": "fill_container",
+                              "height": 36,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "f2Cwpu",
+                                  "name": "Appearance Label 印章颜色",
+                                  "fill": "$inkSoft",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "印章颜色"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xnJ0Z",
+                                  "name": "Color Control",
+                                  "width": 150,
+                                  "height": 34,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 8,
+                                  "gap": 8,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "yLBFM",
+                                      "name": "Color Swatch",
+                                      "width": 18,
+                                      "height": 18,
+                                      "fill": "$cinnabar",
+                                      "cornerRadius": 5
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "CwWEd",
+                                      "name": "Color Value",
+                                      "width": "fill_container",
+                                      "fill": "$ink",
+                                      "fontFamily": "$fontMono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "#B53B2B",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "UDngH",
+                                      "name": "Color Chevron",
+                                      "width": 14,
+                                      "height": 14,
+                                      "library": "lucide",
+                                      "icon": "chevron-down",
+                                      "fill": "$muted"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PCEuK",
+                              "name": "Appearance Row 印章形状",
+                              "width": "fill_container",
+                              "height": 36,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "k643uw",
+                                  "name": "Appearance Label 印章形状",
+                                  "fill": "$inkSoft",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "印章形状"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "IzPhw",
+                                  "name": "Shape Control",
+                                  "width": 150,
+                                  "height": 34,
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper",
+                                  "cornerRadius": 8,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "s6X2C8",
+                                      "name": "Shape Value",
+                                      "fill": "$ink",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal",
+                                      "content": "椭圆 / 圆形"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "Vb4zf",
+                                      "name": "Shape Chevron",
+                                      "width": 14,
+                                      "height": 14,
+                                      "library": "lucide",
+                                      "icon": "chevron-down",
+                                      "fill": "$muted"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yg7rM",
+                              "name": "Appearance Row 外圈边框",
+                              "width": "fill_container",
+                              "height": 36,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "QcQaP",
+                                  "name": "Appearance Label 外圈边框",
+                                  "fill": "$inkSoft",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "外圈边框"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "X9anjq",
+                                  "name": "Outer Border Switch",
+                                  "width": 38,
+                                  "height": 22,
+                                  "fill": "$cinnabar",
+                                  "cornerRadius": 11,
+                                  "padding": 2,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "anG9Y",
+                                      "name": "Switch Knob",
+                                      "width": 16,
+                                      "height": 16,
+                                      "fill": "#FFFFFF"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "NF9lm",
+                              "name": "Appearance Row 背景填充",
+                              "width": "fill_container",
+                              "height": 36,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "BNYOd",
+                                  "name": "Appearance Label 背景填充",
+                                  "fill": "$inkSoft",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "背景填充"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "pETJQ",
+                                  "name": "Fill Switch",
+                                  "width": 38,
+                                  "height": 22,
+                                  "fill": "#DCD6CA",
+                                  "cornerRadius": 11,
+                                  "padding": 2,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "cfP1p",
+                                      "name": "Fill Knob",
+                                      "width": 16,
+                                      "height": 16,
+                                      "fill": "#FFFFFF"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "EsNGs",
+                          "name": "Section Divider",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$line"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "o32UZo",
+                          "name": "Position Fine Tuning",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "XW23L",
+                              "name": "Section Header 位置微调",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "OWMJd",
+                                  "name": "Section Title 位置微调",
+                                  "fill": "$ink",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "700",
+                                  "content": "位置微调"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tGzwv",
+                                  "name": "Section Hint 位置微调",
+                                  "fill": "$muted",
+                                  "fontFamily": "$fontUi",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal",
+                                  "content": "可直接拖拽画布"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "A5Gh0y",
+                              "name": "Slider X 轴位置",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 5,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "iZJEJ",
+                                  "name": "Slider Header X 轴位置",
+                                  "width": "fill_container",
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ymmcg",
+                                      "name": "Slider Label X 轴位置",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "normal",
+                                      "content": "X 轴位置"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "k6Sb38",
+                                      "name": "Slider Value X 轴位置",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontMono",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "normal",
+                                      "content": "[ 0.0 mm ]"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "K7W2aS",
+                                  "name": "Slider Control X 轴位置",
+                                  "width": "fill_container",
+                                  "height": 26,
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "T7LFq",
+                                      "name": "Step minus X 轴位置",
+                                      "width": 24,
+                                      "height": 24,
+                                      "stroke": "$line",
+                                      "strokeWidth": 1,
+                                      "fill": "$paper",
+                                      "cornerRadius": 6,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "pNbEG",
+                                          "name": "Step Icon minus X 轴位置",
+                                          "width": 13,
+                                          "height": 13,
+                                          "library": "lucide",
+                                          "icon": "minus",
+                                          "fill": "$inkSoft"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "l7tlne",
+                                      "name": "Slider Track Wrap X 轴位置",
+                                      "width": 244,
+                                      "height": 20,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "hMPWX",
+                                          "x": 0,
+                                          "y": 8,
+                                          "name": "Track X 轴位置",
+                                          "width": 244,
+                                          "height": 4,
+                                          "fill": "#E8E2D8",
+                                          "cornerRadius": 2
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "olpgu",
+                                          "x": 0,
+                                          "y": 8,
+                                          "name": "Track Fill X 轴位置",
+                                          "width": 122,
+                                          "height": 4,
+                                          "fill": "$cinnabar",
+                                          "cornerRadius": 2
+                                        },
+                                        {
+                                          "type": "ellipse",
+                                          "id": "T5JTLc",
+                                          "x": 114,
+                                          "y": 2,
+                                          "name": "Track Knob X 轴位置",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$cinnabar",
+                                          "strokeWidth": 2,
+                                          "fill": "#FFFFFF"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "XL3o7",
+                                      "name": "Step plus X 轴位置",
+                                      "width": 24,
+                                      "height": 24,
+                                      "stroke": "$line",
+                                      "strokeWidth": 1,
+                                      "fill": "$paper",
+                                      "cornerRadius": 6,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "L5iF25",
+                                          "name": "Step Icon plus X 轴位置",
+                                          "width": 13,
+                                          "height": 13,
+                                          "library": "lucide",
+                                          "icon": "plus",
+                                          "fill": "$inkSoft"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "e05zG6",
+                              "name": "Slider Y 轴位置",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 5,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "jqSSI",
+                                  "name": "Slider Header Y 轴位置",
+                                  "width": "fill_container",
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "EWjD6",
+                                      "name": "Slider Label Y 轴位置",
+                                      "fill": "$inkSoft",
+                                      "fontFamily": "$fontUi",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "normal",
+                                      "content": "Y 轴位置"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "T5SeTM",
+                                      "name": "Slider Value Y 轴位置",
+                                      "fill": "$muted",
+                                      "fontFamily": "$fontMono",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "normal",
+                                      "content": "[ 0.0 mm ]"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "EdpCc",
+                                  "name": "Slider Control Y 轴位置",
+                                  "width": "fill_container",
+                                  "height": 26,
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "zmyJo",
+                                      "name": "Step minus Y 轴位置",
+                                      "width": 24,
+                                      "height": 24,
+                                      "stroke": "$line",
+                                      "strokeWidth": 1,
+                                      "fill": "$paper",
+                                      "cornerRadius": 6,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "Us760",
+                                          "name": "Step Icon minus Y 轴位置",
+                                          "width": 13,
+                                          "height": 13,
+                                          "library": "lucide",
+                                          "icon": "minus",
+                                          "fill": "$inkSoft"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "dxXgj",
+                                      "name": "Slider Track Wrap Y 轴位置",
+                                      "width": 244,
+                                      "height": 20,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "TxZ8A",
+                                          "x": 0,
+                                          "y": 8,
+                                          "name": "Track Y 轴位置",
+                                          "width": 244,
+                                          "height": 4,
+                                          "fill": "#E8E2D8",
+                                          "cornerRadius": 2
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "U9VzG",
+                                          "x": 0,
+                                          "y": 8,
+                                          "name": "Track Fill Y 轴位置",
+                                          "width": 122,
+                                          "height": 4,
+                                          "fill": "$cinnabar",
+                                          "cornerRadius": 2
+                                        },
+                                        {
+                                          "type": "ellipse",
+                                          "id": "LifTp",
+                                          "x": 114,
+                                          "y": 2,
+                                          "name": "Track Knob Y 轴位置",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$cinnabar",
+                                          "strokeWidth": 2,
+                                          "fill": "#FFFFFF"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "xeDxA",
+                                      "name": "Step plus Y 轴位置",
+                                      "width": 24,
+                                      "height": 24,
+                                      "stroke": "$line",
+                                      "strokeWidth": 1,
+                                      "fill": "$paper",
+                                      "cornerRadius": 6,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "k0DJVd",
+                                          "name": "Step Icon plus Y 轴位置",
+                                          "width": 13,
+                                          "height": 13,
+                                          "library": "lucide",
+                                          "icon": "plus",
+                                          "fill": "$inkSoft"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Fj7ub",
+                      "name": "Inspector Footer",
+                      "width": "fill_container",
+                      "padding": [
+                        12,
+                        18,
+                        14,
+                        18
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Yzsa3",
+                          "name": "Live Status",
+                          "width": "fill_container",
+                          "height": 38,
+                          "fill": "$successSoft",
+                          "cornerRadius": 9,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "jMpQc",
+                              "name": "Live Status Icon",
+                              "width": 15,
+                              "height": 15,
+                              "library": "lucide",
+                              "icon": "circle-check",
+                              "fill": "$success"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Kpe4L",
+                              "name": "Live Status Text",
+                              "fill": "$success",
+                              "fontFamily": "$fontUi",
+                              "fontSize": 11,
+                              "fontWeight": "500",
+                              "content": "参数实时生效 · 画布已同步"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AbbvS",
+          "x": 1680,
+          "y": 0,
+          "name": "Brand Icon · App Identity",
+          "width": 720,
+          "height": 480,
+          "fill": "#F3EFE7",
+          "cornerRadius": 24,
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "text",
+              "id": "SuKCD",
+              "x": 48,
+              "y": 44,
+              "name": "Icon Board Eyebrow",
+              "fill": "$cinnabarDark",
+              "fontFamily": "$fontUi",
+              "fontSize": 11,
+              "fontWeight": "700",
+              "letterSpacing": 2.2,
+              "content": "BRAND ICON"
+            },
+            {
+              "type": "text",
+              "id": "l4hwO",
+              "x": 48,
+              "y": 72,
+              "name": "Icon Board Title",
+              "fill": "$ink",
+              "fontFamily": "$fontDisplay",
+              "fontSize": 30,
+              "fontWeight": "700",
+              "content": "印匠 · 应用图标"
+            },
+            {
+              "type": "text",
+              "id": "dFsff",
+              "x": 48,
+              "y": 120,
+              "name": "Icon Board Description",
+              "fill": "$inkSoft",
+              "fontFamily": "$fontUi",
+              "fontSize": 13,
+              "fontWeight": "normal",
+              "content": "朱砂红圆角印面 + 宋体「印」字，小尺寸下仍保持清晰识别。"
+            },
+            {
+              "type": "frame",
+              "id": "h3VLQ",
+              "x": 48,
+              "y": 182,
+              "name": "Master Icon 256",
+              "width": 256,
+              "height": 256,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#5B180F33",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 18
+              },
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 45,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#C64A36",
+                    "position": 0
+                  },
+                  {
+                    "color": "#B53B2B",
+                    "position": 0.55
+                  },
+                  {
+                    "color": "#8F2B1F",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 58,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VdrVr",
+                  "name": "Master Icon Glyph",
+                  "fill": "#FFF8F2",
+                  "fontFamily": "$fontDisplay",
+                  "fontSize": 166,
+                  "fontWeight": "700",
+                  "content": "印"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "PHHPv",
+              "x": 48,
+              "y": 450,
+              "name": "Master Size Label",
+              "fill": "$muted",
+              "fontFamily": "$fontMono",
+              "fontSize": 11,
+              "fontWeight": "normal",
+              "content": "256 × 256  /  Master"
+            },
+            {
+              "type": "frame",
+              "id": "E0LHmb",
+              "x": 356,
+              "y": 206,
+              "name": "Icon Sample 128",
+              "width": 128,
+              "height": 128,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#5B180F26",
+                "offset": {
+                  "x": 0,
+                  "y": 4
+                },
+                "blur": 10
+              },
+              "fill": "$cinnabar",
+              "cornerRadius": 29,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "CB1E6",
+                  "name": "Glyph 128",
+                  "fill": "#FFF8F2",
+                  "fontFamily": "$fontDisplay",
+                  "fontSize": 82,
+                  "fontWeight": "700",
+                  "content": "印"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "eRuyq",
+              "x": 356,
+              "y": 345,
+              "name": "Size Label 128",
+              "fill": "$muted",
+              "fontFamily": "$fontMono",
+              "fontSize": 10.5,
+              "fontWeight": "normal",
+              "content": "128 px"
+            },
+            {
+              "type": "frame",
+              "id": "bhOyt",
+              "x": 526,
+              "y": 206,
+              "name": "Icon Sample 64",
+              "width": 64,
+              "height": 64,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#5B180F26",
+                "offset": {
+                  "x": 0,
+                  "y": 4
+                },
+                "blur": 10
+              },
+              "fill": "$cinnabar",
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "stm04",
+                  "name": "Glyph 64",
+                  "fill": "#FFF8F2",
+                  "fontFamily": "$fontDisplay",
+                  "fontSize": 41,
+                  "fontWeight": "700",
+                  "content": "印"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "PH9sh",
+              "x": 526,
+              "y": 345,
+              "name": "Size Label 64",
+              "fill": "$muted",
+              "fontFamily": "$fontMono",
+              "fontSize": 10.5,
+              "fontWeight": "normal",
+              "content": "64 px"
+            },
+            {
+              "type": "frame",
+              "id": "dQdSS",
+              "x": 632,
+              "y": 206,
+              "name": "Icon Sample 32",
+              "width": 32,
+              "height": 32,
+              "fill": "$cinnabar",
+              "cornerRadius": 7,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VsvwH",
+                  "name": "Glyph 32",
+                  "fill": "#FFF8F2",
+                  "fontFamily": "$fontDisplay",
+                  "fontSize": 20,
+                  "fontWeight": "700",
+                  "content": "印"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "asNBH",
+              "x": 632,
+              "y": 345,
+              "name": "Size Label 32",
+              "fill": "$muted",
+              "fontFamily": "$fontMono",
+              "fontSize": 10.5,
+              "fontWeight": "normal",
+              "content": "32 px"
+            },
+            {
+              "type": "text",
+              "id": "NfIY5",
+              "x": 356,
+              "y": 390,
+              "name": "Icon Usage Title",
+              "fill": "$ink",
+              "fontFamily": "$fontUi",
+              "fontSize": 12,
+              "fontWeight": "700",
+              "content": "使用规范"
+            },
+            {
+              "type": "text",
+              "id": "hmPNC",
+              "x": 356,
+              "y": 414,
+              "name": "Icon Usage Copy",
+              "fill": "$inkSoft",
+              "fontFamily": "$fontUi",
+              "fontSize": 11,
+              "fontWeight": "normal",
+              "content": "优先使用 SVG；位图提供 64 / 128 / 180 / 256 / 512 px。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#EFEBE3"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#FBFAF7"
+    },
+    "paper": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1D2025"
+    },
+    "inkSoft": {
+      "type": "color",
+      "value": "#505762"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#8B9098"
+    },
+    "line": {
+      "type": "color",
+      "value": "#E5DFD4"
+    },
+    "lineStrong": {
+      "type": "color",
+      "value": "#D4CCC0"
+    },
+    "cinnabar": {
+      "type": "color",
+      "value": "#B53B2B"
+    },
+    "cinnabarDark": {
+      "type": "color",
+      "value": "#8F2B1F"
+    },
+    "cinnabarSoft": {
+      "type": "color",
+      "value": "#F7E8E3"
+    },
+    "topbar": {
+      "type": "color",
+      "value": "#171A1F"
+    },
+    "topbarLine": {
+      "type": "color",
+      "value": "#2D323A"
+    },
+    "topbarMuted": {
+      "type": "color",
+      "value": "#9299A5"
+    },
+    "topGhost": {
+      "type": "color",
+      "value": "#232830"
+    },
+    "topGhostLine": {
+      "type": "color",
+      "value": "#343A44"
+    },
+    "success": {
+      "type": "color",
+      "value": "#2F7D5B"
+    },
+    "successSoft": {
+      "type": "color",
+      "value": "#E7F2EC"
+    },
+    "ruler": {
+      "type": "color",
+      "value": "#EAE4D9"
+    },
+    "fontUi": {
+      "type": "string",
+      "value": "Noto Sans SC"
+    },
+    "fontDisplay": {
+      "type": "string",
+      "value": "Noto Serif SC"
+    },
+    "fontMono": {
+      "type": "string",
+      "value": "IBM Plex Mono"
+    },
+    "radiusSm": {
+      "type": "number",
+      "value": 6
+    },
+    "radiusMd": {
+      "type": "number",
+      "value": 10
+    },
+    "radiusLg": {
+      "type": "number",
+      "value": 16
+    }
+  },
+  "fileToken": "b727dfd5-44fb-4961-9fe5-59a5076d83f2"
+}

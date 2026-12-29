@@ -14,7 +14,11 @@
             :class="{ active: selectedFormat === format.value }"
             @click="selectedFormat = format.value"
           >
-            <span class="format-icon">{{ format.icon }}</span>
+            <span class="format-icon">
+              <FileImage v-if="format.value === 'png'" :size="26" :stroke-width="1.8" />
+              <Camera v-else-if="format.value === 'jpeg'" :size="26" :stroke-width="1.8" />
+              <Ruler v-else :size="26" :stroke-width="1.8" />
+            </span>
             <span class="format-name">{{ format.name }}</span>
             <span class="format-desc">{{ format.desc }}</span>
           </button>
@@ -127,70 +131,117 @@
     </div>
   </div>
 
-  <!-- 主内容区域：三栏布局（可复用） -->
+  <!-- 专业印章工作台 -->
   <div class="main-workspace">
-    <!-- 顶部快速工具栏 -->
-    <div class="top-toolbar" v-if="isDrawStampUtilsReady">
-      <div class="toolbar-center">
-        <button class="toolbar-btn" type="button" @click="toolbarAddCompany">
-          <span class="toolbar-icon">文</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addCompany') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddStampType">
-          <span class="toolbar-icon">章</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addStampType') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddInnerCircle">
-          <span class="toolbar-icon">◎</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addInnerCircle') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddImage">
-          <span class="toolbar-icon">🖼️</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addImage') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddSvg">
-          <span class="toolbar-icon">SVG</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.uploadSvg') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddHorizontalLine">
-          <span class="toolbar-icon">─</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addHorizontalLine') }}</span>
-        </button>
-        <button class="toolbar-btn" type="button" @click="toolbarAddVerticalLine">
-          <span class="toolbar-icon">│</span>
-          <span class="toolbar-label">{{ t('elementList.buttons.addVerticalLine') }}</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="stamp-draw-container">
-<!-- 左侧：元素列表 -->
-<ElementList
-      v-if="isDrawStampUtilsReady"
-      ref="elementListRef"
-      :drawStampUtils="drawStampUtils"
-      @selectElement="handleSelectElement"
-      @update-config="handleElementListUpdate"
-      @refresh="handleElementListRefresh"
-    />
-    <div v-else class="side-panel-loading">
-      <div class="loading-spinner"></div>
-      <span>{{ t('common.loading') }}</span>
-    </div>
-
-    <!-- 中间：Canvas 绘制区域 -->
-    <div class="canvas-area">
-      <div class="canvas-header">
-        <div class="canvas-tabs">
-          <div class="canvas-tab active">
-            <span>Canvas #0</span>
-          </div>
+    <header class="workbench-topbar" v-if="isDrawStampUtilsReady">
+      <div class="topbar-brand">
+        <div class="brand-mark"><span class="brand-glyph">印</span></div>
+        <div class="brand-copy">
+          <span class="brand-name">印匠</span>
+          <span class="brand-latin">SEAL STUDIO</span>
+        </div>
+        <span class="topbar-divider"></span>
+        <div class="doc-meta">
+          <span class="doc-name">合同专用章</span>
+          <span class="save-state"><i></i>本地草稿 · 已保存</span>
         </div>
       </div>
-      <div class="canvas-wrapper">
-        <canvas ref="stampCanvas" width="600" height="600"></canvas>
+
+      <div class="topbar-actions">
+        <div class="add-menu-wrap">
+          <button
+            class="top-action top-action-primary"
+            type="button"
+            :aria-expanded="showAddMenu"
+            aria-haspopup="menu"
+            @click.stop="toggleAddMenu"
+          >
+            <Plus :size="16" :stroke-width="2" />
+            <span>添加元素</span>
+            <ChevronDown class="top-action-chevron" :class="{ rotated: showAddMenu }" :size="14" :stroke-width="2" />
+          </button>
+          <Transition name="menu-pop">
+            <div v-if="showAddMenu" class="add-menu" role="menu" @click.stop>
+              <div class="add-menu-title">添加到画布</div>
+              <button
+                v-for="item in addMenuItems"
+                :key="item.key"
+                class="add-menu-item"
+                type="button"
+                role="menuitem"
+                @click="handleAddMenuItem(item.key)"
+              >
+                <span class="add-menu-icon"><component :is="item.icon" :size="15" :stroke-width="1.9" /></span>
+                <span>{{ item.label }}</span>
+              </button>
+            </div>
+          </Transition>
+        </div>
+        <button class="top-action top-action-ghost" type="button" @click="triggerTemplateFileLoad">
+          <FileInput :size="15" :stroke-width="1.9" />
+          <span>导入模板</span>
+        </button>
+        <button class="top-action top-action-ghost" type="button" @click="saveCurrentAsTemplate">
+          <FileOutput :size="15" :stroke-width="1.9" />
+          <span>导出模板</span>
+        </button>
+        <span class="topbar-divider small"></span>
+        <button
+          class="top-action top-action-ghost icon-only"
+          type="button"
+          :title="t('homepage.canvas.resetStamp')"
+          :aria-label="t('homepage.canvas.resetStamp')"
+          @click="resetStamp"
+        >
+          <RotateCcw :size="16" :stroke-width="1.9" />
+        </button>
+        <button class="top-action top-action-light" type="button" @click="saveStampAsPNG">
+          <Download :size="15" :stroke-width="2" />
+          <span>下载印章</span>
+        </button>
       </div>
-      <div class="canvas-footer">
+    </header>
+
+    <div class="stamp-draw-container">
+      <ElementList
+        v-if="isDrawStampUtilsReady"
+        ref="elementListRef"
+        :drawStampUtils="drawStampUtils"
+        @selectElement="handleSelectElement"
+        @update-config="handleElementListUpdate"
+        @refresh="handleElementListRefresh"
+        @open-add-menu="openAddMenu"
+      />
+      <div v-else class="side-panel-loading">
+        <div class="loading-spinner"></div>
+        <span>{{ t('common.loading') }}</span>
+      </div>
+
+      <div class="canvas-area">
+        <div class="canvas-header">
+          <div class="canvas-header-left">
+            <ScanLine :size="15" :stroke-width="1.8" />
+            <span class="canvas-header-title">画布预览</span>
+            <i></i>
+            <span class="canvas-header-hint">画布 01</span>
+          </div>
+          <div class="canvas-header-right">
+            <span class="live-dot"></span>
+            <span>实时预览</span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <div class="canvas-wrapper" ref="canvasWrapper">
+            <canvas ref="stampCanvas" width="600" height="600"></canvas>
+          </div>
+          <div class="canvas-hint">
+            <MousePointer2 :size="13" :stroke-width="1.8" />
+            <span>拖拽移动印章</span>
+            <i></i>
+            <ZoomIn :size="13" :stroke-width="1.8" />
+            <span>Ctrl + 滚轮缩放</span>
+          </div>
+        </div>
         <input
           ref="templateFileInput"
           type="file"
@@ -198,46 +249,27 @@
           style="display: none"
           @change="loadTemplateFile"
         />
-        <button class="canvas-action-btn" @click="triggerTemplateFileLoad" :title="t('homepage.canvas.importTemplate')">
-          <span>📥</span>
-        </button>
-        <button class="canvas-action-btn" @click="saveCurrentAsTemplate" :title="t('homepage.canvas.exportTemplate')">
-          <span>📤</span>
-        </button>
-        <button class="canvas-action-btn" @click="resetStamp" :title="t('homepage.canvas.resetStamp')">
-          <span>♻️</span>
-        </button>
-        <button
-          class="canvas-action-btn"
-          @click="saveStampAsPNG"
-          :title="t('homepage.canvas.download')"
-        >
-          <span>💾</span>
-        </button>
+      </div>
+
+      <PropertiesPanel
+        v-if="isDrawStampUtilsReady"
+        ref="propertiesPanelRef"
+        :drawStampUtils="drawStampUtils"
+        :selectedElement="selectedElement"
+        :elementType="selectedElementType"
+        :elementIndex="selectedElementIndex"
+        @updateDrawStamp="updateDrawStamp"
+      />
+      <div v-else class="right-panel-loading">
+        <div class="loading-spinner"></div>
+        <span>{{ t('common.loading') }}</span>
       </div>
     </div>
-
-    <!-- 右侧：属性编辑器 -->
-    <PropertiesPanel
-      v-if="isDrawStampUtilsReady"
-      ref="propertiesPanelRef"
-      :drawStampUtils="drawStampUtils"
-      :selectedElement="selectedElement"
-      :elementType="selectedElementType"
-      :elementIndex="selectedElementIndex"
-      @updateDrawStamp="updateDrawStamp"
-    />
-    <div v-else class="right-panel-loading">
-      <div class="loading-spinner"></div>
-      <span>{{ t('common.loading') }}</span>
-    </div>
-    </div>
-    
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick, computed, watch } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, computed, watch, markRaw } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { DrawStampUtils } from '../../DrawStampUtils'
 import { getSystemFonts } from '../../utils/fontUtils'
@@ -245,6 +277,27 @@ import { IDrawStampConfig } from '../../DrawStampTypes'
 import ElementList from './ElementList.vue'
 import PropertiesPanel from './PropertiesPanel.vue'
 import { useStampStore } from '../../stores/stampStore'
+import {
+  Building2,
+  Stamp,
+  CircleDot,
+  Image as ImageIcon,
+  Shapes,
+  ArrowUpDown,
+  ArrowLeftRight,
+  FileInput,
+  FileOutput,
+  RotateCcw,
+  Download,
+  FileImage,
+  Camera,
+  Ruler,
+  Plus,
+  ChevronDown,
+  ScanLine,
+  MousePointer2,
+  ZoomIn
+} from 'lucide-vue-next'
 
 const props = defineProps<{
   /** 传入的印章模板配置，用于初始化或联动 */
@@ -268,6 +321,7 @@ const elementListRef = ref<any | null>(null)
 const selectedElement = ref<string>('')
 const selectedElementType = ref<string>('')
 const selectedElementIndex = ref<number>(-1)
+const showAddMenu = ref(false)
 
 // 处理元素选择（对外联动）
 const handleSelectElement = (elementId: string, elementType: string, index: number) => {
@@ -318,7 +372,58 @@ const toolbarAddVerticalLine = () => {
   elementListRef.value?.addLine?.('vertical')
 }
 
+const addMenuItems = computed(() => [
+  { key: 'company', label: t('elementList.buttons.addCompany'), icon: markRaw(Building2) },
+  { key: 'stampType', label: t('elementList.buttons.addStampType'), icon: markRaw(Stamp) },
+  { key: 'innerCircle', label: t('elementList.buttons.addInnerCircle'), icon: markRaw(CircleDot) },
+  { key: 'image', label: t('elementList.buttons.addImage'), icon: markRaw(ImageIcon) },
+  { key: 'svg', label: t('elementList.buttons.uploadSvg'), icon: markRaw(Shapes) },
+  { key: 'horizontal', label: t('elementList.buttons.addHorizontalLine'), icon: markRaw(ArrowLeftRight) },
+  { key: 'vertical', label: t('elementList.buttons.addVerticalLine'), icon: markRaw(ArrowUpDown) }
+])
+
+const toggleAddMenu = () => {
+  showAddMenu.value = !showAddMenu.value
+}
+
+const openAddMenu = () => {
+  showAddMenu.value = true
+}
+
+const closeAddMenu = () => {
+  showAddMenu.value = false
+}
+
+const handleAddMenuItem = (key: string) => {
+  const actions: Record<string, () => void> = {
+    company: toolbarAddCompany,
+    stampType: toolbarAddStampType,
+    innerCircle: toolbarAddInnerCircle,
+    image: toolbarAddImage,
+    svg: toolbarAddSvg,
+    horizontal: toolbarAddHorizontalLine,
+    vertical: toolbarAddVerticalLine
+  }
+  actions[key]?.()
+  closeAddMenu()
+}
+
+const handleGlobalPointerDown = (event: PointerEvent) => {
+  const target = event.target as Element | null
+  if (showAddMenu.value && !target?.closest('.add-menu-wrap')) {
+    closeAddMenu()
+  }
+}
+
+const handleGlobalKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    closeAddMenu()
+  }
+}
+
 const stampCanvas = ref<any | null>(null)
+const canvasWrapper = ref<HTMLElement | null>(null)
+let canvasResizeObserver: ResizeObserver | null = null
 const templateFileInput = ref<HTMLInputElement | null>(null)
 const MM_PER_PIXEL = 10 // 毫米换算像素
 const isDraggable = ref(false) // 是否开启拖动
@@ -340,9 +445,9 @@ const templateCategories = ref('')
 const pendingTemplateConfig = ref<IDrawStampConfig | null>(null)
 
 const exportFormats = computed(() => [
-  { value: 'png' as const, name: 'PNG', icon: '🖼️', desc: t('stamp.exportFormat.pngDesc') },
-  { value: 'jpeg' as const, name: 'JPEG', icon: '📷', desc: t('stamp.exportFormat.jpegDesc') },
-  { value: 'svg' as const, name: 'SVG', icon: '📐', desc: t('stamp.exportFormat.svgDesc') }
+  { value: 'png' as const, name: 'PNG', desc: t('stamp.exportFormat.pngDesc') },
+  { value: 'jpeg' as const, name: 'JPEG', desc: t('stamp.exportFormat.jpegDesc') },
+  { value: 'svg' as const, name: 'SVG', desc: t('stamp.exportFormat.svgDesc') }
 ])
 
 const ratioOptions = computed(() => [
@@ -450,6 +555,16 @@ const drawStamp = (refreshSecurityPattern: boolean = false, refreshOld: boolean 
   stampTypeTextPaths = drawStampUtils.drawStampTypeUtils.getTextPaths()
   taxNumberTextPaths = drawStampUtils.drawTaxNumberUtils.getTextPaths()
   allTextPaths = [...companyTextPaths, ...codeTextPaths, ...stampTypeTextPaths, ...taxNumberTextPaths]
+}
+
+// 画布始终跟随中间栏的实际可用尺寸，避免固定 600×600 留下空白
+const resizeCanvasToWrapper = () => {
+  if (!drawStampUtils || !canvasWrapper.value) return
+  const rect = canvasWrapper.value.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return
+  if (drawStampUtils.resizeCanvas(rect.width, rect.height)) {
+    drawStamp()
+  }
 }
 
 // 触发文件选择
@@ -767,6 +882,11 @@ watch(
 // 在组件挂载时初始化
 onMounted(async () => {
   initDrawStampUtils()
+  resizeCanvasToWrapper()
+  if (canvasWrapper.value) {
+    canvasResizeObserver = new ResizeObserver(resizeCanvasToWrapper)
+    canvasResizeObserver.observe(canvasWrapper.value)
+  }
   await getSystemFonts()
 
   // 设置初始拖动状态
@@ -790,223 +910,19 @@ onMounted(async () => {
 
   window.addEventListener('mousemove', handleMouseMove)
   drawStampUtils?.canvas?.addEventListener('click', handleCanvasClick)
+  window.addEventListener('pointerdown', handleGlobalPointerDown)
+  window.addEventListener('keydown', handleGlobalKeydown)
 })
 
 // 在组件卸载时移除事件监听
 onUnmounted(() => {
+  canvasResizeObserver?.disconnect()
+  canvasResizeObserver = null
   window.removeEventListener('mousemove', handleMouseMove)
   drawStampUtils?.canvas?.removeEventListener('click', handleCanvasClick)
+  window.removeEventListener('pointerdown', handleGlobalPointerDown)
+  window.removeEventListener('keydown', handleGlobalKeydown)
 })
 </script>
 
-<style scoped>
-/* 主工作区：三栏布局 */
-.main-workspace {
-  display: flex;
-  flex-direction: column;
-  background: white;
-  border-radius: 12px;
-  margin-top: 2rem;
-  min-height: 600px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.top-toolbar {
-  padding: 8px 16px;
-  border-bottom: 1px solid #e0e0e0;
-  background: #f8f9fa;
-  display: flex;
-  justify-content: center;
-}
-
-.toolbar-center {
-  display: flex;
-  gap: 12px;
-}
-
-.toolbar-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid #d0d7de;
-  background: #ffffff;
-  cursor: pointer;
-  font-size: 13px;
-  color: #374151;
-  transition: all 0.2s ease;
-}
-
-.toolbar-btn:hover {
-  background: #e6f7ff;
-  border-color: #1890ff;
-}
-
-.toolbar-icon {
-  font-size: 14px;
-}
-
-.toolbar-label {
-  white-space: nowrap;
-}
-
-/* Canvas 区域 */
-.canvas-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.canvas-header {
-  padding: 8px 16px;
-  border-bottom: 1px solid #e0e0e0;
-  background: #fafafa;
-  flex-shrink: 0;
-}
-
-.canvas-tabs {
-  display: flex;
-  gap: 8px;
-}
-
-.canvas-tab {
-  padding: 6px 12px;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  font-size: 13px;
-  color: #666;
-  transition: all 0.2s;
-}
-
-.canvas-tab.active {
-  color: #1890ff;
-  border-bottom-color: #1890ff;
-}
-
-.canvas-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
-    linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
-    linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-}
-
-.canvas-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px;
-  border-top: 1px solid #e0e0e0;
-  background: #fafafa;
-  flex-shrink: 0;
-}
-
-.canvas-action-btn {
-  width: 44px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #e0e0e0;
-  background: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  transition: all 0.2s;
-}
-
-.canvas-action-btn:hover {
-  background: #e6f7ff;
-  border-color: #1890ff;
-  transform: scale(1.1);
-}
-
-.save-count-small {
-  font-size: 12px;
-}
-
-.meta-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.meta-input {
-  padding: 6px 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 13px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.meta-input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
-  outline: none;
-}
-
-/* 左右侧面板 loading 状态 */
-.side-panel-loading,
-.right-panel-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px;
-  color: #999;
-  font-size: 13px;
-}
-
-.loading-spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #e0e0e0;
-  border-top-color: #1890ff;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-.stamp-draw-container {
-  display: flex;
-  flex-direction: row;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.save-count-small {
-  font-size: 12px;
-}
-
-@media (max-width: 768px) {
-  .main-workspace {
-    flex-direction: column;
-    min-height: auto;
-  }
-
-  .canvas-area {
-    min-height: 400px;
-  }
-}
-</style>
-
-
+<style scoped src="./StampWorkspace.css"></style>

@@ -28,14 +28,14 @@ export class DrawRulerUtils {
         const mmPerPixel = 1 / this.mmToPixel;
 
         ctx.save();
-        ctx.fillStyle = 'lightgray';
+        ctx.fillStyle = '#EAE4D9';
         if (isHorizontal) {
             ctx.fillRect(0, 0, rulerLength, rulerSize);
         } else {
             ctx.fillRect(0, 0, rulerSize, rulerLength);
         }
 
-        ctx.fillStyle = 'black';
+        ctx.fillStyle = '#8E8475';
         ctx.font = '9px Arial'; // 稍微减小字体以适应较小的 ruler 宽度
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -97,7 +97,7 @@ export class DrawRulerUtils {
         if (!ruler.showDashLine) return;
 
         ctx.save();
-        ctx.strokeStyle = '#bbbbbb'; // 浅灰色
+        ctx.strokeStyle = '#DDD4C5'; // 暖灰网格线
         ctx.lineWidth = 1; // 保持线宽不变
         ctx.setLineDash([5, 5]); // 保持虚线样式不变
 
@@ -159,7 +159,7 @@ export class DrawRulerUtils {
 
     drawCurrentPositionText = (ctx: CanvasRenderingContext2D, mmX: number, mmY: number, scale: number, rulerWidth: number, rulerHeight: number) => {
         // 显示坐标
-        ctx.fillStyle = 'black';
+        ctx.fillStyle = '#8E8475';
         ctx.font = 'bold 12px Arial';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';

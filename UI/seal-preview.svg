@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <defs>
+    <path id="topArc" d="M 118 250 A 162 128 0 0 1 442 250"/>
+    <path id="bottomArc" d="M 150 320 A 160 105 0 0 0 410 320"/>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.36 0" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="out"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)" fill="#B9382A">
+    <ellipse cx="280" cy="210" rx="204" ry="157" fill="none" stroke="#B9382A" stroke-width="10"/>
+    <polygon points="280,164 290,194 322,194 296,212 306,242 280,224 254,242 264,212 238,194 270,194"/>
+    <text font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="44" font-weight="700" letter-spacing="6">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">示例科技有限公司</textPath>
+    </text>
+    <text x="280" y="307" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="44" font-weight="700" letter-spacing="8">合同专用章</text>
+    <text font-family="'IBM Plex Mono','Consolas',monospace" font-size="17" font-weight="600" letter-spacing="7">
+      <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">1101080123456</textPath>
+    </text>
+  </g>
+</svg>
