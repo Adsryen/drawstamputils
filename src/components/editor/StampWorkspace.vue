@@ -143,7 +143,7 @@
         <span class="topbar-divider"></span>
         <div class="doc-meta">
           <span class="doc-name">合同专用章</span>
-          <span class="save-state"><i></i>本地草稿 · 已保存</span>
+          <span class="save-state" :class="draftStatus" :title="draftStatusTitle"><i></i>{{ draftStatusText }}</span>
         </div>
       </div>
 
@@ -215,6 +215,16 @@
         </a>
       </div>
     </header>
+
+    <Transition name="draft-toast">
+      <div v-if="showRestoreToast" class="draft-toast" role="status">
+        <CircleCheck :size="17" :stroke-width="1.9" />
+        <div>
+          <strong>已恢复上次编辑内容</strong>
+          <span>本次修改会自动保存为本地草稿</span>
+        </div>
+      </div>
+    </Transition>
 
     <div class="stamp-draw-container">
       <ElementList
@@ -298,6 +308,12 @@ import PropertiesPanel from './PropertiesPanel.vue'
 import StampExtractorDialog from './StampExtractorDialog.vue'
 import { useStampStore } from '../../stores/stampStore'
 import {
+  loadWorkbenchDraft,
+  saveWorkbenchDraft,
+  saveWorkbenchDraftSync,
+  type WorkbenchDraft
+} from '../../utils/draftStorage'
+import {
   Building2,
   Stamp,
   CircleDot,
@@ -318,7 +334,8 @@ import {
   MousePointer2,
   ZoomIn,
   Github,
-  ScanSearch
+  ScanSearch,
+  CircleCheck
 } from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -345,6 +362,77 @@ const selectedElementType = ref<string>('')
 const selectedElementIndex = ref<number>(-1)
 const showAddMenu = ref(false)
 const showExtractor = ref(false)
+type DraftStatus = 'loading' | 'saving' | 'saved' | 'error'
+const draftStatus = ref<DraftStatus>('loading')
+const lastDraftSavedAt = ref<number | null>(null)
+const showRestoreToast = ref(false)
+let storageReady = false
+let autosaveTimer: number | undefined
+let restoreToastTimer: number | undefined
+
+const draftStatusText = computed(() => {
+  if (draftStatus.value === 'saving') return '本地草稿 · 正在保存…'
+  if (draftStatus.value === 'error') return '本地草稿 · 保存失败'
+  if (draftStatus.value === 'loading') return '本地草稿 · 读取中…'
+  return '本地草稿 · 已保存'
+})
+
+const draftStatusTitle = computed(() => {
+  if (!lastDraftSavedAt.value) return '编辑内容会自动保存在当前浏览器'
+  return `上次保存：${new Date(lastDraftSavedAt.value).toLocaleString('zh-CN', { hour12: false })}`
+})
+
+const snapshotCurrentConfig = () => JSON.parse(JSON.stringify(stampStore.state.config)) as IDrawStampConfig
+
+const persistDraft = async () => {
+  if (!storageReady || !stampStore.state.config) return
+  try {
+    const draft = await saveWorkbenchDraft(snapshotCurrentConfig())
+    lastDraftSavedAt.value = draft.savedAt
+    draftStatus.value = 'saved'
+  } catch (error) {
+    console.error('保存本地草稿失败', error)
+    draftStatus.value = 'error'
+  }
+}
+
+const persistDraftSync = () => {
+  if (!storageReady || !stampStore.state.config) return
+  try {
+    const draft = saveWorkbenchDraftSync(snapshotCurrentConfig())
+    lastDraftSavedAt.value = draft.savedAt
+    draftStatus.value = 'saved'
+  } catch (error) {
+    console.error('同步本地草稿失败', error)
+    draftStatus.value = 'error'
+  }
+}
+
+const handleBeforeUnload = () => {
+  persistDraftSync()
+}
+
+const handleVisibilityChange = () => {
+  if (document.hidden) {
+    persistDraftSync()
+  }
+}
+
+watch(
+  () => stampStore.state.config,
+  (config) => {
+    if (!storageReady || !config) return
+    draftStatus.value = 'saving'
+    if (autosaveTimer) {
+      window.clearTimeout(autosaveTimer)
+    }
+    autosaveTimer = window.setTimeout(() => {
+      autosaveTimer = undefined
+      void persistDraft()
+    }, 350)
+  },
+  { deep: true }
+)
 
 // 处理元素选择（对外联动）
 const handleSelectElement = (elementId: string, elementType: string, index: number) => {
@@ -544,8 +632,15 @@ let stampTypeTextPaths: any[] = []
 let taxNumberTextPaths: any[] = []
 
 // 初始化绘制印章参数
-const initDrawStampUtils = () => {
+const initDrawStampUtils = (restoredConfig?: IDrawStampConfig | null) => {
   drawStampUtils = new DrawStampUtils(stampCanvas.value, MM_PER_PIXEL)
+
+  if (restoredConfig) {
+    const initialConfig = JSON.parse(JSON.stringify(restoredConfig)) as IDrawStampConfig
+    drawStampUtils.setDrawConfigs(initialConfig)
+    stampStore.setConfig(initialConfig)
+    return
+  }
 
   // 如果父组件传入了模板配置，优先使用该配置初始化
   if (props.modelValue) {
@@ -1013,7 +1108,17 @@ watch(
 
 // 在组件挂载时初始化
 onMounted(async () => {
-  initDrawStampUtils()
+  let restoredDraft: WorkbenchDraft | null = null
+  try {
+    restoredDraft = await loadWorkbenchDraft()
+  } catch (error) {
+    console.warn('读取本地草稿失败', error)
+  }
+  initDrawStampUtils(restoredDraft?.config)
+  if (restoredDraft) {
+    lastDraftSavedAt.value = restoredDraft.savedAt
+    draftStatus.value = 'saved'
+  }
   resizeCanvasToWrapper()
   if (canvasWrapper.value) {
     canvasResizeObserver = new ResizeObserver(resizeCanvasToWrapper)
@@ -1036,6 +1141,17 @@ onMounted(async () => {
   })
   isDrawStampUtilsReady.value = true
 
+  if (restoredDraft) {
+    showRestoreToast.value = true
+    restoreToastTimer = window.setTimeout(() => {
+      showRestoreToast.value = false
+      restoreToastTimer = undefined
+    }, 3600)
+  }
+
+  storageReady = true
+  void persistDraft()
+
   // 默认选中基础设置
   await nextTick()
   handleSelectElement('basic-settings', 'basic', 0)
@@ -1044,16 +1160,33 @@ onMounted(async () => {
   drawStampUtils?.canvas?.addEventListener('click', handleCanvasClick)
   window.addEventListener('pointerdown', handleGlobalPointerDown)
   window.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('beforeunload', handleBeforeUnload)
+  window.addEventListener('pagehide', handleBeforeUnload)
+  document.addEventListener('visibilitychange', handleVisibilityChange)
 })
 
 // 在组件卸载时移除事件监听
 onUnmounted(() => {
+  if (storageReady) {
+    persistDraftSync()
+  }
+  if (autosaveTimer) {
+    window.clearTimeout(autosaveTimer)
+    autosaveTimer = undefined
+  }
+  if (restoreToastTimer) {
+    window.clearTimeout(restoreToastTimer)
+    restoreToastTimer = undefined
+  }
   canvasResizeObserver?.disconnect()
   canvasResizeObserver = null
   window.removeEventListener('mousemove', handleMouseMove)
   drawStampUtils?.canvas?.removeEventListener('click', handleCanvasClick)
   window.removeEventListener('pointerdown', handleGlobalPointerDown)
   window.removeEventListener('keydown', handleGlobalKeydown)
+  window.removeEventListener('beforeunload', handleBeforeUnload)
+  window.removeEventListener('pagehide', handleBeforeUnload)
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
 })
 </script>
 
