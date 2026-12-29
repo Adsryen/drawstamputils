@@ -61,6 +61,17 @@ const messages: Record<string, any> = {
         borderWidth: '边框宽度 (mm)',
         color: '印章颜色',
         shape: '印章形状',
+        commonSizes: '常用尺寸',
+        commonSizesHint: '一键设置',
+        applySizePreset: '应用 {name}（{width} × {height} mm）',
+        sizePresets: {
+          circle40: '圆形 40',
+          circle42: '圆形 42',
+          ellipse4030: '椭圆 40×30',
+          ellipse3040: '竖椭圆 30×40',
+          square20: '方章 20',
+          rectangle4030: '矩形 40×30'
+        },
         borderLineStyle: '边框线条样式',
         lineStyle: {
           solid: '实线',
@@ -336,8 +347,10 @@ const messages: Record<string, any> = {
         label: '移动印章'
       }
     },
-    elementList: {
-      title: '元素列表',
+      elementList: {
+        title: '元素列表',
+        subtitle: '管理印章内容与视觉效果',
+        layerCount: '{count} 个图层',
       tabs: {
         all: '全部',
         text: '文字',
@@ -364,8 +377,9 @@ const messages: Record<string, any> = {
         disabled: '未启用',
         notSet: '未设置'
       },
-      buttons: {
-        addCompany: '添加公司名称',
+        buttons: {
+          addElement: '添加新元素',
+          addCompany: '添加公司名称',
         addStampType: '添加印章类型',
         addHorizontalLine: '添加横线',
         addVerticalLine: '添加竖线',
@@ -402,7 +416,7 @@ const messages: Record<string, any> = {
         privacyPolicy: '隐私政策',
         termsOfService: '服务条款',
         importantNotice: '重要提示',
-        warning: '⚠️ 本工具仅供学习和参考使用！严禁用于任何非法用途！',
+        warning: '本工具仅供学习和参考使用！严禁用于任何非法用途！',
         allRightsReserved: '保留所有权利'
       }
     },
@@ -582,7 +596,7 @@ const messages: Record<string, any> = {
       },
       warning: {
         title: '重要提示',
-        securityWarning: '⚠️ 安全警告',
+        securityWarning: '安全警告',
         notice: '本工具仅供学习和参考使用！严禁用于任何非法用途！',
         items: {
           item1: '使用本工具生成的任何图片请勿用于任何非法用途',
@@ -606,27 +620,27 @@ const messages: Record<string, any> = {
       methods: {
         title: '联系方式',
         qqGroup: {
-          title: '💬 QQ群 644574395',
+          title: 'QQ群 644574395',
           description: '加入我们的QQ群，与其他用户交流，获取最新资讯和技术支持。',
           joinGroup: '加入QQ群 644574395',
           tip: '点击上方链接即可加入QQ群，与开发者和其他用户实时交流。'
         },
         email: {
-          title: '📧 邮箱',
+          title: '邮箱',
           description: '最直接的方式是发送邮件，我们会在 1-2 个工作日内回复。',
           sendEmail: '发送邮件',
           tip: '请描述问题场景、浏览器环境以及复现步骤，方便我们快速定位。'
         },
         bugReport: {
-          title: '🐛 问题反馈',
+          title: '问题反馈',
           description: '如果您在使用过程中遇到任何问题或发现 bug，欢迎在项目仓库中提交 Issue。'
         },
         suggestion: {
-          title: '💡 功能建议',
+          title: '功能建议',
           description: '我们欢迎您的功能建议和改进意见。您的反馈对我们非常重要！'
         },
         contribute: {
-          title: '🤝 贡献代码',
+          title: '贡献代码',
           description: 'DrawStamp 是一个开源项目，我们欢迎社区贡献。如果您想参与开发，请查看项目的 GitHub 仓库。'
         }
       },
@@ -824,6 +838,17 @@ const messages: Record<string, any> = {
         borderWidth: 'Circle Border Width (mm)',
         color: 'Stamp Color',
         shape: 'Stamp Shape',
+        commonSizes: 'Common Sizes',
+        commonSizesHint: 'One-click preset',
+        applySizePreset: 'Apply {name} ({width} × {height} mm)',
+        sizePresets: {
+          circle40: 'Round 40',
+          circle42: 'Round 42',
+          ellipse4030: 'Oval 40×30',
+          ellipse3040: 'Tall oval 30×40',
+          square20: 'Square 20',
+          rectangle4030: 'Rect 40×30'
+        },
         borderLineStyle: 'Border Line Style',
         lineStyle: {
           solid: 'Solid',
@@ -1141,8 +1166,10 @@ const messages: Record<string, any> = {
       counterclockwise: '反時計回り',
       clockwise: '時計回り'
     },
-    elementList: {
-      title: 'Element List',
+      elementList: {
+        title: 'Element List',
+        subtitle: 'Manage stamp content and visual effects',
+        layerCount: '{count} layers',
       tabs: {
         all: 'All',
         text: 'Text',
@@ -1169,8 +1196,9 @@ const messages: Record<string, any> = {
         disabled: 'Disabled',
         notSet: 'Not Set'
       },
-      buttons: {
-        addCompany: 'Add Company Name',
+        buttons: {
+          addElement: 'Add New Element',
+          addCompany: 'Add Company Name',
         addStampType: 'Add Stamp Type',
         addHorizontalLine: 'Add Horizontal Line',
         addVerticalLine: 'Add Vertical Line',
@@ -1207,7 +1235,7 @@ const messages: Record<string, any> = {
         privacyPolicy: 'Privacy Policy',
         termsOfService: 'Terms of Service',
         importantNotice: 'Important Notice',
-        warning: '⚠️ This tool is for learning and reference only! It is strictly prohibited for any illegal use!',
+        warning: 'This tool is for learning and reference only! It is strictly prohibited for any illegal use!',
         allRightsReserved: 'All rights reserved'
       }
     },
@@ -1386,7 +1414,7 @@ const messages: Record<string, any> = {
       },
       warning: {
         title: 'Important Notice',
-        securityWarning: '⚠️ Security Warning',
+        securityWarning: 'Security Warning',
         notice: 'This tool is for learning and reference only! It is strictly prohibited for any illegal use!',
         items: {
           item1: 'Do not use any images generated by this tool for any illegal purposes',
@@ -1410,27 +1438,27 @@ const messages: Record<string, any> = {
       methods: {
         title: 'Contact Methods',
         qqGroup: {
-          title: '💬 QQ Group',
+          title: 'QQ Group',
           description: 'Join our QQ group to communicate with other users, get the latest news and technical support.',
           joinGroup: 'Join QQ Group 644574395',
           tip: 'Click the link above to join the QQ group and communicate with developers and other users in real time.'
         },
         email: {
-          title: '📧 Email',
+          title: 'Email',
           description: 'The most direct way is to send an email, we will reply within 1-2 business days.',
           sendEmail: 'Send Email',
           tip: 'Please describe the problem scenario, browser environment and reproduction steps to help us quickly locate the issue.'
         },
         bugReport: {
-          title: '🐛 Bug Report',
+          title: 'Bug Report',
           description: 'If you encounter any problems or find bugs during use, welcome to submit an Issue in the project repository.'
         },
         suggestion: {
-          title: '💡 Feature Suggestion',
+          title: 'Feature Suggestion',
           description: 'We welcome your feature suggestions and improvement opinions. Your feedback is very important to us!'
         },
         contribute: {
-          title: '🤝 Contribute Code',
+          title: 'Contribute Code',
           description: 'DrawStamp is an open source project, we welcome community contributions. If you want to participate in development, please check the project\'s GitHub repository.'
         }
       },
@@ -1586,7 +1614,7 @@ const messages: Record<string, any> = {
         privacyPolicy: 'プライバシーポリシー',
         termsOfService: '利用規約',
         importantNotice: '重要なお知らせ',
-        warning: '⚠️ 本ツールは学習・参考用途のみ。違法利用は禁止です。',
+        warning: '本ツールは学習・参考用途のみ。違法利用は禁止です。',
         allRightsReserved: 'All rights reserved'
       }
     },
@@ -1894,8 +1922,10 @@ const messages: Record<string, any> = {
         noPublicTemplates: '公共テンプレートはありません'
       }
     },
-    elementList: {
-      title: '要素リスト',
+      elementList: {
+        title: '要素リスト',
+        subtitle: '印章の内容と視覚効果を管理',
+        layerCount: '{count} レイヤー',
       tabs: {
         all: 'すべて',
         text: 'テキスト',
@@ -1922,8 +1952,9 @@ const messages: Record<string, any> = {
         disabled: '無効',
         notSet: '未設定'
       },
-      buttons: {
-        addCompany: '会社名を追加',
+        buttons: {
+          addElement: '新しい要素を追加',
+          addCompany: '会社名を追加',
         addStampType: '印章タイプを追加',
         addHorizontalLine: '横線を追加',
         addVerticalLine: '縦線を追加',

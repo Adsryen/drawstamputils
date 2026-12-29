@@ -28,7 +28,7 @@
           :title="downloadTitle"
           :disabled="downloadDisabled"
         >
-          <span>💾</span>
+          <Download :size="19" :stroke-width="1.9" />
           <span v-if="downloadBadge" class="save-count-small">
             {{ downloadBadge }}
           </span>
@@ -53,6 +53,7 @@ import { Ref } from 'vue'
 import ElementList from './editor/ElementList.vue'
 import PropertiesPanel from './editor/PropertiesPanel.vue'
 import { DrawStampUtils } from '../DrawStampUtils'
+import { Download } from 'lucide-vue-next'
 
 const props = withDefaults(defineProps<{
   isReady: boolean
@@ -89,4 +90,3 @@ const setPropertiesPanelRef = (el: InstanceType<typeof PropertiesPanel> | null) 
   props.propertiesPanelRef.value = el
 }
 </script>
-

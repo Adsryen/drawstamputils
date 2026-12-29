@@ -8,14 +8,14 @@
         <h2>{{ t('contact.methods.title') }}</h2>
           <div class="contact-info">
           <div class="contact-item">
-            <h3>{{ t('contact.methods.qqGroup.title') }}</h3>
+            <h3><MessagesSquare :size="20" :stroke-width="1.9" />{{ t('contact.methods.qqGroup.title') }}</h3>
             <p>{{ t('contact.methods.qqGroup.description') }}</p>
             <a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=RheepCUCpXh6hT9CI-AAYtm0XATHVWQR&jump_from=webapi&authKey=V8c0e3oZG2Uku+JLVZA2bM7OaEUZaYHNVrO/bZojWoJVOlojVx/Gh6655XpfflRR"><img border="0" src="//pub.idqqimg.com/wpa/images/group.png" alt="DrawStamp交流群" title="DrawStamp交流群"></a>
             <p class="qq-group-tip">{{ t('contact.methods.qqGroup.tip') }}</p>
           </div>
 
           <div class="contact-item">
-            <h3>{{ t('contact.methods.email.title') }}</h3>
+            <h3><Mail :size="20" :stroke-width="1.9" />{{ t('contact.methods.email.title') }}</h3>
             <p>{{ t('contact.methods.email.description') }}</p>
             <a
               class="email-link"
@@ -26,17 +26,17 @@
           </div>
 
           <div class="contact-item">
-            <h3>{{ t('contact.methods.bugReport.title') }}</h3>
+            <h3><Bug :size="20" :stroke-width="1.9" />{{ t('contact.methods.bugReport.title') }}</h3>
             <p>{{ t('contact.methods.bugReport.description') }}</p>
           </div>
 
           <div class="contact-item">
-            <h3>{{ t('contact.methods.suggestion.title') }}</h3>
+            <h3><Lightbulb :size="20" :stroke-width="1.9" />{{ t('contact.methods.suggestion.title') }}</h3>
             <p>{{ t('contact.methods.suggestion.description') }}</p>
           </div>
 
           <div class="contact-item">
-            <h3>{{ t('contact.methods.contribute.title') }}</h3>
+            <h3><Handshake :size="20" :stroke-width="1.9" />{{ t('contact.methods.contribute.title') }}</h3>
             <p>{{ t('contact.methods.contribute.description') }}</p>
           </div>
         </div>
@@ -123,6 +123,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { MessagesSquare, Mail, Bug, Lightbulb, Handshake } from 'lucide-vue-next'
 
 const { t } = useI18n()
 
@@ -245,10 +246,19 @@ h2::before {
 }
 
 .contact-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: #343a40;
   margin-bottom: 0.75rem;
   font-size: 1.2rem;
   font-weight: 600;
+}
+
+.contact-item h3 :deep(svg) {
+  display: block;
+  flex-shrink: 0;
+  color: #4caf50;
 }
 
 .contact-item p {
@@ -518,4 +528,3 @@ h2::before {
   }
 }
 </style>
-
