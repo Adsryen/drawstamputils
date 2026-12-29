@@ -589,6 +589,10 @@ const selectElement = (elementId: string, elementType: string, index: number) =>
   emit('selectElement', elementId, elementType, index)
 }
 
+const setSelectedElement = (elementId: string) => {
+  selectedElement.value = elementId
+}
+
 // 开始编辑
 const startEdit = (elementId: string, elementType: string, index: number, currentValue: string) => {
   editingElement.value = elementId
@@ -1010,6 +1014,7 @@ const handleSvgFileChange = async (event: Event) => {
 
 // 暴露给父组件调用，方便从工具栏快速添加元素
 defineExpose({
+  setSelectedElement,
   addCompanyItem,
   addStampTypeItem,
   addCodeItem,

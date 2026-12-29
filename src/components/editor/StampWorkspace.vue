@@ -177,6 +177,10 @@
             </div>
           </Transition>
         </div>
+        <button class="top-action top-action-ghost extract-action" type="button" @click="showExtractor = true">
+          <ScanSearch :size="15" :stroke-width="1.9" />
+          <span>提取印章</span>
+        </button>
         <button class="top-action top-action-ghost" type="button" @click="triggerTemplateFileLoad">
           <FileInput :size="15" :stroke-width="1.9" />
           <span>导入模板</span>
@@ -275,6 +279,11 @@
         <span>{{ t('common.loading') }}</span>
       </div>
     </div>
+    <StampExtractorDialog
+      v-model:open="showExtractor"
+      :current-primary-color="stampStore.state.config?.primaryColor || '#B53B2B'"
+      @apply="handleExtractorApply"
+    />
   </div>
 </template>
 
@@ -286,6 +295,7 @@ import { getSystemFonts } from '../../utils/fontUtils'
 import { IDrawStampConfig } from '../../DrawStampTypes'
 import ElementList from './ElementList.vue'
 import PropertiesPanel from './PropertiesPanel.vue'
+import StampExtractorDialog from './StampExtractorDialog.vue'
 import { useStampStore } from '../../stores/stampStore'
 import {
   Building2,
@@ -307,7 +317,8 @@ import {
   ScanLine,
   MousePointer2,
   ZoomIn,
-  Github
+  Github,
+  ScanSearch
 } from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -333,6 +344,7 @@ const selectedElement = ref<string>('')
 const selectedElementType = ref<string>('')
 const selectedElementIndex = ref<number>(-1)
 const showAddMenu = ref(false)
+const showExtractor = ref(false)
 
 // 处理元素选择（对外联动）
 const handleSelectElement = (elementId: string, elementType: string, index: number) => {
@@ -566,6 +578,115 @@ const drawStamp = (refreshSecurityPattern: boolean = false, refreshOld: boolean 
   stampTypeTextPaths = drawStampUtils.drawStampTypeUtils.getTextPaths()
   taxNumberTextPaths = drawStampUtils.drawTaxNumberUtils.getTextPaths()
   allTextPaths = [...companyTextPaths, ...codeTextPaths, ...stampTypeTextPaths, ...taxNumberTextPaths]
+}
+
+const roundDimension = (value: number) => Math.round(value * 10) / 10
+
+const handleExtractorApply = async (payload: {
+  dataUrl: string
+  width: number
+  height: number
+  color: string
+  replaceCurrent: boolean
+}) => {
+  if (!drawStampUtils) return
+  const aspect = Math.max(0.05, payload.width / payload.height)
+
+  if (payload.replaceCurrent) {
+    const sourceConfig = stampStore.state.config || drawStampUtils.getDrawConfigs()
+    const nextConfig = JSON.parse(JSON.stringify(sourceConfig)) as IDrawStampConfig
+    const maxSide = 40
+    const nextWidth = Math.min(50, Math.max(1, roundDimension(aspect >= 1 ? maxSide : maxSide * aspect)))
+    const nextHeight = Math.min(50, Math.max(1, roundDimension(aspect >= 1 ? maxSide / aspect : maxSide)))
+
+    nextConfig.width = nextWidth
+    nextConfig.height = nextHeight
+    nextConfig.primaryColor = payload.color
+    nextConfig.companyList = []
+    nextConfig.stampTypeList = []
+    nextConfig.stampCodeList = []
+    if (nextConfig.stampCode) nextConfig.stampCode.code = ''
+    if (nextConfig.taxNumber) nextConfig.taxNumber.code = ''
+    if (nextConfig.company) {
+      nextConfig.company.companyName = ''
+      nextConfig.company.shape = 'rectangle'
+    }
+    if (nextConfig.drawStar) nextConfig.drawStar.drawStar = false
+    nextConfig.innerCircleList = []
+    nextConfig.svgList = []
+    nextConfig.lineList = []
+    if (nextConfig.roughEdge) nextConfig.roughEdge.drawRoughEdge = false
+    if (nextConfig.agingEffect) nextConfig.agingEffect.applyAging = false
+    nextConfig.openManualAging = false
+    if (nextConfig.securityPattern) nextConfig.securityPattern.openSecurityPattern = false
+    if (nextConfig.innerCircle) nextConfig.innerCircle.drawInnerCircle = false
+    if (nextConfig.outThinCircle) nextConfig.outThinCircle.drawInnerCircle = false
+    if (nextConfig.outBorder) {
+      nextConfig.outBorder.drawInnerCircle = false
+      nextConfig.outBorder.fillBackground = false
+    }
+    nextConfig.offsetX = 0
+    nextConfig.offsetY = 0
+    nextConfig.imageList = [{
+      imageUrl: payload.dataUrl,
+      imageWidth: nextWidth,
+      imageHeight: nextHeight,
+      positionX: 0,
+      positionY: 0,
+      keepAspectRatio: true,
+      rotation: 0
+    }]
+
+    stampStore.setConfig(nextConfig)
+    drawStampUtils.setDrawConfigs(nextConfig)
+    await nextTick()
+    propertiesPanelRef.value?.restoreDrawConfigs()
+    drawStamp()
+    await nextTick()
+    handleSelectElement('image-0', 'image', 0)
+    elementListRef.value?.setSelectedElement?.('image-0')
+  } else {
+    let newIndex = -1
+    stampStore.updateConfig((config) => {
+      if (!config.imageList) config.imageList = []
+      if (config.imageList.length >= 10) {
+        newIndex = -2
+        return
+      }
+      const maxWidth = config.width
+      const maxHeight = config.height
+      let imageWidth = maxWidth
+      let imageHeight = maxWidth / aspect
+      if (imageHeight > maxHeight) {
+        imageHeight = maxHeight
+        imageWidth = maxHeight * aspect
+      }
+      config.imageList.push({
+        imageUrl: payload.dataUrl,
+        imageWidth: roundDimension(imageWidth),
+        imageHeight: roundDimension(imageHeight),
+        positionX: 0,
+        positionY: 0,
+        keepAspectRatio: true,
+        rotation: 0
+      })
+      newIndex = config.imageList.length - 1
+    })
+
+    if (newIndex === -2) {
+      window.alert('图片图层数量已达上限（10 个）。')
+      return
+    }
+    if (newIndex < 0) return
+    await nextTick()
+    propertiesPanelRef.value?.restoreDrawConfigs()
+    drawStamp()
+    await nextTick()
+    handleSelectElement(`image-${newIndex}`, 'image', newIndex)
+    elementListRef.value?.setSelectedElement?.(`image-${newIndex}`)
+  }
+
+  showExtractor.value = false
 }
 
 // 画布始终跟随中间栏的实际可用尺寸，避免固定 600×600 留下空白
