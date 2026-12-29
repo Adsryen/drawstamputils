@@ -250,24 +250,13 @@
             <span class="canvas-header-hint">画布 01</span>
           </div>
           <div class="canvas-header-right">
-            <button
-              class="bg-trigger grid-toggle"
-              :class="{ active: showCanvasGrid }"
-              type="button"
-              :aria-pressed="showCanvasGrid"
-              title="显示或隐藏预览网格虚线（不影响导出）"
-              @click="toggleCanvasGrid"
-            >
-              <Grid2X2 :size="13" :stroke-width="1.9" />
-              <span>网格线</span>
-            </button>
             <div class="bg-menu-wrap">
               <button
                 class="bg-trigger"
                 type="button"
                 :aria-expanded="showBackgroundMenu"
                 aria-haspopup="menu"
-                title="切换画布预览底色（不影响导出）"
+                title="打开画布预览设置"
                 @click.stop="showBackgroundMenu = !showBackgroundMenu"
               >
                 <span
@@ -275,15 +264,36 @@
                   :class="{ checker: previewBackground === 'transparent' }"
                   :style="previewBackground === 'transparent' ? {} : { backgroundColor: previewBackground }"
                 ></span>
-                <span>预览底色</span>
+                <span>预览设置</span>
                 <ChevronDown :size="13" :stroke-width="1.9" />
               </button>
               <Transition name="menu-pop">
                 <div v-if="showBackgroundMenu" class="bg-popover" role="menu" @click.stop>
                   <div class="bg-popover-head">
-                    <span>预览底色</span>
+                    <span>预览设置</span>
                     <small>不影响导出透明度</small>
                   </div>
+                  <div class="preview-grid-row">
+                    <div class="preview-grid-copy">
+                      <Grid2X2 :size="15" :stroke-width="1.8" />
+                      <span>
+                        <strong>网格线</strong>
+                        <small>显示标尺虚线网格</small>
+                      </span>
+                    </div>
+                    <button
+                      class="preview-toggle"
+                      :class="{ active: showCanvasGrid }"
+                      type="button"
+                      role="switch"
+                      :aria-checked="showCanvasGrid"
+                      :title="showCanvasGrid ? '隐藏预览网格虚线' : '显示预览网格虚线'"
+                      @click="toggleCanvasGrid"
+                    >
+                      <span></span>
+                    </button>
+                  </div>
+                  <div class="bg-section-label">预览底色</div>
                   <div class="bg-swatch-grid">
                     <button
                       type="button"
