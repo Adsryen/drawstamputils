@@ -250,13 +250,79 @@
             <span class="canvas-header-hint">画布 01</span>
           </div>
           <div class="canvas-header-right">
+            <div class="bg-menu-wrap">
+              <button
+                class="bg-trigger"
+                type="button"
+                :aria-expanded="showBackgroundMenu"
+                aria-haspopup="menu"
+                title="切换画布预览底色（不影响导出）"
+                @click.stop="showBackgroundMenu = !showBackgroundMenu"
+              >
+                <span
+                  class="bg-trigger-swatch"
+                  :class="{ checker: previewBackground === 'transparent' }"
+                  :style="previewBackground === 'transparent' ? {} : { backgroundColor: previewBackground }"
+                ></span>
+                <span>预览底色</span>
+                <ChevronDown :size="13" :stroke-width="1.9" />
+              </button>
+              <Transition name="menu-pop">
+                <div v-if="showBackgroundMenu" class="bg-popover" role="menu" @click.stop>
+                  <div class="bg-popover-head">
+                    <span>预览底色</span>
+                    <small>不影响导出透明度</small>
+                  </div>
+                  <div class="bg-swatch-grid">
+                    <button
+                      type="button"
+                      class="bg-swatch"
+                      :class="{ active: previewBackground === 'transparent' }"
+                      title="透明底"
+                      @click="applyPreviewBackground('transparent')"
+                    >
+                      <span class="swatch-chip checker"></span>
+                      <em>透明</em>
+                    </button>
+                    <button
+                      v-for="preset in backgroundPresets"
+                      :key="preset.color"
+                      type="button"
+                      class="bg-swatch"
+                      :class="{ active: previewBackground.toLowerCase() === preset.color.toLowerCase() }"
+                      :title="preset.label"
+                      @click="applyPreviewBackground(preset.color)"
+                    >
+                      <span class="swatch-chip" :style="{ backgroundColor: preset.color }"></span>
+                      <em>{{ preset.label }}</em>
+                    </button>
+                  </div>
+                  <label class="bg-custom-row">
+                    <span>自定义</span>
+                    <input
+                      type="color"
+                      :value="customBackgroundColor"
+                      aria-label="自定义画布预览底色"
+                      @input="updateCustomBackground"
+                    />
+                    <code>{{ customBackgroundColor.toUpperCase() }}</code>
+                  </label>
+                </div>
+              </Transition>
+            </div>
             <span class="live-dot"></span>
             <span>实时预览</span>
           </div>
         </div>
         <div class="canvas-stage">
           <div class="canvas-wrapper" ref="canvasWrapper">
-            <canvas ref="stampCanvas" width="600" height="600"></canvas>
+            <canvas
+              ref="stampCanvas"
+              width="600"
+              height="600"
+              :class="{ 'transparent-checker': previewBackground === 'transparent' }"
+              :style="previewBackground === 'transparent' ? {} : { backgroundColor: previewBackground }"
+            ></canvas>
           </div>
           <div class="canvas-hint">
             <MousePointer2 :size="13" :stroke-width="1.8" />
@@ -363,6 +429,52 @@ const selectedElementType = ref<string>('')
 const selectedElementIndex = ref<number>(-1)
 const showAddMenu = ref(false)
 const showExtractor = ref(false)
+const CANVAS_BG_STORAGE_KEY = 'drawstamp:canvas-preview-bg:v1'
+const backgroundPresets = [
+  { label: '白色', color: '#FFFFFF' },
+  { label: '暖纸', color: '#FFFEFB' },
+  { label: '浅灰', color: '#E7E5E0' },
+  { label: '深墨', color: '#171A1F' }
+]
+const loadPreviewBackground = () => {
+  try {
+    const saved = localStorage.getItem(CANVAS_BG_STORAGE_KEY)
+    if (saved === 'transparent' || /^#[0-9a-f]{6}$/i.test(saved || '')) {
+      return saved as string
+    }
+  } catch {
+    // Storage is optional for this preview-only preference.
+  }
+  return '#FFFEFB'
+}
+const previewBackground = ref(loadPreviewBackground())
+const customBackgroundColor = ref(previewBackground.value === 'transparent' ? '#FFFFFF' : previewBackground.value)
+const showBackgroundMenu = ref(false)
+
+const savePreviewBackground = (color: string) => {
+  try {
+    localStorage.setItem(CANVAS_BG_STORAGE_KEY, color)
+  } catch {
+    // Ignore preview preference persistence failures.
+  }
+}
+
+const applyPreviewBackground = (color: string) => {
+  previewBackground.value = color
+  if (color !== 'transparent') {
+    customBackgroundColor.value = color
+  }
+  savePreviewBackground(color)
+  showBackgroundMenu.value = false
+}
+
+const updateCustomBackground = (event: Event) => {
+  const color = (event.target as HTMLInputElement).value
+  customBackgroundColor.value = color
+  previewBackground.value = color
+  savePreviewBackground(color)
+}
+
 type DraftStatus = 'loading' | 'saving' | 'saved' | 'error'
 const draftStatus = ref<DraftStatus>('loading')
 const lastDraftSavedAt = ref<number | null>(null)
@@ -525,11 +637,15 @@ const handleGlobalPointerDown = (event: PointerEvent) => {
   if (showAddMenu.value && !target?.closest('.add-menu-wrap')) {
     closeAddMenu()
   }
+  if (showBackgroundMenu.value && !target?.closest('.bg-menu-wrap')) {
+    showBackgroundMenu.value = false
+  }
 }
 
 const handleGlobalKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     closeAddMenu()
+    showBackgroundMenu.value = false
   }
 }
 

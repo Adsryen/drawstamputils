@@ -376,6 +376,8 @@
 }
 
 .canvas-header {
+  position: relative;
+  z-index: 6;
   height: 40px;
   padding: 0 16px;
   display: flex;
@@ -416,6 +418,169 @@
   color: #8b9098;
 }
 
+.bg-menu-wrap {
+  position: relative;
+  margin-right: 6px;
+}
+
+.bg-trigger {
+  height: 28px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e5dfd4;
+  border-radius: 8px;
+  background: #fffefb;
+  color: #505762;
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.bg-trigger:hover,
+.bg-trigger[aria-expanded="true"] {
+  border-color: #cf8f83;
+  background: #ffffff;
+  color: #8f2b1f;
+}
+
+.bg-trigger-swatch,
+.swatch-chip {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1px solid rgba(29, 32, 37, 0.14);
+  border-radius: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bg-trigger-swatch.checker,
+.swatch-chip.checker {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #d8d3ca 25%, transparent 25%),
+    linear-gradient(-45deg, #d8d3ca 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d8d3ca 75%),
+    linear-gradient(-45deg, transparent 75%, #d8d3ca 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.bg-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 236px;
+  padding: 12px;
+  border: 1px solid #e5dfd4;
+  border-radius: 12px;
+  background: #fcfaf6;
+  box-shadow: 0 18px 42px rgba(23, 26, 31, 0.2), 0 3px 10px rgba(23, 26, 31, 0.08);
+  transform-origin: top right;
+  box-sizing: border-box;
+}
+
+.bg-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.bg-popover-head span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1d2025;
+}
+
+.bg-popover-head small {
+  font-size: 9.5px;
+  color: #8b9098;
+}
+
+.bg-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bg-swatch {
+  min-width: 0;
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #505762;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.bg-swatch:hover {
+  border-color: #d4ccc0;
+  background: #f5f2eb;
+  transform: translateY(-1px);
+}
+
+.bg-swatch.active {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
+.bg-swatch .swatch-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.bg-swatch em {
+  font-size: 9.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.bg-custom-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e5dfd4;
+  color: #505762;
+  font-size: 10.5px;
+}
+
+.bg-custom-row > span {
+  margin-right: auto;
+}
+
+.bg-custom-row input[type="color"] {
+  width: 28px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid #e5dfd4;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.bg-custom-row code {
+  min-width: 58px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 10px;
+  color: #505762;
+}
+
 .live-dot {
   width: 6px;
   height: 6px;
@@ -451,6 +616,17 @@
   border-radius: 0;
   box-shadow: none;
   background-color: #fffefb;
+}
+
+.canvas-wrapper :deep(canvas.transparent-checker) {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #e3ded5 25%, transparent 25%),
+    linear-gradient(-45deg, #e3ded5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e3ded5 75%),
+    linear-gradient(-45deg, transparent 75%, #e3ded5 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
 }
 
 .canvas-hint {
@@ -608,6 +784,8 @@
   .top-action-chevron,
   .add-menu-item,
   .add-menu-icon,
+  .bg-trigger,
+  .bg-swatch,
   .menu-pop-enter-active,
   .menu-pop-leave-active,
   .draft-toast-enter-active,
