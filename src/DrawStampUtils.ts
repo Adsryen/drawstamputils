@@ -997,7 +997,14 @@ export class DrawStampUtils {
         let stampHeight = (this.drawStampConfigs.height + imagePadding*2) * this.mmToPixel
         // 输出图片的尺寸
         let outputSize = (maxStampSize + imagePadding) * this.mmToPixel
-        // 首先隐藏虚线
+        const originalScale = this.scale
+        const originalOffsetX = this.offsetX
+        const originalOffsetY = this.offsetY
+        const originalRuler = { ...this.drawStampConfigs.ruler }
+        this.scale = 1
+        this.offsetX = 0
+        this.offsetY = 0
+        // 首先隐藏标尺和网格
         this.drawStampConfigs.ruler.showCrossLine = false
         this.drawStampConfigs.ruler.showRuler = false
         this.drawStampConfigs.ruler.showDashLine = false
@@ -1014,6 +1021,16 @@ export class DrawStampUtils {
             if (!saveCtx) return
             // 清除画布，使背景透明
             saveCtx.clearRect(0, 0, stampWidth, stampHeight)
+            const contentWidth = this.drawStampConfigs.width * this.mmToPixel
+            const contentHeight = this.drawStampConfigs.height * this.mmToPixel
+            const rulerLeft = RULER_WIDTH * this.mmToPixel
+            const rulerTop = RULER_HEIGHT * this.mmToPixel
+            const exportOffsetX = (this.drawStampConfigs.offsetX ?? this.stampOffsetX) * this.mmToPixel
+            const exportOffsetY = (this.drawStampConfigs.offsetY ?? this.stampOffsetY) * this.mmToPixel
+            const exportCenterX = rulerLeft + Math.max(0, this.canvas.width - rulerLeft) / 2 + exportOffsetX
+            const exportCenterY = rulerTop + Math.max(0, this.canvas.height - rulerTop) / 2 + exportOffsetY
+            const sourceX = Math.max(0, exportCenterX - contentWidth / 2)
+            const sourceY = Math.max(0, exportCenterY - contentHeight / 2)
             /*
 +            image	绘制到画板的图像资源，可以是任何的 canvas 图像源 ( CanvasImageSource)，例如：HTMLImageElement，HTMLVideoElement，或者 HTMLCanvasElement
             dx	绘制图像时起点的 X 轴位置
@@ -1028,20 +1045,15 @@ export class DrawStampUtils {
             // 将原始 canvas 中的印章部分绘制到新的 canvas 上，并调整大小
             saveCtx.drawImage(
                 this.canvas,
-                RULER_WIDTH*this.mmToPixel + this.stampOffsetX * this.mmToPixel,
-                RULER_HEIGHT*this.mmToPixel + this.stampOffsetY * this.mmToPixel,
-                stampWidth,
-                stampHeight,
+                sourceX,
+                sourceY,
+                contentWidth,
+                contentHeight,
                 imagePadding * this.mmToPixel,
                 imagePadding * this.mmToPixel,
-                stampWidth,
-                stampHeight
+                contentWidth,
+                contentHeight
             )
-
-            // 如果启用了做旧效果，在新的 canvas 上应用做旧效果
-            if (this.drawStampConfigs.agingEffect.applyAging) {
-                this.addAgingEffect(saveCtx, stampWidth, stampHeight, false)
-            }
 
             // 如果需要自定义导出尺寸，创建缩放后的画布
             let outputCanvas = saveCanvas
@@ -1099,12 +1111,10 @@ export class DrawStampUtils {
             document.body.removeChild(link)
 
             // 恢复标尺
-            this.drawStampConfigs.ruler.showCrossLine = true
-            this.drawStampConfigs.ruler.showRuler = true
-            this.drawStampConfigs.ruler.showDashLine = true
-            this.drawStampConfigs.ruler.showSideRuler = true
-            this.drawStampConfigs.ruler.showFullRuler = true
-            this.drawStampConfigs.ruler.showCurrentPositionText = true
+            Object.assign(this.drawStampConfigs.ruler, originalRuler)
+            this.scale = originalScale
+            this.offsetX = originalOffsetX
+            this.offsetY = originalOffsetY
             this.refreshStamp()
         }, 50)
     }
@@ -1143,7 +1153,13 @@ export class DrawStampUtils {
             const originalShowSideRuler = this.drawStampConfigs.ruler.showSideRuler
             const originalShowFullRuler = this.drawStampConfigs.ruler.showFullRuler
             const originalShowCurrentPositionText = this.drawStampConfigs.ruler.showCurrentPositionText
+            const originalScale = this.scale
+            const originalOffsetX = this.offsetX
+            const originalOffsetY = this.offsetY
 
+            this.scale = 1
+            this.offsetX = 0
+            this.offsetY = 0
             this.drawStampConfigs.ruler.showCrossLine = false
             this.drawStampConfigs.ruler.showRuler = false
             this.drawStampConfigs.ruler.showDashLine = false
@@ -1166,24 +1182,29 @@ export class DrawStampUtils {
 
                     // 清除画布，使背景透明
                     saveCtx.clearRect(0, 0, stampWidth, stampHeight)
+                    const contentWidth = this.drawStampConfigs.width * this.mmToPixel
+                    const contentHeight = this.drawStampConfigs.height * this.mmToPixel
+                    const rulerLeft = RULER_WIDTH * this.mmToPixel
+                    const rulerTop = RULER_HEIGHT * this.mmToPixel
+                    const exportOffsetX = (this.drawStampConfigs.offsetX ?? this.stampOffsetX) * this.mmToPixel
+                    const exportOffsetY = (this.drawStampConfigs.offsetY ?? this.stampOffsetY) * this.mmToPixel
+                    const exportCenterX = rulerLeft + Math.max(0, this.canvas.width - rulerLeft) / 2 + exportOffsetX
+                    const exportCenterY = rulerTop + Math.max(0, this.canvas.height - rulerTop) / 2 + exportOffsetY
+                    const sourceX = Math.max(0, exportCenterX - contentWidth / 2)
+                    const sourceY = Math.max(0, exportCenterY - contentHeight / 2)
 
                     // 将原始 canvas 中的印章部分绘制到新的 canvas 上
                     saveCtx.drawImage(
                         this.canvas,
-                        RULER_WIDTH*this.mmToPixel + this.stampOffsetX * this.mmToPixel,
-                        RULER_HEIGHT*this.mmToPixel + this.stampOffsetY * this.mmToPixel,
-                        stampWidth,
-                        stampHeight,
+                        sourceX,
+                        sourceY,
+                        contentWidth,
+                        contentHeight,
                         imagePadding * this.mmToPixel,
                         imagePadding * this.mmToPixel,
-                        stampWidth,
-                        stampHeight
+                        contentWidth,
+                        contentHeight
                     )
-
-                    // 如果启用了做旧效果，在新的 canvas 上应用做旧效果
-                    if (this.drawStampConfigs.agingEffect.applyAging) {
-                        this.addAgingEffect(saveCtx, stampWidth, stampHeight, false)
-                    }
 
                     // 如果需要自定义导出尺寸，创建缩放后的画布
                     let outputCanvas = saveCanvas
@@ -1228,6 +1249,9 @@ export class DrawStampUtils {
                     this.drawStampConfigs.ruler.showSideRuler = originalShowSideRuler
                     this.drawStampConfigs.ruler.showFullRuler = originalShowFullRuler
                     this.drawStampConfigs.ruler.showCurrentPositionText = originalShowCurrentPositionText
+                    this.scale = originalScale
+                    this.offsetX = originalOffsetX
+                    this.offsetY = originalOffsetY
                     this.refreshStamp()
 
                     resolve(dataURL)
@@ -1239,6 +1263,9 @@ export class DrawStampUtils {
                     this.drawStampConfigs.ruler.showSideRuler = originalShowSideRuler
                     this.drawStampConfigs.ruler.showFullRuler = originalShowFullRuler
                     this.drawStampConfigs.ruler.showCurrentPositionText = originalShowCurrentPositionText
+                    this.scale = originalScale
+                    this.offsetX = originalOffsetX
+                    this.offsetY = originalOffsetY
                     this.refreshStamp()
 
                     reject(error)
