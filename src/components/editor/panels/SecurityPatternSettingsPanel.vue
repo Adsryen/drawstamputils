@@ -17,9 +17,10 @@
           />
           {{ t('stamp.security.enable') }}
         </label>
-        <button @click="refreshSecurityPattern" class="refresh-button">
+        <button v-if="config.securityPattern.openSecurityPattern" @click="refreshSecurityPattern" class="refresh-button">
           {{ t('stamp.security.refresh') }}
         </button>
+        <p class="effect-hint">{{ t('stamp.security.randomHint') }}</p>
       </div>
 
       <!-- 拖动条类设置 -->
@@ -186,6 +187,14 @@ const adjustWidth = (delta: number) => {
   color: #3b82f6;
 }
 
+.effect-hint {
+  margin: 0;
+  color: #8b9098;
+  font-size: 10.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+
 /* 拖动条类设置区域 */
 .range-section {
   display: flex;
@@ -296,4 +305,3 @@ const adjustWidth = (delta: number) => {
   background: #2563eb;
 }
 </style>
-

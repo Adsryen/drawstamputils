@@ -21,13 +21,15 @@
           <input
             type="checkbox"
             :checked="config.openManualAging"
+            :disabled="!config.agingEffect.applyAging"
             @change="updateManualAging"
           />
           {{ t('stamp.aging.manual') }}
         </label>
-        <button @click="refreshAgingEffect" class="refresh-button">
+        <button v-if="config.agingEffect.applyAging" @click="refreshAgingEffect" class="refresh-button">
           {{ t('stamp.aging.refresh') }}
         </button>
+        <p class="effect-hint">{{ t('stamp.aging.randomHint') }}</p>
       </div>
 
       <!-- 拖动条类设置 -->
@@ -80,8 +82,10 @@ const updateAgingEffect = (event: Event) => {
   const checked = (event.target as HTMLInputElement).checked
   emit('update-config', (config) => {
     config.agingEffect.applyAging = checked
+    if (!checked) {
+      config.openManualAging = false
+    }
   })
-  emit('refresh-aging-effect')
 }
 
 const updateManualAging = (event: Event) => {
@@ -89,7 +93,6 @@ const updateManualAging = (event: Event) => {
   emit('update-config', (config) => {
     config.openManualAging = checked
   })
-  emit('refresh-aging-effect')
 }
 
 const updateAgingIntensity = (event: Event) => {
@@ -97,7 +100,6 @@ const updateAgingIntensity = (event: Event) => {
   emit('update-config', (config) => {
     config.agingEffect.agingIntensity = value
   })
-  emit('refresh-aging-effect')
 }
 
 const refreshAgingEffect = () => {
@@ -109,7 +111,6 @@ const adjustIntensity = (delta: number) => {
     const newValue = Math.max(0, Math.min(100, config.agingEffect.agingIntensity + delta))
     config.agingEffect.agingIntensity = newValue
   })
-  emit('refresh-aging-effect')
 }
 </script>
 
@@ -140,6 +141,11 @@ const adjustIntensity = (delta: number) => {
   cursor: pointer;
 }
 
+.checkbox-label input[type='checkbox']:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
 .refresh-button {
   padding: 6px 12px;
   border: 1px solid #d1d5db;
@@ -156,6 +162,14 @@ const adjustIntensity = (delta: number) => {
   background-color: #f3f4f6;
   border-color: #3b82f6;
   color: #3b82f6;
+}
+
+.effect-hint {
+  margin: 0;
+  color: #8b9098;
+  font-size: 10.5px;
+  line-height: 1.55;
+  text-align: left;
 }
 
 /* 拖动条类设置区域 */
@@ -268,4 +282,3 @@ const adjustIntensity = (delta: number) => {
   background: #2563eb;
 }
 </style>
-

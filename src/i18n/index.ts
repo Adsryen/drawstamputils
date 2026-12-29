@@ -195,7 +195,8 @@ const messages: Record<string, any> = {
       security: {
         title: '防伪纹路设置',
         enable: '启用防伪纹路',
-        refresh: '刷新纹路',
+        refresh: '重新随机生成纹路',
+        randomHint: '开关和参数修改后会立即应用到预览；重新随机生成仅更换纹路位置。',
         count: '纹路数量',
         length: '纹路长度 (mm)',
         width: '纹路宽度 (mm)'
@@ -208,14 +209,16 @@ const messages: Record<string, any> = {
         probability: '毛边概率',
         shift: '毛边偏移 (mm)',
         points: '毛边点数',
-        refresh: '刷新毛边'
+        refresh: '重新随机生成毛边',
+        randomHint: '开关和参数修改后会立即应用到预览；重新随机生成仅更换毛边分布。'
       },
       aging: {
         title: '做旧效果',
         enable: '启用做旧效果',
         manual: '手动做旧',
         intensity: '做旧强度',
-        refresh: '刷新做旧'
+        refresh: '重新随机生成做旧',
+        randomHint: '开关和强度修改后会立即应用到预览；重新随机生成仅更换做旧分布。'
       },
       extract: {
         title: '提取印章',
@@ -972,7 +975,8 @@ const messages: Record<string, any> = {
       security: {
         title: 'Security Pattern Settings',
         enable: 'Enable Security Pattern',
-        refresh: 'Refresh Pattern',
+        refresh: 'Randomize Pattern',
+        randomHint: 'Changes apply to the preview immediately. Randomize only generates new pattern positions with the current settings.',
         count: 'Pattern Count',
         length: 'Pattern Length (mm)',
         width: 'Pattern Width (mm)'
@@ -985,14 +989,16 @@ const messages: Record<string, any> = {
         probability: 'Edge Probability',
         shift: 'Edge Shift (mm)',
         points: 'Edge Points',
-        refresh: 'Refresh Edge'
+        refresh: 'Randomize Edge',
+        randomHint: 'Changes apply immediately. Randomize only generates a new edge distribution with the current values.'
       },
       aging: {
         title: 'Aging Effect',
         enable: 'Enable Aging',
         manual: 'Manual Aging',
         intensity: 'Aging Intensity',
-        refresh: 'Refresh Aging'
+        refresh: 'Randomize Aging',
+        randomHint: 'Changes apply immediately. Randomize only generates a new aging distribution with the current intensity.'
       },
       extract: {
         title: 'Extract Stamp',
@@ -1852,12 +1858,14 @@ const messages: Record<string, any> = {
         probability: '確率',
         shift: 'シフト (mm)',
         points: '点数',
-        refresh: '更新'
+        refresh: 'ギザギザを再生成',
+        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の設定でギザギザの分布だけを作り直します。'
       },
       security: {
         title: 'セキュリティパターン',
         enable: '有効化',
-        refresh: '更新',
+        refresh: '模様を再生成',
+        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の設定で模様の位置だけをランダムに作り直します。',
         count: '本数',
         length: '長さ (mm)',
         width: '幅 (mm)'
@@ -1867,7 +1875,8 @@ const messages: Record<string, any> = {
         enable: '有効化',
         manual: '手動エイジング',
         intensity: '強度',
-        refresh: '更新'
+        refresh: 'エイジングを再生成',
+        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の強度でエイジング分布だけを作り直します。'
       },
       drag: {
         label: '印章を移動'

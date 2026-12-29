@@ -448,40 +448,41 @@ const handleStarConfigUpdate = (updater: (config: IDrawStampConfig) => void) => 
   drawStamp()
 }
 
-const handleSecurityPatternConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
-  stampStore.updateConfig((config) => {
-    updater(config)
-  })
-  restoreDrawConfigs()
-  drawStamp()
-}
+  const handleSecurityPatternConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
+    stampStore.updateConfig((config) => {
+      updater(config)
+    })
+    restoreDrawConfigs()
+    drawStamp(true, false, false)
+  }
 
 const refreshSecurityPattern = () => {
   drawStamp(true, false, false)
 }
 
-const handleRoughEdgeConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
-  stampStore.updateConfig((config) => {
-    updater(config)
-  })
-  restoreDrawConfigs()
-  drawStamp()
-}
+  const handleRoughEdgeConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
+    stampStore.updateConfig((config) => {
+      updater(config)
+    })
+    restoreDrawConfigs()
+    drawStamp(false, false, true)
+  }
 
 const refreshRoughEdge = () => {
   drawStamp(false, false, true)
 }
 
-const handleAgingEffectConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
-  stampStore.updateConfig((config) => {
-    updater(config)
-  })
-  restoreDrawConfigs()
-}
-
-const refreshAgingEffect = () => {
-  emit('updateDrawStamp', getDrawConfigs(), false, true, false)
-}
+  const handleAgingEffectConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
+    stampStore.updateConfig((config) => {
+      updater(config)
+    })
+    restoreDrawConfigs()
+    drawStamp(false, true, false)
+  }
+  
+  const refreshAgingEffect = () => {
+    drawStamp(false, true, false)
+  }
 
 const handleInnerCircleConfigUpdate = (updater: (config: IDrawStampConfig) => void) => {
   stampStore.updateConfig((config) => {
