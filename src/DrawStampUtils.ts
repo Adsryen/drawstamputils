@@ -42,6 +42,23 @@ export class DrawStampUtils {
     private offscreenCanvas: HTMLCanvasElement
     // 主canvas
     public canvas: HTMLCanvasElement
+    /**
+     * 将画布分辨率调整为容器的实际尺寸。
+     * 返回是否发生了尺寸变化。
+     */
+    public resizeCanvas(width: number, height: number): boolean {
+        const nextWidth = Math.max(1, Math.round(width))
+        const nextHeight = Math.max(1, Math.round(height))
+        if (this.canvas.width === nextWidth && this.canvas.height === nextHeight) {
+            return false
+        }
+        this.canvas.width = nextWidth
+        this.canvas.height = nextHeight
+        this.offscreenCanvas.width = nextWidth
+        this.offscreenCanvas.height = nextHeight
+        return true
+    }
+
     // 印章偏移量
     private stampOffsetX: number = 0
     private stampOffsetY: number = 0
@@ -1157,9 +1174,11 @@ export class DrawStampUtils {
         this.canvasCtx.scale(this.scale, this.scale);
 
 
-        // 设置起始点为距离左边和上边 5mm 的位置
-        const startX = (this.drawStampConfigs.width / 2) * 10 + RULER_WIDTH * this.mmToPixel;
-        const startY = (this.drawStampConfigs.height / 2) * 10 + RULER_HEIGHT * this.mmToPixel;
+        // 将印章放在标尺之外可用区域的中心，随画布尺寸自适应
+        const rulerLeft = RULER_WIDTH * this.mmToPixel;
+        const rulerTop = RULER_HEIGHT * this.mmToPixel;
+        const startX = rulerLeft + Math.max(0, this.canvas.width - rulerLeft) / 2;
+        const startY = rulerTop + Math.max(0, this.canvas.height - rulerTop) / 2;
         const x = startX / this.scale;
         const y = startY / this.scale;
 

@@ -12,17 +12,19 @@ import StampWorkspace from './components/editor/StampWorkspace.vue'
 
 <style scoped>
 .app-root {
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 24px;
+  padding: 0;
   background-color: #f5f5f5;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .demo-wrapper {
   width: 100%;
-  max-width: 1200px;
+  height: 100%;
+  max-width: none;
 }
 </style>
