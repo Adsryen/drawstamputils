@@ -25,6 +25,12 @@ const RULER_WIDTH = 8
 // 标尺高度
 const RULER_HEIGHT = 8
 
+type InkBoundaryPoint = {
+    x: number
+    y: number
+    normalAngle: number
+}
+
 /**
  * 绘制印章工具类
  */
@@ -752,6 +758,65 @@ export class DrawStampUtils {
      * @param radiusY 椭圆短轴半径
      * @param borderWidth 边框宽度
      */
+    private getOuterBoundaryPoints(
+        ctx: CanvasRenderingContext2D,
+        centerX: number,
+        centerY: number,
+        sampleCount: number = 360
+    ): InkBoundaryPoint[] {
+        const width = ctx.canvas.width
+        const height = ctx.canvas.height
+        if (width <= 0 || height <= 0) return []
+        const data = ctx.getImageData(0, 0, width, height).data
+        const maxDistance = Math.hypot(
+            Math.max(centerX, width - centerX),
+            Math.max(centerY, height - centerY)
+        )
+        const samples: Array<{ x: number; y: number }> = []
+        const count = Math.max(120, Math.min(720, Math.round(sampleCount)))
+
+        for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2
+            const directionX = Math.cos(angle)
+            const directionY = Math.sin(angle)
+            for (let distance = maxDistance; distance >= 1; distance -= 1.5) {
+                const x = Math.round(centerX + directionX * distance)
+                const y = Math.round(centerY + directionY * distance)
+                if (x < 0 || x >= width || y < 0 || y >= height) continue
+                const alpha = data[(y * width + x) * 4 + 3]
+                if (alpha > 80) {
+                    samples.push({ x: centerX + directionX * distance, y: centerY + directionY * distance })
+                    break
+                }
+            }
+        }
+
+        if (samples.length === 0) return []
+
+        return samples.map((point, index) => {
+            const previous = samples[(index - 1 + samples.length) % samples.length]
+            const next = samples[(index + 1) % samples.length]
+            const tangentX = next.x - previous.x
+            const tangentY = next.y - previous.y
+            let normalX = -tangentY
+            let normalY = tangentX
+            const length = Math.hypot(normalX, normalY) || 1
+            normalX /= length
+            normalY /= length
+            const outwardX = point.x - centerX
+            const outwardY = point.y - centerY
+            if (normalX * outwardX + normalY * outwardY < 0) {
+                normalX = -normalX
+                normalY = -normalY
+            }
+            return {
+                x: point.x,
+                y: point.y,
+                normalAngle: Math.atan2(normalY, normalX)
+            }
+        })
+    }
+
     private addRoughEdge(
         ctx: CanvasRenderingContext2D,
         centerX: number,
@@ -759,7 +824,8 @@ export class DrawStampUtils {
         radiusX: number,
         radiusY: number,
         borderWidth: number,
-        forceRefresh: boolean = false
+        forceRefresh: boolean = false,
+        boundaryPoints?: InkBoundaryPoint[]
     ) {
         const roughness = borderWidth * this.drawStampConfigs.roughEdge.roughEdgeHeight * 0.01
         const points = this.drawStampConfigs.roughEdge.roughEdgePoints;
@@ -769,21 +835,38 @@ export class DrawStampUtils {
         ctx.fillStyle = 'white';
         ctx.globalCompositeOperation = 'destination-out';
 
-        // 如果需要刷新或者参数数组为空或未定义,则重新生成参数
-        if (forceRefresh || !this.drawStampConfigs.roughEdge.roughEdgeParams || this.drawStampConfigs.roughEdge.roughEdgeParams.length === 0) {
+        const useBoundary = boundaryPoints !== undefined
+        const currentParams = this.drawStampConfigs.roughEdge.roughEdgeParams || []
+        const paramsAreBoundary = currentParams.length > 0 && typeof currentParams[0].x === 'number' && typeof currentParams[0].y === 'number'
+
+        // 如果需要刷新、参数为空，或者形状来源变化，则重新生成参数
+        if (forceRefresh || currentParams.length === 0 || paramsAreBoundary !== useBoundary) {
             this.drawStampConfigs.roughEdge.roughEdgeParams = [];
-            for (let i = 0; i < points; i++) {
-                const angle = (i / points) * Math.PI * 2;
-                const shouldDraw = Math.random() > this.drawStampConfigs.roughEdge.roughEdgeProbability; // 增加概率以获得更稀疏的效果
-                const size = shouldDraw ? Math.random() * roughness * Math.random() + this.drawStampConfigs.roughEdge.roughEdgeWidth : 0; // 减小圆形大小
-                this.drawStampConfigs.roughEdge.roughEdgeParams.push({angle, size, offset: outwardShift, opacity: 1});
+            if (useBoundary) {
+                if (!boundaryPoints || boundaryPoints.length === 0) {
+                    ctx.restore()
+                    return
+                }
+                for (let i = 0; i < points; i++) {
+                    const point = boundaryPoints[Math.floor(Math.random() * boundaryPoints.length)]
+                    const shouldDraw = Math.random() > this.drawStampConfigs.roughEdge.roughEdgeProbability
+                    const size = shouldDraw ? Math.random() * roughness * Math.random() + this.drawStampConfigs.roughEdge.roughEdgeWidth : 0
+                    this.drawStampConfigs.roughEdge.roughEdgeParams.push({angle: 0, size, offset: outwardShift, opacity: 1, x: point.x, y: point.y})
+                }
+            } else {
+                for (let i = 0; i < points; i++) {
+                    const angle = (i / points) * Math.PI * 2;
+                    const shouldDraw = Math.random() > this.drawStampConfigs.roughEdge.roughEdgeProbability; // 增加概率以获得更稀疏的效果
+                    const size = shouldDraw ? Math.random() * roughness * Math.random() + this.drawStampConfigs.roughEdge.roughEdgeWidth : 0; // 减小圆形大小
+                    this.drawStampConfigs.roughEdge.roughEdgeParams.push({angle, size, offset: outwardShift, opacity: 1});
+                }
             }
         }
 
         // 使用保存的参数绘制毛边
-        this.drawStampConfigs.roughEdge.roughEdgeParams.forEach(({angle, size}) => {
-            const x = centerX + Math.cos(angle) * (radiusX + outwardShift);
-            const y = centerY + Math.sin(angle) * (radiusY + outwardShift);
+        this.drawStampConfigs.roughEdge.roughEdgeParams.forEach(({angle, size, x: pointX, y: pointY}) => {
+            const x = typeof pointX === 'number' ? pointX : centerX + Math.cos(angle) * (radiusX + outwardShift);
+            const y = typeof pointY === 'number' ? pointY : centerY + Math.sin(angle) * (radiusY + outwardShift);
 
             if (size > 0) {
                 ctx.beginPath();
@@ -1520,9 +1603,16 @@ export class DrawStampUtils {
         offscreenCtx.restore()
         // 将离屏 canvas 的内容绘制到主 canvas
         ctx.save()
+        let inkBoundaryPoints: InkBoundaryPoint[] | undefined
+        const getInkBoundaryPoints = () => {
+            if (!inkBoundaryPoints) {
+                inkBoundaryPoints = this.getOuterBoundaryPoints(offscreenCtx, centerX, centerY, 360)
+            }
+            return inkBoundaryPoints
+        }
         // 添加毛边效果
 
-        if (isEllipseShape && this.drawStampConfigs.roughEdge.drawRoughEdge) {
+        if (this.drawStampConfigs.roughEdge.drawRoughEdge) {
             this.addRoughEdge(
                 offscreenCtx,
                 centerX,
@@ -1530,10 +1620,11 @@ export class DrawStampUtils {
                 radiusX,
                 radiusY,
                 this.drawStampConfigs.outBorder.innerCircleLineWidth * this.mmToPixel,
-                refreshRoughEdge
+                refreshRoughEdge,
+                isEllipseShape ? undefined : getInkBoundaryPoints()
             );
         }
-        if (isEllipseShape && this.drawStampConfigs.securityPattern.openSecurityPattern) {
+        if (this.drawStampConfigs.securityPattern.openSecurityPattern) {
             this.drawSecurityPatternUtils.drawSecurityPattern(
                 offscreenCtx,
                 this.drawStampConfigs.securityPattern,
@@ -1541,7 +1632,8 @@ export class DrawStampUtils {
                 centerY,
                 radiusX,
                 radiusY,
-                refreshSecurityPattern
+                refreshSecurityPattern,
+                isEllipseShape ? undefined : getInkBoundaryPoints()
             );
         }
 
@@ -1550,7 +1642,7 @@ export class DrawStampUtils {
         ctx.drawImage(offscreenCanvas, 0, 0)
         ctx.restore()
         // 添加做旧效果
-        if (isEllipseShape && this.drawStampConfigs.agingEffect.applyAging) {
+        if (this.drawStampConfigs.agingEffect.applyAging) {
             this.addAgingEffect(ctx, this.canvas.width, this.canvas.height, refreshOld)
         }
     }

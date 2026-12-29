@@ -14,7 +14,8 @@ export class DrawSecurityPatternUtils {
         centerY: number,
         radiusX: number,
         radiusY: number,
-        forceRefresh: boolean
+        forceRefresh: boolean,
+        boundaryPoints?: Array<{ x: number; y: number; normalAngle: number }>
     ) {
         ctx.save()
         ctx.strokeStyle = '#FFFFFF'
@@ -23,21 +24,37 @@ export class DrawSecurityPatternUtils {
 
         const angleRangeRad = (securityPattern.securityPatternAngleRange * Math.PI) / 180
 
-        // 如果需要刷新或者参数数组为空或未定义,则重新生成参数
-        if (forceRefresh || !securityPattern.securityPatternParams || securityPattern.securityPatternParams.length === 0) {
+        const useBoundary = boundaryPoints !== undefined
+        const params = securityPattern.securityPatternParams || []
+        const paramsAreBoundary = params.length > 0 && typeof params[0].x === 'number' && typeof params[0].y === 'number'
+
+        // 参数为空、强制刷新或形状来源变化时重新生成
+        if (forceRefresh || params.length === 0 || paramsAreBoundary !== useBoundary) {
             securityPattern.securityPatternParams = []
-            for (let i = 0; i < securityPattern.securityPatternCount; i++) {
-                const angle = Math.random() * Math.PI * 2
-                const normalAngle = Math.atan2(radiusY * Math.cos(angle), radiusX * Math.sin(angle))
-                const lineAngle = normalAngle + (Math.random() - 0.5) * angleRangeRad
-                securityPattern.securityPatternParams.push({angle, lineAngle})
+            if (useBoundary) {
+                if (!boundaryPoints || boundaryPoints.length === 0) {
+                    ctx.restore()
+                    return
+                }
+                for (let i = 0; i < securityPattern.securityPatternCount; i++) {
+                    const point = boundaryPoints[Math.floor(Math.random() * boundaryPoints.length)]
+                    const lineAngle = point.normalAngle + (Math.random() - 0.5) * angleRangeRad
+                    securityPattern.securityPatternParams.push({angle: 0, lineAngle, x: point.x, y: point.y})
+                }
+            } else {
+                for (let i = 0; i < securityPattern.securityPatternCount; i++) {
+                    const angle = Math.random() * Math.PI * 2
+                    const normalAngle = Math.atan2(radiusY * Math.cos(angle), radiusX * Math.sin(angle))
+                    const lineAngle = normalAngle + (Math.random() - 0.5) * angleRangeRad
+                    securityPattern.securityPatternParams.push({angle, lineAngle})
+                }
             }
         }
 
         // 使用保存的参数制纹路
-        securityPattern.securityPatternParams.forEach(({angle, lineAngle}) => {
-            const x = centerX + radiusX * Math.cos(angle)
-            const y = centerY + radiusY * Math.sin(angle)
+        securityPattern.securityPatternParams.forEach(({angle, lineAngle, x: pointX, y: pointY}) => {
+            const x = typeof pointX === 'number' ? pointX : centerX + radiusX * Math.cos(angle)
+            const y = typeof pointY === 'number' ? pointY : centerY + radiusY * Math.sin(angle)
 
             const length = securityPattern.securityPatternLength * this.mmToPixel
             const startX = x - (length / 2) * Math.cos(lineAngle)
