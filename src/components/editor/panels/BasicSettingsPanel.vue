@@ -9,6 +9,27 @@
     <div class="group-content" v-show="expanded">
       <!-- 文本/选择类设置 -->
       <div class="settings-section">
+        <div class="size-presets">
+          <div class="presets-header">
+            <span class="presets-title">{{ t('stamp.basic.commonSizes') }}</span>
+            <span class="presets-hint">{{ t('stamp.basic.commonSizesHint') }}</span>
+          </div>
+          <div class="preset-grid">
+            <button
+              v-for="preset in sizePresets"
+              :key="preset.id"
+              type="button"
+              class="preset-btn"
+              :class="{ active: activePresetId === preset.id }"
+              :title="t('stamp.basic.applySizePreset', { name: t(preset.labelKey), width: preset.width, height: preset.height })"
+              :aria-pressed="activePresetId === preset.id"
+              @click="applySizePreset(preset)"
+            >
+              <span class="preset-glyph" :class="preset.glyph"></span>
+              <span class="preset-label">{{ t(preset.labelKey) }}</span>
+            </button>
+          </div>
+        </div>
         <label class="inline-label">
           <span class="label-text">{{ t('stamp.basic.width') }}:</span>
           <input type="number" :value="props.config.width" min="1" max="50" step="0.1" @input="onWidthInput" />
@@ -186,6 +207,17 @@ const { t } = useI18n()
 import type { IDrawStampConfig } from '../../../DrawStampTypes'
 import { computed } from 'vue'
 
+type StampShape = 'ellipse' | 'rectangle' | 'rhombus' | 'triangle' | 'organic'
+
+const sizePresets = [
+  { id: 'circle-40', labelKey: 'stamp.basic.sizePresets.circle40', width: 40, height: 40, shape: 'ellipse' as StampShape, glyph: 'circle' },
+  { id: 'circle-42', labelKey: 'stamp.basic.sizePresets.circle42', width: 42, height: 42, shape: 'ellipse' as StampShape, glyph: 'circle' },
+  { id: 'ellipse-40-30', labelKey: 'stamp.basic.sizePresets.ellipse4030', width: 40, height: 30, shape: 'ellipse' as StampShape, glyph: 'ellipse' },
+  { id: 'ellipse-30-40', labelKey: 'stamp.basic.sizePresets.ellipse3040', width: 30, height: 40, shape: 'ellipse' as StampShape, glyph: 'ellipse-vertical' },
+  { id: 'square-20', labelKey: 'stamp.basic.sizePresets.square20', width: 20, height: 20, shape: 'rectangle' as StampShape, glyph: 'square' },
+  { id: 'rectangle-40-30', labelKey: 'stamp.basic.sizePresets.rectangle4030', width: 40, height: 30, shape: 'rectangle' as StampShape, glyph: 'rectangle' },
+]
+
 const props = defineProps<{
   expanded: boolean
   isCircleDetect: boolean
@@ -199,6 +231,15 @@ const computedHeight = computed(() => {
     return props.config.width * sqrt3Over2
   }
   return props.config.height
+})
+
+const activePresetId = computed(() => {
+  const preset = sizePresets.find((item) =>
+    item.shape === props.config.company.shape &&
+    Math.abs(item.width - props.config.width) < 0.05 &&
+    Math.abs(item.height - props.config.height) < 0.05
+  )
+  return preset?.id ?? ''
 })
 
 const emit = defineEmits<{
@@ -240,6 +281,33 @@ const onHeightInput = (event: Event) => {
     } else {
       config.height = value
     }
+  })
+}
+
+const syncShapeAcrossConfig = (config: IDrawStampConfig, shape: StampShape) => {
+  config.company.shape = shape
+  // 绘制逻辑优先检查 companyList，因此所有公司都要同步形状
+  if (config.companyList && config.companyList.length > 0) {
+    config.companyList.forEach((company) => {
+      company.shape = shape
+    })
+  }
+  if (config.innerCircleList) {
+    config.innerCircleList.forEach((circle) => {
+      if (shape === 'ellipse' || shape === 'rectangle' || shape === 'rhombus' || shape === 'triangle') {
+        circle.shape = shape
+      }
+    })
+  }
+}
+
+type SizePreset = typeof sizePresets[number]
+
+const applySizePreset = (preset: SizePreset) => {
+  emit('update-config', (config) => {
+    syncShapeAcrossConfig(config, preset.shape)
+    config.width = preset.width
+    config.height = preset.height
   })
 }
 
@@ -326,28 +394,14 @@ const onLockTriangleEquilateralChange = (event: Event) => {
 }
 
 const onCompanyShapeChange = (event: Event) => {
-  const value = (event.target as HTMLSelectElement).value as 'ellipse' | 'rectangle' | 'rhombus' | 'triangle' | 'organic'
+  const value = (event.target as HTMLSelectElement).value as StampShape
   emit('update-config', (config) => {
-    config.company.shape = value
+    syncShapeAcrossConfig(config, value)
     // 如果选择三角形且开启了等边三角形锁定，调整高度使其成为等边三角形
     // 等边三角形：高度 = 宽度 * sqrt(3) / 2
     if (value === 'triangle' && (config.lockTriangleEquilateral ?? true)) {
       const sqrt3Over2 = Math.sqrt(3) / 2
       config.height = config.width * sqrt3Over2
-    }
-    // 同时更新 companyList 中所有公司的形状，因为绘制逻辑检查的是 companyList
-    if (config.companyList && config.companyList.length > 0) {
-      config.companyList.forEach(company => {
-        company.shape = value
-      })
-    }
-    if (config.innerCircleList) {
-      config.innerCircleList.forEach(circle => {
-        // 只更新支持的形状类型（内圈不支持 organic）
-        if (value === 'ellipse' || value === 'rectangle' || value === 'rhombus' || value === 'triangle') {
-          circle.shape = value
-        }
-      })
     }
   })
 }
@@ -445,6 +499,115 @@ const adjustPositionY = (delta: number) => {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* 常用尺寸预设 */
+.size-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.presets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.presets-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.presets-hint {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 3px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #4b5563;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.preset-btn:hover {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.preset-btn.active {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+.preset-glyph {
+  display: inline-block;
+  width: 18px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.preset-glyph.circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.preset-glyph.ellipse {
+  width: 20px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.preset-glyph.ellipse-vertical {
+  width: 11px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.preset-glyph.square {
+  width: 14px;
+  height: 14px;
+}
+
+.preset-glyph.rectangle {
+  width: 20px;
+  height: 12px;
+}
+
+.preset-label {
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 /* 拖动条类设置区域 */
@@ -649,4 +812,3 @@ label {
   color: #3b82f6;
 }
 </style>
-
