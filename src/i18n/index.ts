@@ -197,7 +197,7 @@ const messages: Record<string, any> = {
         title: '防伪纹路设置',
         enable: '启用防伪纹路',
         refresh: '重新随机生成纹路',
-        randomHint: '开关和参数修改后会立即应用到预览；重新随机生成仅更换纹路位置。',
+        randomHint: '开关会立即生效，拖动滑块在松开后应用；重新随机生成仅更换纹路位置。',
         count: '纹路数量',
         length: '纹路长度 (mm)',
         width: '纹路宽度 (mm)'
@@ -211,7 +211,7 @@ const messages: Record<string, any> = {
         shift: '毛边偏移 (mm)',
         points: '毛边点数',
         refresh: '重新随机生成毛边',
-        randomHint: '开关和参数修改后会立即应用到预览；重新随机生成仅更换毛边分布。'
+        randomHint: '开关会立即生效，拖动滑块在松开后应用；重新随机生成仅更换毛边分布。'
       },
       aging: {
         title: '做旧效果',
@@ -219,7 +219,7 @@ const messages: Record<string, any> = {
         manual: '手动做旧',
         intensity: '做旧强度',
         refresh: '重新随机生成做旧',
-        randomHint: '开关和强度修改后会立即应用到预览；重新随机生成仅更换做旧分布。'
+        randomHint: '开关会立即生效，拖动滑块在松开后应用；重新随机生成仅更换做旧分布。'
       },
       extract: {
         title: '提取印章',
@@ -979,7 +979,7 @@ const messages: Record<string, any> = {
         title: 'Security Pattern Settings',
         enable: 'Enable Security Pattern',
         refresh: 'Randomize Pattern',
-        randomHint: 'Changes apply to the preview immediately. Randomize only generates new pattern positions with the current settings.',
+        randomHint: 'Toggles apply immediately and sliders apply on release. Randomize only generates new pattern positions with the current settings.',
         count: 'Pattern Count',
         length: 'Pattern Length (mm)',
         width: 'Pattern Width (mm)'
@@ -993,7 +993,7 @@ const messages: Record<string, any> = {
         shift: 'Edge Shift (mm)',
         points: 'Edge Points',
         refresh: 'Randomize Edge',
-        randomHint: 'Changes apply immediately. Randomize only generates a new edge distribution with the current values.'
+        randomHint: 'Toggles apply immediately and sliders apply on release. Randomize only generates a new edge distribution with the current values.'
       },
       aging: {
         title: 'Aging Effect',
@@ -1001,7 +1001,7 @@ const messages: Record<string, any> = {
         manual: 'Manual Aging',
         intensity: 'Aging Intensity',
         refresh: 'Randomize Aging',
-        randomHint: 'Changes apply immediately. Randomize only generates a new aging distribution with the current intensity.'
+        randomHint: 'Toggles apply immediately and sliders apply on release. Randomize only generates a new aging distribution with the current intensity.'
       },
       extract: {
         title: 'Extract Stamp',
@@ -1864,13 +1864,13 @@ const messages: Record<string, any> = {
         shift: 'シフト (mm)',
         points: '点数',
         refresh: 'ギザギザを再生成',
-        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の設定でギザギザの分布だけを作り直します。'
+        randomHint: 'スイッチは即時反映され、スライダーは離した時に反映されます。再生成は現在の設定でギザギザの分布だけを作り直します。'
       },
       security: {
         title: 'セキュリティパターン',
         enable: '有効化',
         refresh: '模様を再生成',
-        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の設定で模様の位置だけをランダムに作り直します。',
+        randomHint: 'スイッチは即時反映され、スライダーは離した時に反映されます。再生成は現在の設定で模様の位置だけをランダムに作り直します。',
         count: '本数',
         length: '長さ (mm)',
         width: '幅 (mm)'
@@ -1881,7 +1881,7 @@ const messages: Record<string, any> = {
         manual: '手動エイジング',
         intensity: '強度',
         refresh: 'エイジングを再生成',
-        randomHint: '設定変更は即座にプレビューへ反映されます。再生成は現在の強度でエイジング分布だけを作り直します。'
+        randomHint: 'スイッチは即時反映され、スライダーは離した時に反映されます。再生成は現在の強度でエイジング分布だけを作り直します。'
       },
       drag: {
         label: '印章を移動'

@@ -37,17 +37,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.aging.intensity') }}</span>
-            <span class="range-value-display">[ {{ config.agingEffect.agingIntensity }}% ]</span>
+            <span class="range-value-display">[ {{ draft.intensity }}% ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustIntensity(-0.1)">◀</button>
             <input
               type="range"
-              :value="config.agingEffect.agingIntensity"
+              :value="draft.intensity"
               min="0"
               max="100"
               step="0.1"
-              @input="updateAgingIntensity"
+              @input="updateIntensityDraft"
+              @change="commitIntensityDraft"
             />
             <button type="button" class="range-btn" @click.stop="adjustIntensity(0.1)">▶</button>
           </div>
@@ -58,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import { reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { IDrawStampConfig } from '../../../DrawStampTypes'
 
@@ -67,6 +69,17 @@ const props = defineProps<{
   expanded: boolean
   config: IDrawStampConfig
 }>()
+
+const draft = reactive({
+  intensity: props.config.agingEffect.agingIntensity
+})
+
+watch(
+  () => props.config.agingEffect.agingIntensity,
+  (value) => {
+    draft.intensity = value
+  }
+)
 
 const emit = defineEmits<{
   (e: 'update:expanded', value: boolean): void
@@ -95,8 +108,13 @@ const updateManualAging = (event: Event) => {
   })
 }
 
-const updateAgingIntensity = (event: Event) => {
+const updateIntensityDraft = (event: Event) => {
+  draft.intensity = Number((event.target as HTMLInputElement).value)
+}
+
+const commitIntensityDraft = (event: Event) => {
   const value = Number((event.target as HTMLInputElement).value)
+  draft.intensity = value
   emit('update-config', (config) => {
     config.agingEffect.agingIntensity = value
   })
@@ -109,6 +127,7 @@ const refreshAgingEffect = () => {
 const adjustIntensity = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0, Math.min(100, config.agingEffect.agingIntensity + delta))
+    draft.intensity = newValue
     config.agingEffect.agingIntensity = newValue
   })
 }

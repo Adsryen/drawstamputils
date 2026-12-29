@@ -28,17 +28,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.roughEdge.width') }}</span>
-            <span class="range-value-display">[ {{ config.roughEdge.roughEdgeWidth.toFixed(2) }} ]</span>
+            <span class="range-value-display">[ {{ draft.roughEdgeWidth.toFixed(2) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustWidth(-0.01)">◀</button>
             <input
               type="range"
-              :value="config.roughEdge.roughEdgeWidth"
+              :value="draft.roughEdgeWidth"
               min="0.05"
               max="0.5"
               step="0.01"
-              @input="updateRoughEdge('roughEdgeWidth', parseNumber($event))"
+              @input="updateDraft('roughEdgeWidth', $event)"
+              @change="commitRoughEdge('roughEdgeWidth', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustWidth(0.01)">▶</button>
           </div>
@@ -46,17 +47,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.roughEdge.height') }}</span>
-            <span class="range-value-display">[ {{ config.roughEdge.roughEdgeHeight.toFixed(1) }} ]</span>
+            <span class="range-value-display">[ {{ draft.roughEdgeHeight.toFixed(1) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustHeight(-0.1)">◀</button>
             <input
               type="range"
-              :value="config.roughEdge.roughEdgeHeight"
+              :value="draft.roughEdgeHeight"
               min="0.1"
               max="5"
               step="0.1"
-              @input="updateRoughEdge('roughEdgeHeight', parseNumber($event))"
+              @input="updateDraft('roughEdgeHeight', $event)"
+              @change="commitRoughEdge('roughEdgeHeight', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustHeight(0.1)">▶</button>
           </div>
@@ -64,17 +66,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.roughEdge.probability') }}</span>
-            <span class="range-value-display">[ {{ config.roughEdge.roughEdgeProbability.toFixed(2) }} ]</span>
+            <span class="range-value-display">[ {{ draft.roughEdgeProbability.toFixed(2) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustProbability(-0.01)">◀</button>
             <input
               type="range"
-              :value="config.roughEdge.roughEdgeProbability"
+              :value="draft.roughEdgeProbability"
               min="0"
               max="1"
               step="0.01"
-              @input="updateRoughEdge('roughEdgeProbability', parseNumber($event))"
+              @input="updateDraft('roughEdgeProbability', $event)"
+              @change="commitRoughEdge('roughEdgeProbability', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustProbability(0.01)">▶</button>
           </div>
@@ -82,17 +85,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.roughEdge.shift') }}</span>
-            <span class="range-value-display">[ {{ config.roughEdge.roughEdgeShift.toFixed(2) }} ]</span>
+            <span class="range-value-display">[ {{ draft.roughEdgeShift.toFixed(2) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustShift(-0.01)">◀</button>
             <input
               type="range"
-              :value="config.roughEdge.roughEdgeShift"
+              :value="draft.roughEdgeShift"
               min="-10"
               max="10"
               step="0.01"
-              @input="updateRoughEdge('roughEdgeShift', parseNumber($event))"
+              @input="updateDraft('roughEdgeShift', $event)"
+              @change="commitRoughEdge('roughEdgeShift', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustShift(0.01)">▶</button>
           </div>
@@ -100,17 +104,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.roughEdge.points') }}</span>
-            <span class="range-value-display">[ {{ config.roughEdge.roughEdgePoints }} ]</span>
+            <span class="range-value-display">[ {{ draft.roughEdgePoints }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustPoints(-10)">◀</button>
             <input
               type="range"
-              :value="config.roughEdge.roughEdgePoints"
+              :value="draft.roughEdgePoints"
               min="100"
               max="1000"
               step="10"
-              @input="updateRoughEdge('roughEdgePoints', parseNumber($event))"
+              @input="updateDraft('roughEdgePoints', $event)"
+              @change="commitRoughEdge('roughEdgePoints', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustPoints(10)">▶</button>
           </div>
@@ -121,6 +126,7 @@
 </template>
 
 <script setup lang="ts">
+import { reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { IDrawStampConfig, IRoughEdge } from '../../../DrawStampTypes'
 
@@ -137,16 +143,53 @@ const emit = defineEmits<{
   (e: 'refresh-rough-edge'): void
 }>()
 
+const draft = reactive({
+  roughEdgeWidth: props.config.roughEdge.roughEdgeWidth,
+  roughEdgeHeight: props.config.roughEdge.roughEdgeHeight,
+  roughEdgeProbability: props.config.roughEdge.roughEdgeProbability,
+  roughEdgeShift: props.config.roughEdge.roughEdgeShift,
+  roughEdgePoints: props.config.roughEdge.roughEdgePoints
+})
+
+watch(
+  () => [
+    props.config.roughEdge.roughEdgeWidth,
+    props.config.roughEdge.roughEdgeHeight,
+    props.config.roughEdge.roughEdgeProbability,
+    props.config.roughEdge.roughEdgeShift,
+    props.config.roughEdge.roughEdgePoints
+  ],
+  ([roughEdgeWidth, roughEdgeHeight, roughEdgeProbability, roughEdgeShift, roughEdgePoints]) => {
+    Object.assign(draft, {
+      roughEdgeWidth,
+      roughEdgeHeight,
+      roughEdgeProbability,
+      roughEdgeShift,
+      roughEdgePoints
+    })
+  }
+)
+
 const toggleExpanded = () => {
   emit('update:expanded', !props.expanded)
 }
-
-const parseNumber = (event: Event) => Number((event.target as HTMLInputElement).value)
 
 const updateRoughEdge = <K extends keyof IRoughEdge>(
   key: K,
   value: IRoughEdge[K]
 ) => {
+  emit('update-config', (config) => {
+    config.roughEdge[key] = value
+  })
+}
+
+const updateDraft = (key: keyof typeof draft, event: Event) => {
+  draft[key] = Number((event.target as HTMLInputElement).value)
+}
+
+const commitRoughEdge = (key: keyof typeof draft, event: Event) => {
+  const value = Number((event.target as HTMLInputElement).value)
+  draft[key] = value
   emit('update-config', (config) => {
     config.roughEdge[key] = value
   })
@@ -159,6 +202,7 @@ const refreshRoughEdge = () => {
 const adjustWidth = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0.05, Math.min(0.5, config.roughEdge.roughEdgeWidth + delta))
+    draft.roughEdgeWidth = newValue
     config.roughEdge.roughEdgeWidth = newValue
   })
 }
@@ -166,6 +210,7 @@ const adjustWidth = (delta: number) => {
 const adjustHeight = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0.1, Math.min(5, config.roughEdge.roughEdgeHeight + delta))
+    draft.roughEdgeHeight = newValue
     config.roughEdge.roughEdgeHeight = newValue
   })
 }
@@ -173,6 +218,7 @@ const adjustHeight = (delta: number) => {
 const adjustProbability = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0, Math.min(1, config.roughEdge.roughEdgeProbability + delta))
+    draft.roughEdgeProbability = newValue
     config.roughEdge.roughEdgeProbability = newValue
   })
 }
@@ -180,6 +226,7 @@ const adjustProbability = (delta: number) => {
 const adjustShift = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(-10, Math.min(10, config.roughEdge.roughEdgeShift + delta))
+    draft.roughEdgeShift = newValue
     config.roughEdge.roughEdgeShift = newValue
   })
 }
@@ -187,6 +234,7 @@ const adjustShift = (delta: number) => {
 const adjustPoints = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(100, Math.min(1000, config.roughEdge.roughEdgePoints + delta))
+    draft.roughEdgePoints = newValue
     config.roughEdge.roughEdgePoints = newValue
   })
 }

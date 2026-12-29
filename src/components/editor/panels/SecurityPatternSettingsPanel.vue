@@ -28,17 +28,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.security.count') }}</span>
-            <span class="range-value-display">[ {{ config.securityPattern.securityPatternCount.toFixed(1) }} ]</span>
+            <span class="range-value-display">[ {{ draft.securityPatternCount.toFixed(1) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustCount(-0.1)">◀</button>
             <input
               type="range"
-              :value="config.securityPattern.securityPatternCount"
+              :value="draft.securityPatternCount"
               min="1"
               max="100"
               step="0.1"
-              @input="updateSecurityPattern('securityPatternCount', parseNumber($event))"
+              @input="updateDraft('securityPatternCount', $event)"
+              @change="commitSecurityPattern('securityPatternCount', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustCount(0.1)">▶</button>
           </div>
@@ -46,17 +47,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.security.length') }}</span>
-            <span class="range-value-display">[ {{ config.securityPattern.securityPatternLength.toFixed(1) }} ]</span>
+            <span class="range-value-display">[ {{ draft.securityPatternLength.toFixed(1) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustLength(-0.1)">◀</button>
             <input
               type="range"
-              :value="config.securityPattern.securityPatternLength"
+              :value="draft.securityPatternLength"
               min="0.1"
               max="100"
               step="0.1"
-              @input="updateSecurityPattern('securityPatternLength', parseNumber($event))"
+              @input="updateDraft('securityPatternLength', $event)"
+              @change="commitSecurityPattern('securityPatternLength', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustLength(0.1)">▶</button>
           </div>
@@ -64,17 +66,18 @@
         <div class="range-item">
           <div class="range-header">
             <span class="range-label-text">{{ t('stamp.security.width') }}</span>
-            <span class="range-value-display">[ {{ config.securityPattern.securityPatternWidth.toFixed(2) }} ]</span>
+            <span class="range-value-display">[ {{ draft.securityPatternWidth.toFixed(2) }} ]</span>
           </div>
           <div class="range-container">
             <button type="button" class="range-btn" @click.stop="adjustWidth(-0.01)">◀</button>
             <input
               type="range"
-              :value="config.securityPattern.securityPatternWidth"
+              :value="draft.securityPatternWidth"
               min="0.05"
               max="0.5"
               step="0.01"
-              @input="updateSecurityPattern('securityPatternWidth', parseNumber($event))"
+              @input="updateDraft('securityPatternWidth', $event)"
+              @change="commitSecurityPattern('securityPatternWidth', $event)"
             />
             <button type="button" class="range-btn" @click.stop="adjustWidth(0.01)">▶</button>
           </div>
@@ -85,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+import { reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { IDrawStampConfig, ISecurityPattern } from '../../../DrawStampTypes'
 
@@ -101,16 +105,47 @@ const emit = defineEmits<{
   (e: 'refresh-security-pattern'): void
 }>()
 
+const draft = reactive({
+  securityPatternCount: props.config.securityPattern.securityPatternCount,
+  securityPatternLength: props.config.securityPattern.securityPatternLength,
+  securityPatternWidth: props.config.securityPattern.securityPatternWidth
+})
+
+watch(
+  () => [
+    props.config.securityPattern.securityPatternCount,
+    props.config.securityPattern.securityPatternLength,
+    props.config.securityPattern.securityPatternWidth
+  ],
+  ([securityPatternCount, securityPatternLength, securityPatternWidth]) => {
+    Object.assign(draft, {
+      securityPatternCount,
+      securityPatternLength,
+      securityPatternWidth
+    })
+  }
+)
+
 const toggleExpanded = () => {
   emit('update:expanded', !props.expanded)
 }
-
-const parseNumber = (event: Event) => Number((event.target as HTMLInputElement).value)
 
 const updateSecurityPattern = <K extends keyof ISecurityPattern>(
   key: K,
   value: ISecurityPattern[K]
 ) => {
+  emit('update-config', (config) => {
+    config.securityPattern[key] = value
+  })
+}
+
+const updateDraft = (key: keyof typeof draft, event: Event) => {
+  draft[key] = Number((event.target as HTMLInputElement).value)
+}
+
+const commitSecurityPattern = (key: keyof typeof draft, event: Event) => {
+  const value = Number((event.target as HTMLInputElement).value)
+  draft[key] = value
   emit('update-config', (config) => {
     config.securityPattern[key] = value
   })
@@ -123,6 +158,7 @@ const refreshSecurityPattern = () => {
 const adjustCount = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(1, Math.min(100, config.securityPattern.securityPatternCount + delta))
+    draft.securityPatternCount = newValue
     config.securityPattern.securityPatternCount = newValue
   })
 }
@@ -130,6 +166,7 @@ const adjustCount = (delta: number) => {
 const adjustLength = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0.1, Math.min(100, config.securityPattern.securityPatternLength + delta))
+    draft.securityPatternLength = newValue
     config.securityPattern.securityPatternLength = newValue
   })
 }
@@ -137,6 +174,7 @@ const adjustLength = (delta: number) => {
 const adjustWidth = (delta: number) => {
   emit('update-config', (config) => {
     const newValue = Math.max(0.05, Math.min(0.5, config.securityPattern.securityPatternWidth + delta))
+    draft.securityPatternWidth = newValue
     config.securityPattern.securityPatternWidth = newValue
   })
 }
