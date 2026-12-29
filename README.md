@@ -27,6 +27,7 @@
 - 内置印章提取：上传或拖拽图片，自动识别红/蓝印章与多个候选区域
 - 提取结果默认保留原图主色，也支持统一着色；可替换当前印章或作为图片图层叠加
 - 提取后的印章可以在右侧继续调整大小、位置、旋转并正常导出
+- 自动保存本地草稿，刷新或关闭页面后自动恢复当前配置与提取图片
 - 界面使用 Lucide 矢量图标，提供完整品牌图标与 Pencil 可编辑设计稿
 
 ![印章提取](UI/extract-stamp-dialog.png)
@@ -66,7 +67,7 @@ Pencil 可编辑设计稿、预览图和应用图标规范位于 `UI/` 目录：
 
 ## 技术栈
 
-Vue 3 · TypeScript · Vite 5 · Canvas 2D · Vue I18n · Lucide Vue Next
+Vue 3 · TypeScript · Vite 5 · Canvas 2D · Vue I18n · Lucide Vue Next · IndexedDB
 
 印章提取使用纯 Canvas 图像处理，不依赖 OpenCV 运行时。
 
