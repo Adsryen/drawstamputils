@@ -446,6 +446,12 @@
   color: #8f2b1f;
 }
 
+.grid-toggle.active {
+  border-color: #cf8f83;
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
 .bg-trigger-swatch,
 .swatch-chip {
   display: inline-block;

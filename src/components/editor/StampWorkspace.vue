@@ -250,6 +250,17 @@
             <span class="canvas-header-hint">画布 01</span>
           </div>
           <div class="canvas-header-right">
+            <button
+              class="bg-trigger grid-toggle"
+              :class="{ active: showCanvasGrid }"
+              type="button"
+              :aria-pressed="showCanvasGrid"
+              title="显示或隐藏预览网格虚线（不影响导出）"
+              @click="toggleCanvasGrid"
+            >
+              <Grid2X2 :size="13" :stroke-width="1.9" />
+              <span>网格线</span>
+            </button>
             <div class="bg-menu-wrap">
               <button
                 class="bg-trigger"
@@ -402,7 +413,8 @@ import {
   ZoomIn,
   Github,
   ScanSearch,
-  CircleCheck
+  CircleCheck,
+  Grid2X2
 } from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -429,6 +441,14 @@ const selectedElementType = ref<string>('')
 const selectedElementIndex = ref<number>(-1)
 const showAddMenu = ref(false)
 const showExtractor = ref(false)
+const showCanvasGrid = computed(() => stampStore.state.config?.ruler?.showDashLine ?? true)
+const toggleCanvasGrid = () => {
+  if (!drawStampUtils) return
+  stampStore.updateConfig((config) => {
+    config.ruler.showDashLine = !config.ruler.showDashLine
+  })
+  drawStamp()
+}
 const CANVAS_BG_STORAGE_KEY = 'drawstamp:canvas-preview-bg:v1'
 const backgroundPresets = [
   { label: '白色', color: '#FFFFFF' },
