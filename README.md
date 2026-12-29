@@ -1,339 +1,256 @@
-<div style="background-color: #fff1f0; padding: 15px; border-left: 4px solid #ff4d4f; margin-bottom: 20px;">
-<h2 style="color: #ff4d4f; margin-top: 0;">⚠️ 安全警告</h2>
-<p style="color: #cf1322; font-weight: bold;">
-本项目仅供学习和参考！严禁用于任何非法用途！
-</p>
-<p style="color: #cf1322;">
-1. 本项目开源代码仅用于技术学习和交流。<br>
-2. 使用本项目生成的任何图片请勿用于任何非法用途。<br>
-3. 因违法使用本项目造成的任何法律责任和损失，需自行承担，与本项目无关。<br>
-4. 如果使用本项目请遵守相关法律法规。<br>
-</p>
-</div>
+# 印匠 · DrawStamp Workbench
 
-![npm](https://img.shields.io/npm/v/drawstamputils.svg)
+> **Precision Atelier** — 基于 Vue 3、TypeScript 与 Canvas 的本地电子印章制作工作台。
 
-## 简介 
+[![GitHub](https://img.shields.io/badge/GitHub-Adsryen%2Fdrawstamputils-171A1F?logo=github)](https://github.com/Adsryen/drawstamputils)
+[![Vue](https://img.shields.io/badge/Vue-3.4-42B883?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-B53B2B.svg)](LICENSE)
 
-DrawStampUtils.js 是一个使用 TypeScript 制作电子印章的工具。本仓库同时包含一个基于 Vue 3 + Vite 的**本地示例界面**，当前界面只保留一个基于 `StampWorkspace.vue` 的编辑器 Demo，用于在浏览器中交互式调整印章配置并导出图片，不再依赖任何后端接口或 Cloudflare Workers。
+![印匠工作台运行效果](UI/workbench-live.png)
 
-🔍 **在线预览（完整站点版本，仅供参考）**：[点击这里体验在线印章制作工具](https://drawstamp.com)
+## 简介
 
-📦 **提取印章工具**：为了减少大小，提取印章功能已移至独立项目 [extractstamp](https://github.com/xxss0903/extractstamp)
+这是 [xxss0903/drawstamputils](https://github.com/xxss0903/drawstamputils) 的 fork，由 [Adsryen](https://github.com/Adsryen) 维护，当前已升级为完整的 **Precision Atelier / 印艺精工** 专业印章工作台。
 
----
+项目完全在浏览器本地运行，不依赖后端服务或 Cloudflare Workers。所有文字、图形与效果均通过 `<canvas>` 实时绘制，配置可以保存为 JSON 模板，也可以导出为 PNG、JPEG 或 SVG（内嵌 PNG）。
 
-## 目录
+> **重要提示**：本项目仅供学习、设计和参考使用。请勿将生成的印章图片用于伪造、欺诈或其他违法用途；使用本项目产生的一切责任由使用者自行承担。
 
-- 安装
-- 使用
-- DrawStampUtils.ts 使用说明
-- 贡献
-- 许可证
+## 当前版本亮点
 
-## 安装
+### 专业三栏工作台
 
-在已有项目使用`drawstamputils`，使用如下命令安装：  
+- **顶部命令中心**：深墨色顶栏，集中放置品牌标识、文档状态、添加元素、导入/导出模板、重置、下载印章和 GitHub 仓库入口。
+- **添加元素菜单**：公司名称、印章类型、内圈、图片、SVG、横线和竖线统一收纳在一个弹出菜单中，支持展开动画、点击外部关闭和 `Esc` 关闭。
+- **左侧元素库**：分组展示图层内容，支持分类标签、图层数量、选中高亮、悬停操作、双击重命名以及编辑/清除/删除。
+- **中间实时画布**：画布随中间栏尺寸自动调整分辨率，印章在标尺之外的可用区域自动居中，支持拖拽移动与 `Ctrl + 滚轮` 缩放。
+- **右侧属性检查器**：统一的分组标题、输入框、颜色选择器、开关、滑块、预设卡片与底部实时同步状态。
+
+### 常用印章尺寸预设
+
+在「印章基本设置」顶部可一键应用常用规格，并同步设置宽高与对应形状：
+
+| 预设 | 尺寸 | 形状 |
+|---|---|---|
+| 圆形 40 | 40 × 40 mm | 椭圆 / 圆形 |
+| 圆形 42 | 42 × 42 mm | 椭圆 / 圆形 |
+| 椭圆 40×30 | 40 × 30 mm | 椭圆 / 圆形 |
+| 竖椭圆 30×40 | 30 × 40 mm | 椭圆 / 圆形 |
+| 方章 20 | 20 × 20 mm | 矩形 |
+| 矩形 40×30 | 40 × 30 mm | 矩形 |
+
+手动修改宽高后，当前匹配的预设会自动高亮。
+
+### 印章元素与效果
+
+- 公司名称、印章类型、编码、税号，可多行、多实例独立配置
+- 五角星、图片、内圈圆形、SVG 图形、横线与竖线
+- 实线、虚线、点线边框，支持自定义颜色与背景填充
+- 做旧效果、毛边效果、防伪纹路与手动做旧
+- 支持圆形、椭圆形、矩形、菱形、三角形、有机/不规则形状
+- 支持字体、字号、压缩比例、字符间距、位置与旋转等细粒度参数
+
+### 导出与模板
+
+- 导出 PNG / JPEG：可配置分辨率、JPEG 质量与输出比例
+- 导出 SVG：内嵌 PNG 数据，适合矢量工作流
+- 导出模板：把完整印章配置保存为紧凑的 JSON 文件
+- 导入模板：读取本地 JSON 模板并恢复全部配置
+- 重置印章：恢复默认基础配置
+
+### 图标与品牌资产
+
+- 界面图标统一使用 [Lucide](https://lucide.dev/) 矢量图标库，移除了旧版彩色 emoji
+- 默认印章主色调整为更符合印章场景的朱砂红 `#B53B2B`
+- 新增品牌应用图标：朱砂红圆角印面 + 白色「印」字
+- 提供 SVG 源文件及 64 / 128 / 180 / 256 / 512 px PNG
+- 已配置 favicon、Apple Touch Icon、Open Graph 图片和主题色
+
+![印匠应用图标](UI/brand-icon-preview.png)
+
+### Pencil 设计稿
+
+项目在 `UI/` 目录保留完整可编辑设计资产：
+
+- [UI/seal-workbench.pen](UI/seal-workbench.pen)：Pencil 工作台设计稿与应用图标规范
+- [UI/seal-workbench-preview.png](UI/seal-workbench-preview.png)：设计稿预览
+- [UI/workbench-live.png](UI/workbench-live.png)：浏览器实际运行截图
+- [UI/brand-icon-preview.png](UI/brand-icon-preview.png)：应用图标规范预览
+- [UI/seal-preview.svg](UI/seal-preview.svg)、[UI/seal-preview.png](UI/seal-preview.png)：设计稿中的印章示例素材
+
+![Pencil 设计稿预览](UI/seal-workbench-preview.png)
+
+## 快速开始
+
+环境要求：Node.js 18+（推荐 20/22）与 npm。
+
+```bash
+git clone https://github.com/Adsryen/drawstamputils.git
+cd drawstamputils
+npm install
+npm run dev
+```
+
+默认开发地址以 Vite 终端输出为准，通常为 `http://localhost:5173/`。如果本机端口被占用或被系统保留，可指定端口：
+
+```bash
+npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+其他命令：
+
+```bash
+npm run build
+npm run preview
+```
+
+## 使用说明
+
+### 画布操作
+
+- 在画布中拖拽印章可调整位置
+- `Ctrl + 滚轮` 可缩放画布视图
+- 鼠标移出画布时会结束拖拽预览并重绘
+- 画布尺寸变化时会自动调整渲染分辨率，无需手动刷新
+
+### 添加与编辑元素
+
+1. 点击顶栏「添加元素」或左栏底部「添加新元素」
+2. 选择公司名称、印章类型、内圈、图片、SVG、横线或竖线
+3. 在左侧元素库选择对应图层
+4. 在右侧检查器中调整尺寸、字体、颜色、位置和效果
+5. 通过顶栏「导入模板 / 导出模板」保存或复用配置
+6. 点击「下载印章」选择格式与输出尺寸
+
+### 快速制作圆形印章
+
+1. 在右侧「常用尺寸」点击「圆形 40」或「圆形 42」
+2. 按需调整印章颜色、外圈线宽、字体与效果
+3. 点击顶栏「下载印章」导出
+
+## 作为库使用
+
+核心绘制能力位于 `src/DrawStampUtils.ts`，类型定义位于 `src/DrawStampTypes.ts`。
 
 ```bash
 npm install drawstamputils
 ```
 
-如果要查看示例程序，可以如下方式：
-```bash
-git clone https://github.com/xxss0903/drawstamputils.git
-cd drawstamputils
-npm install
-```
-
-## 使用
-
-### 开发
-
-启动开发服务器（本地 Demo）：
-
-```bash
-npm run dev
-```
-
-### 构建
-
-构建项目：
-
-```bash
-npm run build
-```
-
-### 预览
-
-预览构建结果：
-
-```bash
-npm run preview
-```
-
-### 当前 Demo 界面说明（StampWorkspace.vue）
-
-当前示例入口为 `src/App.vue`，内部直接渲染 `src/components/editor/StampWorkspace.vue`，整体为一个三栏编辑器布局：
-
-- **左侧「元素列表」**：列出公司名称、印章类型、内圈、图片、SVG、线条等可编辑元素，支持添加 / 选择 / 删除。
-- **中间「画布区域」**：基于 `DrawStampUtils` 在 `<canvas>` 上实时渲染印章，支持缩放和拖动查看。
-- **右侧「属性面板」**：针对当前选中元素，调整字体、大小、位置、颜色、毛边、防伪纹路、做旧等详细参数。
-- **底部工具按钮**：
-  - 导入模板：从本地选择 `.json` 模板文件并加载到编辑器；
-  - 导出模板：将当前配置导出为紧凑的 JSON 模板文件；
-  - 重置印章：清空文字、图片等内容，恢复到一个基础空白印章；
-  - 下载图片：弹出导出设置（格式 / 分辨率），随后将当前印章以 PNG/JPEG/SVG（嵌 PNG）保存到本地。
-
-所有交互都通过前端在浏览器中完成，不会向任何服务器发送请求。
-效果展示
-
-以下是使用 DrawStampUtils.js 生成的电子印章示例：
-
-![Stamp Example](public/stamp_export.png)
-![Stamp Example](public/stamp_rectangle.png)
-![Stamp Example](public/stamp_svg.png)
-![Stamp Designer](public/stamp_shufa.png)
-DrawStampUtils.ts 使用说明
-
-DrawStampUtils.ts 是该项目的核心文件之一，用于生成电子印章。以下是如何使用 DrawStampUtils.ts 的示例：
-## 提取印章
-提取印章放到了新的库:[extractstamp](https://github.com/xxss0903/extractstamp) <br>
-效果更好，颜色提取更好<br>
-![Stamp Designer](public/stamp_origin.png)
-![Stamp Designer](public/stamp_extract.png)
-
 ```typescript
-// 将imgFile替换为你的图片文件，#ff0000替换为你想要的目标颜色，#ff0000替换为你想要的目标颜色
-drawStampUtils.extractStampWithFile(imgFile, '#ff0000', '#ff0000')
-```
+import { DrawStampUtils } from 'drawstamputils'
 
-## 创建印章
-
-使用 DrawStampUtils 创建一个新的印章：
-
-```typescript
-// 将canvasRef替换为你的canvas元素，MM_PER_PIXEL替换为你的毫米换算像素，根据需要修改
-const drawStampUtils = new DrawStampUtils(canvasRef, MM_PER_PIXEL)
+const drawStampUtils = new DrawStampUtils(canvasRef, 10)
 drawStampUtils.refreshStamp()
 ```
 
+常用 API：
 
-## 模板功能
+| API | 说明 |
+|---|---|
+| `refreshStamp()` | 重新绘制当前印章 |
+| `getDrawConfigs()` | 获取完整印章配置 |
+| `setDrawConfigs(config)` | 应用模板配置 |
+| `getExportBaseSize(padding)` | 获取导出基准尺寸 |
+| `saveStampAsPNG(format, quality, width, height)` | 导出 PNG / JPEG / SVG（内嵌 PNG） |
+| `resetZoom()` | 重置缩放与平移 |
+| `resizeCanvas(width, height)` | 调整画布分辨率，供响应式界面使用 |
+| `setDraggable(enabled)` | 开启或关闭拖拽 |
 
-DrawStampUtils 支持将当前印章的所有配置保存为模板文件，以及从模板文件中加载配置。
-![Stamp Template](public/stamp_template.png)
+主要配置分组：
 
-### 保存模板
+| 配置字段 | 功能 |
+|---|---|
+| `width` / `height` | 印章宽高（mm） |
+| `primaryColor` | 印章主色 |
+| `company` / `companyList` | 公司名称文字及多行配置 |
+| `stampType` / `stampTypeList` | 印章类型文字及多行配置 |
+| `stampCode` / `stampCodeList` | 印章编码 |
+| `taxNumber` | 税号文字 |
+| `drawStar` / `imageList` | 五角星、自定义图片 |
+| `innerCircle` / `innerCircleList` | 内圈圆形 |
+| `svgList` / `lineList` | SVG 图形与自定义线条 |
+| `outBorder` | 外圈边框样式、颜色与线宽 |
+| `roughEdge` | 毛边效果 |
+| `securityPattern` | 防伪纹路 |
+| `agingEffect` | 做旧效果与手动做旧记录 |
+| `ruler` | 标尺、网格线与坐标提示 |
+| `offsetX` / `offsetY` | 印章位置偏移 |
 
-可以通过以下方式将当前印章的所有配置保存为 JSON 格式的模板文件：
+完整字段、类型与默认值请参考 [src/DrawStampTypes.ts](src/DrawStampTypes.ts) 和 [src/utils/InitDrawStampConfigsUtils.ts](src/utils/InitDrawStampConfigsUtils.ts)。
 
-```typescript
-// 获取当前配置
-const drawConfigs = drawStampUtils.getDrawConfigs()
-// 将配置转换为 JSON 字符串
-const jsonStr = JSON.stringify(drawConfigs, null, 2)
+## 项目结构
+
+```text
+drawstamputils/
+├─ public/
+│  ├─ logo.svg                 # 品牌图标 SVG 源文件
+│  ├─ logo64.png ... logo512.png
+│  └─ stamp_*.png              # 印章示例图
+├─ UI/                         # Pencil 设计稿、预览图和设计素材
+├─ src/
+│  ├─ App.vue                  # 全视口应用外壳
+│  ├─ main.ts                  # Vue 入口与主题样式加载
+│  ├─ style.css                # 全局样式
+│  ├─ inspector-theme.css      # 右侧检查器主题
+│  ├─ DrawStampUtils.ts        # Canvas 印章绘制核心
+│  ├─ DrawStampTypes.ts        # 配置类型定义
+│  ├─ EditorControls.vue       # 属性面板调度
+│  ├─ components/
+│  │  ├─ editor/
+│  │  │  ├─ StampWorkspace.vue # 工作台主界面与顶部命令栏
+│  │  │  ├─ StampWorkspace.css
+│  │  │  ├─ ElementList.vue    # 左侧元素库
+│  │  │  ├─ PropertiesPanel.vue# 右侧检查器
+│  │  │  └─ panels/            # 各属性子面板
+│  │  └─ ContactUs.vue         # 联系我们页面
+│  ├─ utils/                   # 边框、文字、标尺、效果等绘制工具
+│  └─ i18n/index.ts            # 中 / 英 / 日多语言
+├─ index.html                  # favicon、SEO、OG 与主题色
+└─ package.json
 ```
 
-模板文件包含了印章的所有配置信息，包括：
-- 印章基本设置（尺寸、颜色等）
-- 公司名称列表
-- 印章类型列表
-- 内圈圆形列表
-- 五角星/图片设置
-- 防伪纹路设置
-- 毛边效果设置
-- 做旧效果设置
-等所有可配置项。
+## 技术栈
 
-### 加载模板
-
-可以通过以下方式从模板文件中加载配置：
-
-```typescript
-// 读取模板文件内容，自定义一个readTemplateFile方法读取json数据
-const jsonStr = await readTemplateFile() // 从文件中读取 JSON 字符串
-const configs = JSON.parse(jsonStr)
-
-// 设置新的配置
-drawStampUtils.setDrawConfigs(configs)
-```
-
-加载模板后，所有配置项会立即更新，印章会根据新的配置重新绘制。
-
-### 模板用途
-
-模板功能可用于：
-1. 保存常用的印章样式，方便重复使用
-2. 在不同项目间共享印章配置
-3. 备份当前的印章设置
-4. 快速切换不同的印章样式
-
-
-## 配置选项<br>
-详细的配置可以参考编辑器 Demo 中的实现逻辑（`src/components/editor/StampWorkspace.vue`），或在代码里直接操作 `DrawStampUtils` 暴露的配置对象。
-
-DrawStampUtils 支持以下配置选项：
-
-以下是 DrawStampUtils 支持的主要配置选项及其功能：
-
-| 配置选项 | 功能描述           |
-|---------|----------------|
-| ISecurityPattern | 控制防伪纹路的相关参数    |
-| - openSecurityPattern | 是否启用防伪纹路       |
-| - securityPatternWidth | 设置防伪纹路的宽度      |
-| - securityPatternLength | 设置防伪纹路的长度      |
-| - securityPatternCount | 设置防伪纹路的数量      |
-| - securityPatternAngleRange | 设置防伪纹路的角度范围    |
-| ICompany | 控制印章公司相关的参数    |
-| - companyName | 设置公司名称         |
-| - compression | 控制公司名称的压缩比例    |
-| - borderOffset | 设置边框偏移量        |
-| - textDistributionFactor | 控制文字分布因子       |
-| - fontFamily | 设置字体           |
-| - fontHeight | 设置字体高度         |
-| - adjustEllipseText | 是否调整椭圆文字间距     |
-| - adjustEllipseTextFactor | 椭圆文字间距调整因子     |
-| ICode | 控制印章编码相关的参数    |
-| - code | 设置编码内容         |
-| - compression | 控制编码的压缩比例      |
-| - fontHeight | 设置编码字体大小       |
-| - fontFamily | 设置编码字体         |
-| - borderOffset | 设置编码边框偏移量      |
-| - fontWidth | 设置编码字体宽度       |
-| - textDistributionFactor | 控制编码文字分布因子     |
-| ITaxNumber | 控制税号相关的参数      |
-| - code | 设置税号内容         |
-| - compression | 控制税号的压缩比例      |
-| - fontHeight | 设置税号字体大小       |
-| - fontFamily | 设置税号字体         |
-| - fontWidth | 设置税号字体宽度       |
-| - letterSpacing | 控制税号字符间距       |
-| - positionY | 设置税号文字垂直位置     |
-| - totalWidth | 设置税号文字总宽度      |
-| IAgingEffectParams | 控制做旧效果的相关参数    |
-| - x | 设置做旧效果的 x 轴位置  |
-| - y | 设置做旧效果的 y 轴位置  |
-| - noiseSize | 控制噪声大小         |
-| - noise | 控制噪声强度         |
-| - strongNoiseSize | 控制强噪声大小        |
-| - strongNoise | 控制强噪声强度        |
-| - fade | 控制淡化强度         |
-| - seed | 设置随机种子         |
-| IRoughEdge | 控制印章边缘毛边效果的相关参数 |
-| - shouldDrawRoughEdge | 是否绘制毛边效果       |
-| - roughEdgeWidth | 设置毛边宽度         |
-| - roughEdgeHeight | 设置毛边高度         |
-| - roughEdgeProbability | 控制毛边出现的概率      |
-| - roughEdgeShift | 设置毛边偏移量        |
-| - roughEdgePoints | 设置毛边点的数量       |
-| IStampType | 控制印章类型文字的相关参数  |
-| - stampType | 设置印章类型文字       |
-| - fontHeight | 设置印章类型文字高度     |
-| - compression | 设置印章类型文字压缩比例   |
-| - letterSpacing | 设置印章类型文字字符间距   |
-| - positionY | 设置印章类型文字位置     |
-| - fontWidth | 设置印章类型文字宽度     |
-| - lineSpacing | 设置印章类型文字行间距    |
-| IDrawStar | 控制五角星/图片相关的参数  |
-| - drawStar | 是否绘制五角星/图片     |
-| - useImage | 是否使用图片代替五角星    |
-| - imageUrl | 图片的URL         |
-| - imageWidth | 图片宽度(mm)       |
-| - imageHeight | 图片高度(mm)       |
-| - keepAspectRatio | 是否保持图片原始宽高比    |
-| - starDiameter | 五角星直径（使用五角星时有效） |
-| - starPositionY | 五角星/图片的垂直位置    |
-| companyList | 公司名称列表，支持多行公司名称 |
-| - companyName | 设置公司名称         |
-| - compression | 控制公司名称的压缩比例    |
-| - borderOffset | 设置边框偏移量        |
-| - textDistributionFactor | 控制文字分布因子       |
-| - fontFamily | 设置字体           |
-| - fontHeight | 设置字体高度         |
-| - fontWeight | 设置字体粗细         |
-| - adjustEllipseText | 是否调整椭圆文字间距     |
-| - adjustEllipseTextFactor | 椭圆文字间距调整因子     |
-| stampTypeList | 印章类型列表，支持多行印章类型 |
-| - stampType | 设置印章类型文字       |
-| - fontHeight | 设置字体高度         |
-| - fontFamily | 设置字体           |
-| - compression | 设置压缩比例         |
-| - letterSpacing | 设置字符间距         |
-| - positionY | 设置垂直位置         |
-| - fontWidth | 设置字体宽度         |
-| - fontWeight | 设置字体粗细         |
-| - lineSpacing | 设置行间距          |
-| innerCircleList | 内圈圆形列表，支持多个内圈圆形 |
-| - drawInnerCircle | 是否绘制该内圈圆形      |
-| - innerCircleLineWidth | 设置内圈圆形的线宽      |
-| - innerCircleLineRadiusX | 设置内圈圆形的水平半径    |
-| - innerCircleLineRadiusY | 设置内圈圆形的垂直半径    |
-
-
-完整示例
-DrawStampUtilsDemo.vue中的方法作为参考
-
-
-贡献
-
-欢迎贡献代码！请先 fork 本仓库，然后提交 pull request。
-
-许可证
-
-本项目使用 Apache 许可证。
-
-## 星
-[![Stargazers over time](https://starchart.cc/xxss0903/drawstamputils.svg?variant=adaptive)](https://starchart.cc/xxss0903/drawstamputils)
-
+- Vue 3 `<script setup>`
+- TypeScript
+- Vite 5
+- HTML Canvas 2D
+- Vue I18n
+- Lucide Vue Next
+- Pencil / `.pen` 设计文件
 
 ## 更新日志
-### v1.0.0 (2025-12-16)
-- 首个正式版发布
-- 优化：印章编辑器 UI 和交互体验
-- 优化：内圈圆形、公司名称、印章类型等可多行、多配置编辑支持
-- 新增：支持导入/导出模板、重置、图片导出多格式（PNG/JPEG/SVG）
-- 新增：支持更多字体、边框、阴影、毛边和仿伪纹理等效果
-- 修复：部分浏览器兼容性问题和字体渲染问题
 
+### Precision Atelier 改造 · 2026-12-29
 
-### v0.2.2 (2024-11-20)
-- 优化: 主题颜色，可以单独设置印章的主色
+- 新增设计软件风格的深墨顶栏与专业三栏工作台界面
+- 重做左侧元素库、右侧属性检查器和画布状态条
+- 新增常用印章尺寸预设，一键同步宽高与形状
+- 画布改为随容器自适应分辨率，印章自动居中
+- 默认印章颜色改为朱砂红
+- 界面图标从 emoji 全部替换为 Lucide 矢量图标
+- 新增品牌应用图标、favicon、Apple Touch Icon 与 OG 图片
+- 新增 Pencil 可编辑设计稿 `UI/seal-workbench.pen`
+- 顶栏新增 GitHub 仓库入口
+- 更新中 / 英 / 日文案与完整项目文档
 
-### v0.2.1 (2024-11-16)
-- 新增: 内圈圆形的列表，可以动态添加和删除内圈圆形
-- 新增：印章模板的保存和加载功能
-- 优化：毛边效果，使其能够在印章边缘外部显示
-- 优化：界面布局，使用 tab 样式组织功能模块
+### 上游历史版本
 
-### v0.2.0 (2024-11-15)
-- 新增: 公司名称的数组，可单独控制每行公司名称的样式
-- 新增：印章类型的数组，可单独控制每行印章类型的样式
-- 新增：图片绘制功能，可以选择图片替代五角星，支持设置宽高和保持宽高比
+- `v0.2.5`：抽取印章工具、字体与导出能力完善
+- `v0.2.x`：内圈列表、模板导入导出、多行公司名称与印章类型
+- `v0.2.0`：图片替代五角星、多配置公司名称与印章类型
+- `v0.1.0`：字体设置与提取印章独立库
+- `v0.0.x`：毛边、做旧、防伪纹路、字体粗细等基础能力
 
-### v0.1.0 (2024-09-27)
-- 新增: 公司名称字体修改
-- 移除：提取印章移到新的库 [extractstamp](https://github.com/xxss0903/extractstamp)
+## 上游项目与相关链接
 
-### v0.0.9 (2024-09-27)
-- 新增: 印章类型文字行间距功能
-- 新增: 公司名称椭圆时候的间距调整
-- 新增: 印章类型文字行间距功能
-- 新增: 提取印章，区分椭圆印章和圆形印章，并裁剪印章
+- 原仓库：[xxss0903/drawstamputils](https://github.com/xxss0903/drawstamputils)
+- 印章提取库：[xxss0903/extractstamp](https://github.com/xxss0903/extractstamp)
+- 本 fork：[Adsryen/drawstamputils](https://github.com/Adsryen/drawstamputils)
+- 维护者 GitHub：[Adsryen](https://github.com/Adsryen)
 
-### v0.0.8 (2024-09-27)
-- 新增: 字体粗细功能
-- 新增：印章边缘的毛边效果
+## 许可证
 
-
-### v0.0.6 (2024-09-27)
-- 新增: 提取印章功能，将文字和印章混合的提取印章出来
-
-### v0.0.5 (2024-09-26)
-- 新增: 手动老化效果功能，印章老化透明效果
-- 新增: 防伪纹路功能
-- 优化: 印章渲染性能
-- 修复: 某些字体渲染不正确的问题
-
-### v0.0.6 (2025-05-06)
-- 新增:mac dmg 安装包 安装运行
+本项目基于 [Apache License 2.0](LICENSE) 开源，版权与许可信息遵循原项目及本 fork 的 LICENSE 文件。
