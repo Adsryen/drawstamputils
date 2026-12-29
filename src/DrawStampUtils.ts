@@ -88,6 +88,7 @@ export class DrawStampUtils {
     private isDragging: boolean = false;
     private dragStartPos: { x: number, y: number } = { x: 0, y: 0 };
     private stampPosition: { x: number, y: number } = { x: 0, y: 0 };
+    private onOffsetChange?: (offsetX: number, offsetY: number) => void;
 
     /**
      * 构造函数
@@ -291,10 +292,17 @@ export class DrawStampUtils {
         }
 
         if (this.isDragging) {
-            const newOffsetX = (event.clientX - this.dragStartPos.x) / this.mmToPixel
-            const newOffsetY = (event.clientY - this.dragStartPos.y) / this.mmToPixel
+            const zoomScale = this.scale || 1
+            const newOffsetX = (event.clientX - this.dragStartPos.x) / this.mmToPixel / zoomScale
+            const newOffsetY = (event.clientY - this.dragStartPos.y) / this.mmToPixel / zoomScale
             this.stampOffsetX = Math.round(newOffsetX * 10) / 10 // 四舍五入到小数点后一位
             this.stampOffsetY = Math.round(newOffsetY * 10) / 10
+            if (this.onOffsetChange) {
+                this.onOffsetChange(this.stampOffsetX, this.stampOffsetY)
+            } else {
+                this.drawStampConfigs.offsetX = this.stampOffsetX
+                this.drawStampConfigs.offsetY = this.stampOffsetY
+            }
             this.refreshStamp()
         } else {
             // 原有的鼠标移动逻辑
@@ -1550,5 +1558,9 @@ export class DrawStampUtils {
     // 设置是否可拖动
     public setDraggable(draggable: boolean): void {
         this.isDraggable = draggable;
+    }
+
+    public setOnOffsetChange(callback: (offsetX: number, offsetY: number) => void): void {
+        this.onOffsetChange = callback;
     }
 }

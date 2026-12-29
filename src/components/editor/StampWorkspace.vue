@@ -654,7 +654,7 @@ const canvasWrapper = ref<HTMLElement | null>(null)
 let canvasResizeObserver: ResizeObserver | null = null
 const templateFileInput = ref<HTMLInputElement | null>(null)
 const MM_PER_PIXEL = 10 // 毫米换算像素
-const isDraggable = ref(false) // 是否开启拖动
+const isDraggable = ref(true) // 画布内默认支持直接拖动印章
 const showFormatDialog = ref(false)
 const selectedFormat = ref<'png' | 'jpeg' | 'svg'>('png')
 const jpegQuality = ref(92)
@@ -751,6 +751,14 @@ let taxNumberTextPaths: any[] = []
 // 初始化绘制印章参数
 const initDrawStampUtils = (restoredConfig?: IDrawStampConfig | null) => {
   drawStampUtils = new DrawStampUtils(stampCanvas.value, MM_PER_PIXEL)
+  drawStampUtils.setOnOffsetChange((offsetX, offsetY) => {
+    const activeConfig = stampStore.state.config
+    if (activeConfig) {
+      activeConfig.offsetX = offsetX
+      activeConfig.offsetY = offsetY
+      syncConfigToParent()
+    }
+  })
 
   if (restoredConfig) {
     const initialConfig = JSON.parse(JSON.stringify(restoredConfig)) as IDrawStampConfig
@@ -1162,7 +1170,7 @@ const handleMouseMove = (event: MouseEvent) => {
   }
 
   if (!isOverText) {
-    drawStampUtils.canvas.style.cursor = 'default'
+    drawStampUtils.canvas.style.cursor = isDraggable.value ? 'move' : 'default'
   }
 }
 
