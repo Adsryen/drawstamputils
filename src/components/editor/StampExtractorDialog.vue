@@ -124,7 +124,22 @@
                   <Sparkles :size="15" :stroke-width="1.9" />
                   <span>输出设置</span>
                 </div>
-                <label class="control-row">
+                <div class="control-row">
+                  <span>颜色处理</span>
+                  <div class="color-mode-switch">
+                    <button type="button" :class="{ active: preserveColor }" @click="setColorMode(true)">保留原色</button>
+                    <button type="button" :class="{ active: !preserveColor }" @click="setColorMode(false)">统一着色</button>
+                  </div>
+                </div>
+                <div v-if="preserveColor" class="control-row">
+                  <span>原图采样</span>
+                  <div class="sampled-color">
+                    <i :style="{ backgroundColor: sampledColor }"></i>
+                    <code>{{ sampledColor.toUpperCase() }}</code>
+                    <small>自动匹配原图主色</small>
+                  </div>
+                </div>
+                <label v-else class="control-row">
                   <span>提取颜色</span>
                   <div class="color-control">
                     <input v-model="outputColor" type="color" aria-label="提取结果颜色" />
@@ -221,6 +236,8 @@ const sourceColor = ref<ExtractSourceColor>('auto')
 const tolerance = ref(25)
 const padding = ref(4)
 const outputColor = ref('#B53B2B')
+const sampledColor = ref('#B53B2B')
+const preserveColor = ref(true)
 const replaceCurrent = ref(true)
 const extracting = ref(false)
 const errorMessage = ref('')
@@ -255,6 +272,8 @@ const resetState = () => {
   sourceColor.value = 'auto'
   tolerance.value = 25
   padding.value = 4
+  sampledColor.value = '#B53B2B'
+  preserveColor.value = true
   replaceCurrent.value = true
   extracting.value = false
   errorMessage.value = ''
@@ -285,6 +304,7 @@ const runExtraction = async () => {
     const result = extractStampsFromImage(sourceImage.value, {
       sourceColor: sourceColor.value,
       targetColor: outputColor.value,
+      preserveColor: preserveColor.value,
       tolerance: tolerance.value,
       padding: padding.value
     })
@@ -292,6 +312,12 @@ const runExtraction = async () => {
     candidates.value = result.stamps
     selectedIndex.value = 0
     resolvedSource.value = result.resolvedSource
+    if (result.sampledColor) {
+      sampledColor.value = result.sampledColor
+      if (preserveColor.value) {
+        outputColor.value = result.sampledColor
+      }
+    }
     if (result.stamps.length === 0) {
       errorMessage.value = result.resolvedSource
         ? '未检测到符合条件的印章，请提高颜色容差或切换印章原色后重试。'
@@ -366,7 +392,18 @@ const handleDrop = (event: DragEvent) => {
 }
 
 const useCurrentStampColor = () => {
+  preserveColor.value = false
   outputColor.value = normalizeHexColor(props.currentPrimaryColor)
+}
+
+const setColorMode = (preserve: boolean) => {
+  if (preserveColor.value === preserve) return
+  preserveColor.value = preserve
+  if (preserve) {
+    outputColor.value = normalizeHexColor(sampledColor.value)
+  } else {
+    outputColor.value = normalizeHexColor(sampledColor.value || props.currentPrimaryColor)
+  }
 }
 
 const applyResult = () => {
@@ -375,7 +412,7 @@ const applyResult = () => {
     dataUrl: selectedCandidate.value.dataUrl,
     width: selectedCandidate.value.width,
     height: selectedCandidate.value.height,
-    color: normalizeHexColor(outputColor.value),
+    color: normalizeHexColor(preserveColor.value ? sampledColor.value : outputColor.value),
     replaceCurrent: replaceCurrent.value
   })
   emit('update:open', false)
@@ -397,8 +434,14 @@ watch(
   }
 )
 
-watch([sourceColor, tolerance, padding, outputColor], () => {
+watch([sourceColor, tolerance, padding, preserveColor], () => {
   if (props.open && sourceImage.value) {
+    scheduleExtraction()
+  }
+})
+
+watch(outputColor, () => {
+  if (props.open && sourceImage.value && !preserveColor.value) {
     scheduleExtraction()
   }
 })
@@ -899,6 +942,67 @@ onUnmounted(() => {
   font-size: 10.5px;
   font-style: normal;
   color: #8b9098;
+}
+
+.color-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #efebe3;
+}
+
+.color-mode-switch button {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b9098;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.color-mode-switch button:hover {
+  color: #505762;
+}
+
+.color-mode-switch button.active {
+  background: #ffffff;
+  color: #8f2b1f;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(29, 32, 37, 0.08);
+}
+
+.sampled-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sampled-color i {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid #e5dfd4;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.sampled-color code {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 10.5px;
+  color: #505762;
+}
+
+.sampled-color small {
+  font-size: 9.5px;
+  color: #8b9098;
+  white-space: nowrap;
 }
 
 .color-control {

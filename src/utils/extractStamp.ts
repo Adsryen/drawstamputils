@@ -3,6 +3,7 @@ export type ExtractSourceColor = 'auto' | 'red' | 'blue'
 export interface ExtractStampOptions {
   sourceColor?: ExtractSourceColor
   targetColor?: string
+  preserveColor?: boolean
   tolerance?: number
   padding?: number
   maxDimension?: number
@@ -26,6 +27,7 @@ export interface ExtractStampResult {
   sourceWidth: number
   sourceHeight: number
   resolvedSource: 'red' | 'blue' | null
+  sampledColor: string | null
   totalPixels: number
 }
 
@@ -287,7 +289,7 @@ export const extractStampsFromImage = (
   const sourceColor = options.sourceColor || 'auto'
   const tolerance = clamp(options.tolerance ?? 25, 8, 60)
   const padding = clamp(options.padding ?? 4, 0, 24)
-  const targetColor = parseHexColor(options.targetColor || '#B53B2B')
+  const preserveColor = options.preserveColor !== false
 
   const sourceCanvas = document.createElement('canvas')
   sourceCanvas.width = width
@@ -318,12 +320,17 @@ export const extractStampsFromImage = (
       sourceWidth: width,
       sourceHeight: height,
       resolvedSource: null,
+      sampledColor: null,
       totalPixels: 0
     }
   }
 
   const alpha = new Uint8Array(width * height)
   let activePixels = 0
+  let sampleRed = 0
+  let sampleGreen = 0
+  let sampleBlue = 0
+  let sampleWeight = 0
   for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
     if (pixels[i + 3] < 16) continue
     const [hue, saturation, value] = rgbToHsv(pixels[i], pixels[i + 1], pixels[i + 2])
@@ -331,6 +338,12 @@ export const extractStampsFromImage = (
     if (a > 0) {
       alpha[p] = a
       activePixels++
+      if (a >= 180) {
+        sampleRed += pixels[i]
+        sampleGreen += pixels[i + 1]
+        sampleBlue += pixels[i + 2]
+        sampleWeight++
+      }
     }
   }
 
@@ -340,9 +353,20 @@ export const extractStampsFromImage = (
       sourceWidth: width,
       sourceHeight: height,
       resolvedSource,
+      sampledColor: null,
       totalPixels: 0
     }
   }
+
+  const sampledRgb = sampleWeight > 0
+    ? {
+        r: Math.round(sampleRed / sampleWeight),
+        g: Math.round(sampleGreen / sampleWeight),
+        b: Math.round(sampleBlue / sampleWeight)
+      }
+    : parseHexColor(options.targetColor || '#B53B2B')
+  const sampledColor = `#${[sampledRgb.r, sampledRgb.g, sampledRgb.b].map((value) => value.toString(16).padStart(2, '0')).join('')}`
+  const targetColor = preserveColor ? sampledRgb : parseHexColor(options.targetColor || sampledColor)
 
   const candidates = detectCandidateBounds(alpha, width, height, activePixels)
   const stamps: ExtractedStamp[] = []
@@ -397,6 +421,7 @@ export const extractStampsFromImage = (
     sourceWidth: width,
     sourceHeight: height,
     resolvedSource,
+    sampledColor,
     totalPixels: activePixels
   }
 }
