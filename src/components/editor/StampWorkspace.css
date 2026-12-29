@@ -878,3 +878,433 @@
     animation: none;
   }
 }
+
+/* Export and template dialogs */
+.legal-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 18, 22, 0.68);
+  backdrop-filter: blur(6px);
+  box-sizing: border-box;
+}
+
+.legal-dialog-overlay .legal-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: #fbfaf7;
+  color: #1d2025;
+  color-scheme: light;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.38), 0 10px 24px rgba(0, 0, 0, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: #d8d1c6 transparent;
+}
+
+.legal-dialog-overlay .legal-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.legal-dialog-overlay .legal-dialog::-webkit-scrollbar-thumb {
+  background: #d8d1c6;
+  border-radius: 999px;
+}
+
+.legal-dialog-overlay .legal-dialog > h3 {
+  margin: 0;
+  padding: 19px 24px 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #171a1f;
+  color: #faf6ef;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.legal-dialog-overlay .legal-dialog > h3::before {
+  content: '';
+  width: 5px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: #b53b2b;
+}
+
+.legal-dialog-overlay .legal-content {
+  margin: 0;
+  padding: 20px 24px 18px;
+}
+
+.legal-dialog-overlay .legal-content > p {
+  margin: 0 0 14px;
+  color: #505762;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.legal-dialog-overlay .format-options {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legal-dialog-overlay .format-button {
+  width: 100%;
+  min-height: 64px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e5dfd4;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1d2025;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
+}
+
+.legal-dialog-overlay .format-button:hover {
+  border-color: #cf8f83;
+  background: #fbf3ef;
+  transform: translateY(-1px);
+}
+
+.legal-dialog-overlay .format-button.active {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  box-shadow: 0 0 0 3px rgba(181, 59, 43, 0.08);
+}
+
+.legal-dialog-overlay .format-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #f2efe8;
+  color: #505762;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.legal-dialog-overlay .format-button:hover .format-icon {
+  background: #f7e8e3;
+  color: #8f2b1f;
+}
+
+.legal-dialog-overlay .format-button.active .format-icon {
+  background: #b53b2b;
+  color: #fff8f2;
+}
+
+.legal-dialog-overlay .format-name {
+  min-width: 64px;
+  flex-shrink: 0;
+  color: #1d2025;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.legal-dialog-overlay .format-button.active .format-name {
+  color: #8f2b1f;
+}
+
+.legal-dialog-overlay .format-desc {
+  flex: 1;
+  color: #8b9098;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.legal-dialog-overlay .quality-setting {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dfd4;
+}
+
+.legal-dialog-overlay .quality-setting label {
+  margin-bottom: 9px;
+  display: block;
+  color: #505762;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.legal-dialog-overlay .quality-slider {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #e8e2d8;
+  accent-color: #b53b2b;
+  cursor: pointer;
+}
+
+.legal-dialog-overlay .quality-slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #b53b2b;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(29, 32, 37, 0.16);
+}
+
+.legal-dialog-overlay .quality-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #b53b2b;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(29, 32, 37, 0.16);
+}
+
+.legal-dialog-overlay .size-setting {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dfd4;
+}
+
+.legal-dialog-overlay .size-setting-header {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.legal-dialog-overlay .size-setting label {
+  color: #1d2025;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.legal-dialog-overlay .size-reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8f2b1f;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.legal-dialog-overlay .size-reset:hover {
+  text-decoration: underline;
+}
+
+.legal-dialog-overlay .ratio-setting {
+  margin-bottom: 14px;
+}
+
+.legal-dialog-overlay .ratio-options {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legal-dialog-overlay .ratio-button {
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid #e5dfd4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #505762;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.legal-dialog-overlay .ratio-button:hover {
+  border-color: #cf8f83;
+  background: #fbf3ef;
+  color: #8f2b1f;
+  transform: translateY(-1px);
+}
+
+.legal-dialog-overlay .ratio-button.active {
+  border-color: #b53b2b;
+  background: #f7e8e3;
+  color: #8f2b1f;
+  font-weight: 600;
+}
+
+.legal-dialog-overlay .ratio-hint {
+  margin: 7px 0 0;
+  color: #8b9098;
+  font-size: 10.5px;
+}
+
+.legal-dialog-overlay .size-inputs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.legal-dialog-overlay .size-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-dialog-overlay .size-field span {
+  color: #8b9098;
+  font-size: 11px;
+}
+
+.legal-dialog-overlay .size-field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e5dfd4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1d2025;
+  color-scheme: light;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.legal-dialog-overlay .size-field input:hover {
+  border-color: #cfc6b8;
+}
+
+.legal-dialog-overlay .size-field input:focus {
+  border-color: #b53b2b;
+  box-shadow: 0 0 0 3px rgba(181, 59, 43, 0.1);
+}
+
+.legal-dialog-overlay .size-hint {
+  margin: 4px 0 0;
+  color: #8b9098;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.legal-dialog-overlay .meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.legal-dialog-overlay .meta-field:last-child {
+  margin-bottom: 0;
+}
+
+.legal-dialog-overlay .meta-field label {
+  color: #505762;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.legal-dialog-overlay .meta-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e5dfd4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1d2025;
+  color-scheme: light;
+  font-family: inherit;
+  font-size: 12.5px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.legal-dialog-overlay .meta-input:focus {
+  border-color: #b53b2b;
+  box-shadow: 0 0 0 3px rgba(181, 59, 43, 0.1);
+}
+
+.legal-dialog-overlay .dialog-buttons {
+  margin: 0;
+  padding: 14px 24px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #e5dfd4;
+  background: #f8f5ef;
+}
+
+.legal-dialog-overlay .cancel-button,
+.legal-dialog-overlay .confirm-button {
+  height: 38px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.legal-dialog-overlay .cancel-button {
+  border: 1px solid #d4ccc0;
+  background: #ffffff;
+  color: #505762;
+}
+
+.legal-dialog-overlay .cancel-button:hover {
+  border-color: #b8aea0;
+  background: #ffffff;
+  color: #1d2025;
+  transform: translateY(-1px);
+}
+
+.legal-dialog-overlay .confirm-button {
+  border: 1px solid #b53b2b;
+  background: #b53b2b;
+  color: #fff8f2;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(181, 59, 43, 0.24);
+}
+
+.legal-dialog-overlay .confirm-button:hover {
+  background: #a23325;
+  box-shadow: 0 10px 24px rgba(181, 59, 43, 0.32);
+  transform: translateY(-1px);
+}
+
+.legal-dialog-overlay button:focus-visible {
+  outline: 2px solid #b53b2b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-dialog-overlay .format-button,
+  .legal-dialog-overlay .format-icon,
+  .legal-dialog-overlay .ratio-button,
+  .legal-dialog-overlay .cancel-button,
+  .legal-dialog-overlay .confirm-button {
+    transition: none;
+  }
+}
