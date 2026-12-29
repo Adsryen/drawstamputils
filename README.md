@@ -12,7 +12,7 @@
 
 ## 简介
 
-这是 [xxss0903/drawstamputils](https://github.com/xxss0903/drawstamputils) 的 fork，由 [Adsryen](https://github.com/Adsryen) 维护，当前已升级为完整的 **Precision Atelier / 印艺精工** 专业印章工作台。
+这是 [xxss0903/drawstamputils](https://github.com/xxss0903/drawstamputils) 的 fork，由 [Adsryen](https://github.com/Adsryen) 维护，当前已升级为完整的 **Precision Atelier / 印艺精工** 专业印章工作台，并合并了印章提取能力，让提取结果可以直接进入当前画布继续编辑。
 
 项目完全在浏览器本地运行，不依赖后端服务或 Cloudflare Workers。所有文字、图形与效果均通过 `<canvas>` 实时绘制，配置可以保存为 JSON 模板，也可以导出为 PNG、JPEG 或 SVG（内嵌 PNG）。
 
@@ -51,6 +51,23 @@
 - 做旧效果、毛边效果、防伪纹路与手动做旧
 - 支持圆形、椭圆形、矩形、菱形、三角形、有机/不规则形状
 - 支持字体、字号、压缩比例、字符间距、位置与旋转等细粒度参数
+
+### 印章提取与再编辑
+
+`extractstamp` 的提取能力已经合并进当前项目，不再需要跳转到独立站点：
+
+- 顶栏「提取印章」打开专业提取弹窗
+- 支持点击选择或拖拽上传 JPG / PNG / WebP / BMP / GIF 图片
+- 自动识别红色或蓝色印章，也可以手动指定原色
+- 自动检测多个候选区域，支持缩略图切换
+- 可调颜色容差与裁切留白，边缘抗锯齿保留为透明度
+- 可把提取结果重新着色，并可一键匹配当前印章主色
+- 默认「替换当前印章并继续编辑」：清空原生成元素，仅保留提取图像，自动适配宽高比例并选中图片图层
+- 也可取消替换，改为「添加为图片图层」，叠加到现有印章中
+- 提取后的印章可继续在右侧调整宽度、高度、位置、旋转与保持比例，并可正常导出 PNG / JPEG / SVG
+- 图像分析完全使用浏览器 Canvas 像素处理，不需要上传图片或加载 OpenCV 运行时
+
+![提取印章弹窗](UI/extract-stamp-dialog.png)
 
 ### 导出与模板
 
@@ -130,6 +147,16 @@ npm run preview
 2. 按需调整印章颜色、外圈线宽、字体与效果
 3. 点击顶栏「下载印章」导出
 
+### 从图片提取印章
+
+1. 点击顶栏「提取印章」
+2. 上传或拖入包含印章的图片，等待自动识别
+3. 如有多个候选区域，在结果缩略图中选择需要的印章
+4. 按需调整印章原色、颜色容差、裁切留白与提取颜色
+5. 保持勾选「替换当前印章并继续编辑」，或取消勾选改为叠加图片图层
+6. 点击「替换并继续编辑」或「添加为图片图层」
+7. 在右侧图片设置中继续调整大小、位置与旋转，再导出印章
+
 ## 作为库使用
 
 核心绘制能力位于 `src/DrawStampUtils.ts`，类型定义位于 `src/DrawStampTypes.ts`。
@@ -203,9 +230,11 @@ drawstamputils/
 │  │  │  ├─ StampWorkspace.css
 │  │  │  ├─ ElementList.vue    # 左侧元素库
 │  │  │  ├─ PropertiesPanel.vue# 右侧检查器
+│  │  │  ├─ StampExtractorDialog.vue # 印章提取弹窗
 │  │  │  └─ panels/            # 各属性子面板
 │  │  └─ ContactUs.vue         # 联系我们页面
-│  ├─ utils/                   # 边框、文字、标尺、效果等绘制工具
+│  ├─ utils/                   # 边框、文字、标尺、效果与印章提取工具
+│  │  └─ extractStamp.ts       # HSV 颜色提取、透明蒙版与多候选识别
 │  └─ i18n/index.ts            # 中 / 英 / 日多语言
 ├─ index.html                  # favicon、SEO、OG 与主题色
 └─ package.json
@@ -217,6 +246,7 @@ drawstamputils/
 - TypeScript
 - Vite 5
 - HTML Canvas 2D
+- 纯 Canvas 图像处理（印章提取无 OpenCV 运行时依赖）
 - Vue I18n
 - Lucide Vue Next
 - Pencil / `.pen` 设计文件
@@ -234,6 +264,7 @@ drawstamputils/
 - 新增品牌应用图标、favicon、Apple Touch Icon 与 OG 图片
 - 新增 Pencil 可编辑设计稿 `UI/seal-workbench.pen`
 - 顶栏新增 GitHub 仓库入口
+- 合并印章提取工作流：多候选识别、颜色容差、重新着色、替换/叠加两种应用方式
 - 更新中 / 英 / 日文案与完整项目文档
 
 ### 上游历史版本
@@ -247,7 +278,7 @@ drawstamputils/
 ## 上游项目与相关链接
 
 - 原仓库：[xxss0903/drawstamputils](https://github.com/xxss0903/drawstamputils)
-- 印章提取库：[xxss0903/extractstamp](https://github.com/xxss0903/extractstamp)
+- 印章提取能力参考：[xxss0903/extractstamp](https://github.com/xxss0903/extractstamp)（当前 fork 已内置提取工作流）
 - 本 fork：[Adsryen/drawstamputils](https://github.com/Adsryen/drawstamputils)
 - 维护者 GitHub：[Adsryen](https://github.com/Adsryen)
 
