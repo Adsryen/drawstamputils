@@ -188,9 +188,10 @@ const messages: Record<string, any> = {
       star: {
         title: '五角星设置',
         enable: '绘制五角星',
-        diameter: '五角星直径 (mm)',
-        horizontalPosition: '水平位置 (mm)',
-        verticalPosition: '垂直位置 (mm)'
+    diameter: '五角星直径 (mm)',
+    horizontalPosition: '水平位置 (mm)',
+    verticalPosition: '垂直位置 (mm)',
+    imageHint: '当前图片图层中的五角星已和文字、边框一起合并在位图里；此开关只控制额外生成的可编辑矢量五角星。'
       },
       security: {
         title: '防伪纹路设置',
@@ -376,9 +377,10 @@ const messages: Record<string, any> = {
         securityPattern: '防伪纹路'
       },
       status: {
-        enabled: '已启用',
-        disabled: '未启用',
-        notSet: '未设置'
+      enabled: '已启用',
+      disabled: '未启用',
+      notSet: '未设置',
+      inImage: '图片内置'
       },
         buttons: {
           addElement: '添加新元素',
@@ -968,9 +970,10 @@ const messages: Record<string, any> = {
       star: {
         title: 'Star Settings',
         enable: 'Draw Star',
-        diameter: 'Star Diameter (mm)',
-        horizontalPosition: 'Horizontal Position (mm)',
-        verticalPosition: 'Vertical Position (mm)'
+    diameter: 'Star Diameter (mm)',
+    horizontalPosition: 'Horizontal Position (mm)',
+    verticalPosition: 'Vertical Position (mm)',
+    imageHint: 'The star in the image layer is already baked into the bitmap together with the text and border. This toggle only adds a separate editable vector star.'
       },
       security: {
         title: 'Security Pattern Settings',
@@ -1198,9 +1201,10 @@ const messages: Record<string, any> = {
         securityPattern: 'Security Pattern'
       },
       status: {
-        enabled: 'Enabled',
-        disabled: 'Disabled',
-        notSet: 'Not Set'
+      enabled: 'Enabled',
+      disabled: 'Disabled',
+      notSet: 'Not Set',
+      inImage: 'In Image'
       },
         buttons: {
           addElement: 'Add New Element',
@@ -1846,9 +1850,10 @@ const messages: Record<string, any> = {
       star: {
         title: '星形設定',
         enable: '星形を描画',
-        diameter: '直径 (mm)',
-        horizontalPosition: '水平位置 (mm)',
-        verticalPosition: '垂直位置 (mm)'
+    diameter: '直径 (mm)',
+    horizontalPosition: '水平位置 (mm)',
+    verticalPosition: '垂直位置 (mm)',
+    imageHint: '画像レイヤー内の星形は文字や枠と一緒にビットマップへ統合されています。このスイッチは編集可能なベクター星形を追加で描画する場合のみ使用します。'
       },
       roughEdge: {
         title: 'ギザギザ効果',
@@ -1957,9 +1962,10 @@ const messages: Record<string, any> = {
         securityPattern: 'セキュリティパターン'
       },
       status: {
-        enabled: '有効',
-        disabled: '無効',
-        notSet: '未設定'
+      enabled: '有効',
+      disabled: '無効',
+      notSet: '未設定',
+      inImage: '画像に内蔵'
       },
         buttons: {
           addElement: '新しい要素を追加',

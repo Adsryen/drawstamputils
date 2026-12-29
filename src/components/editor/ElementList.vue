@@ -157,7 +157,7 @@
              @click.stop="selectElement('star', 'star', 0)">
           <span class="element-icon"><Star :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.star') }}</span>
-          <span class="element-type">{{ drawStar.drawStar ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
+          <span class="element-type">{{ starStatusText }}</span>
           <div class="element-actions show-always" @click.stop>
             <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
@@ -374,7 +374,7 @@
              @click.stop="selectElement('star', 'star', 0)">
           <span class="element-icon"><Star :size="18" :stroke-width="1.8" /></span>
           <span class="element-name">{{ t('elementList.elements.star') }}</span>
-          <span class="element-type">{{ drawStar.drawStar ? t('elementList.status.enabled') : t('elementList.status.disabled') }}</span>
+          <span class="element-type">{{ starStatusText }}</span>
           <div class="element-actions show-always" @click.stop>
             <button class="action-btn delete-btn" @click="deleteElement('star', 0)" :title="t('elementList.buttons.delete')"><X :size="16" :stroke-width="2.2" /></button>
           </div>
@@ -571,6 +571,11 @@ const svgList = computed(() => config.value.svgList || [])
 const agingEffect = computed(() => config.value.agingEffect || { applyAging: false })
 const roughEdge = computed(() => config.value.roughEdge || { drawRoughEdge: false })
 const securityPattern = computed(() => config.value.securityPattern || { openSecurityPattern: false })
+const hasImageLayer = computed(() => (config.value.imageList || []).some((image) => !!image.imageUrl))
+const starStatusText = computed(() => {
+  if (drawStar.value.drawStar) return t('elementList.status.enabled')
+  return hasImageLayer.value ? t('elementList.status.inImage') : t('elementList.status.disabled')
+})
 const layerCount = computed(() => 1 +
   companyList.value.length +
   stampTypeList.value.length +

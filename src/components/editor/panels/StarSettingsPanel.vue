@@ -18,6 +18,7 @@
           {{ t('stamp.star.enable') }}
         </label>
       </div>
+      <p v-if="hasImageLayer" class="star-image-hint">{{ t('stamp.star.imageHint') }}</p>
 
       <!-- 拖动条类设置 -->
       <div v-if="config.drawStar.drawStar" class="range-section">
@@ -81,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { IDrawStampConfig, IDrawStar } from '../../../DrawStampTypes'
 
@@ -95,6 +97,8 @@ const emit = defineEmits<{
   (e: 'update:expanded', value: boolean): void
   (e: 'update-config', updater: (config: IDrawStampConfig) => void): void
 }>()
+
+const hasImageLayer = computed(() => (props.config.imageList || []).some((image) => !!image.imageUrl))
 
 const toggleExpanded = () => {
   emit('update:expanded', !props.expanded)
@@ -161,6 +165,18 @@ const adjustPositionY = (delta: number) => {
 .checkbox-label input[type='checkbox'] {
   margin: 0;
   cursor: pointer;
+}
+
+.star-image-hint {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #e5dfd4;
+  border-radius: 8px;
+  background: #f8f5ef;
+  color: #6b6258;
+  font-size: 10.5px;
+  line-height: 1.6;
+  text-align: left;
 }
 
 /* 拖动条类设置区域 */
@@ -273,4 +289,3 @@ const adjustPositionY = (delta: number) => {
   background: #2563eb;
 }
 </style>
-
