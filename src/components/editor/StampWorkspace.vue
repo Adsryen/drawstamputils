@@ -302,6 +302,7 @@ import { ref, onMounted, onUnmounted, nextTick, computed, watch, markRaw } from 
 import { useI18n } from 'vue-i18n'
 import { DrawStampUtils } from '../../DrawStampUtils'
 import { getSystemFonts } from '../../utils/fontUtils'
+import { InitDrawStampConfigsUtils } from '../../utils/InitDrawStampConfigsUtils'
 import { IDrawStampConfig } from '../../DrawStampTypes'
 import ElementList from './ElementList.vue'
 import PropertiesPanel from './PropertiesPanel.vue'
@@ -873,41 +874,22 @@ const confirmExport = async () => {
   drawStampUtils.saveStampAsPNG(selectedFormat.value, quality, Math.round(width), Math.round(height))
 }
 
-const resetStamp = () => {
+const resetStamp = async () => {
   if (!drawStampUtils) return
-  const blankConfig = JSON.parse(JSON.stringify(drawStampUtils.getDrawConfigs())) as IDrawStampConfig
-  blankConfig.companyList = []
-  blankConfig.company.companyName = ''
-  blankConfig.stampTypeList = []
-  blankConfig.stampCode.code = ''
-  blankConfig.stampCodeList = []
-  blankConfig.taxNumber.code = ''
-  blankConfig.imageList = []
-  blankConfig.lineList = []
-  blankConfig.innerCircleList = []
-  blankConfig.svgList = []
-  blankConfig.drawStar.drawStar = false
-  blankConfig.drawStar.starPositionX = 0
-  blankConfig.company.shape = 'ellipse'
-  if (blankConfig.companyList) {
-    blankConfig.companyList.forEach(company => company.shape = 'ellipse')
-  }
-  blankConfig.securityPattern.openSecurityPattern = false
-  blankConfig.roughEdge.drawRoughEdge = false
-  blankConfig.agingEffect.applyAging = false
-  blankConfig.agingEffect.agingEffectParams = []
-  blankConfig.openManualAging = false
-  blankConfig.width = 40
-  blankConfig.height = 40
+  const defaultConfig = new InitDrawStampConfigsUtils().initDrawStampConfigs()
+  const freshConfig = JSON.parse(JSON.stringify(defaultConfig)) as IDrawStampConfig
 
-  drawStampUtils.setDrawConfigs(blankConfig)
-  stampStore.setConfig(blankConfig)
-  syncConfigToParent()
+  drawStampUtils.setDrawConfigs(freshConfig)
+  stampStore.setConfig(freshConfig)
   selectedElement.value = ''
   selectedElementType.value = ''
   selectedElementIndex.value = -1
+  await nextTick()
+  propertiesPanelRef.value?.restoreDrawConfigs()
   drawStamp()
+  await nextTick()
   handleSelectElement('basic-settings', 'basic', 0)
+  elementListRef.value?.setSelectedElement?.('basic-settings')
 }
 
 // 清理未启用的效果数组，减小模板文件大小
@@ -1155,6 +1137,7 @@ onMounted(async () => {
   // 默认选中基础设置
   await nextTick()
   handleSelectElement('basic-settings', 'basic', 0)
+  elementListRef.value?.setSelectedElement?.('basic-settings')
 
   window.addEventListener('mousemove', handleMouseMove)
   drawStampUtils?.canvas?.addEventListener('click', handleCanvasClick)
